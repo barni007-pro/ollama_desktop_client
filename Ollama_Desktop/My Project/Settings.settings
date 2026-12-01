@@ -382,5 +382,14 @@ Analysiere das Ergebnis. Wenn das Ziel erreicht ist, beginne deine Antwort ZWING
     <Setting Name="stream_use" Type="System.Boolean" Scope="User">
       <Value Profile="(Default)">True</Value>
     </Setting>
+    <Setting Name="UserVRAM1" Type="System.String" Scope="User">
+      <Value Profile="(Default)">0 GB (no second GPU)</Value>
+    </Setting>
+    <Setting Name="BaseSystemOverheadGB1" Type="System.String" Scope="User">
+      <Value Profile="(Default)">0.5 GB (Dedicated / Headless)</Value>
+    </Setting>
+    <Setting Name="kv_cache_type" Type="System.String" Scope="User">
+      <Value Profile="(Default)">f16</Value>
+    </Setting>
   </Settings>
 </SettingsFile>

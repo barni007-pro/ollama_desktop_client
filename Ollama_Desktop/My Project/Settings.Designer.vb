@@ -722,6 +722,42 @@ Namespace My
                 Me("stream_use") = value
             End Set
         End Property
+        
+        <Global.System.Configuration.UserScopedSettingAttribute(),  _
+         Global.System.Diagnostics.DebuggerNonUserCodeAttribute(),  _
+         Global.System.Configuration.DefaultSettingValueAttribute("0 GB (no second GPU)")>  _
+        Public Property UserVRAM1() As String
+            Get
+                Return CType(Me("UserVRAM1"),String)
+            End Get
+            Set
+                Me("UserVRAM1") = value
+            End Set
+        End Property
+        
+        <Global.System.Configuration.UserScopedSettingAttribute(),  _
+         Global.System.Diagnostics.DebuggerNonUserCodeAttribute(),  _
+         Global.System.Configuration.DefaultSettingValueAttribute("0.5 GB (Dedicated / Headless)")>  _
+        Public Property BaseSystemOverheadGB1() As String
+            Get
+                Return CType(Me("BaseSystemOverheadGB1"),String)
+            End Get
+            Set
+                Me("BaseSystemOverheadGB1") = value
+            End Set
+        End Property
+        
+        <Global.System.Configuration.UserScopedSettingAttribute(),  _
+         Global.System.Diagnostics.DebuggerNonUserCodeAttribute(),  _
+         Global.System.Configuration.DefaultSettingValueAttribute("f16")>  _
+        Public Property kv_cache_type() As String
+            Get
+                Return CType(Me("kv_cache_type"),String)
+            End Get
+            Set
+                Me("kv_cache_type") = value
+            End Set
+        End Property
     End Class
 End Namespace
 

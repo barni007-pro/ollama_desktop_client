@@ -225,3 +225,11 @@ V 1.8.1.46
 - add inkling-2-mini to models_config.json
 - Resizable License Dialog:
   - Replaced the native `TaskDialog` in `SiticoneButton_show_licence_Click` with a custom, resizable dialog (`700x520` default, scrollable with word wrap and a Copy button) to prevent overly wide windows on unwrapped license texts.
+V 1.9.0.47
+- Dual-GPU Support in VRAM Calculator:
+  - Added persistent VRAM capacity (`VRAM1`) and base system overhead (`VRAM Base1`) settings for a second GPU.
+  - Simulates Ollama's multi-GPU allocation logic: places the model on the single GPU with the most available VRAM when it fits, and splits proportionally across both GPUs based on free VRAM otherwise.
+  - Updated the VRAM visualization bar to render separate per-GPU usage bars (GPU 1 and GPU 2) with individual idle, KV cache, free VRAM, and system RAM offload indicators.
+- KV Cache Quantization Support (`OLLAMA_KV_CACHE_TYPE`):
+  - Added a persistent KV Cache Type selector (`q4_0`, `q8_0`, `f16`) to the VRAM Calculator.
+  - Updated both GGUF metadata and fallback KV cache calculations using exact GGML block sizes (`f16`: 2.0 B/elem, `q8_0`: 1.0625 B/elem, `q4_0`: 0.5625 B/elem) while keeping fixed compute-graph and recurrent SSM/GDN state buffers unquantized.

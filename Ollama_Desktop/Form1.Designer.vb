@@ -24,8 +24,8 @@ Partial Class Form1
     Private Sub InitializeComponent()
         components = New ComponentModel.Container()
         Dim resources As System.ComponentModel.ComponentResourceManager = New System.ComponentModel.ComponentResourceManager(GetType(Form1))
-        Dim LayoutState1 As SiticoneNetCoreUI.SiticoneFlowPanel.LayoutState = New SiticoneNetCoreUI.SiticoneFlowPanel.LayoutState()
-        Dim NavBarItem1 As SiticoneNetCoreUI.NavBarItem = New SiticoneNetCoreUI.NavBarItem()
+        Dim LayoutState2 As SiticoneNetCoreUI.SiticoneFlowPanel.LayoutState = New SiticoneNetCoreUI.SiticoneFlowPanel.LayoutState()
+        Dim NavBarItem2 As SiticoneNetCoreUI.NavBarItem = New SiticoneNetCoreUI.NavBarItem()
         WebView21 = New Microsoft.Web.WebView2.WinForms.WebView2()
         SiticoneTextBox_host = New SiticoneNetCoreUI.SiticoneTextBox()
         SiticoneDropdown_model = New SiticoneNetCoreUI.SiticoneDropdown()
@@ -34,33 +34,44 @@ Partial Class Form1
         SiticoneButton_file = New SiticoneNetCoreUI.SiticoneButton()
         SiticoneTabControl_tab = New SiticoneNetCoreUI.SiticoneTabControl()
         TabPage_modelinfo = New TabPage()
+        SiticoneAuraGroupBox_vram_calc = New SiticoneNetCoreUI.SiticoneAuraGroupBox()
+        SiticoneLabel_kv_cache_type = New SiticoneNetCoreUI.SiticoneLabel()
+        SiticoneDropdown_kv_cache_type = New SiticoneNetCoreUI.SiticoneDropdown()
+        SiticoneLabel_vram1 = New SiticoneNetCoreUI.SiticoneLabel()
+        SiticoneDropdown_vram1 = New SiticoneNetCoreUI.SiticoneDropdown()
+        SiticoneDropdown_vram_base1 = New SiticoneNetCoreUI.SiticoneDropdown()
+        SiticoneLabel_vram_base1 = New SiticoneNetCoreUI.SiticoneLabel()
+        SiticoneLabel_vram = New SiticoneNetCoreUI.SiticoneLabel()
+        PictureBox_vram_bar = New PictureBox()
+        SiticoneDropdown_vram = New SiticoneNetCoreUI.SiticoneDropdown()
+        SiticoneDropdown_calc_ctx = New SiticoneNetCoreUI.SiticoneDropdown()
+        SiticoneLabel_num_ctx = New SiticoneNetCoreUI.SiticoneLabel()
+        SiticoneDropdown_vram_base = New SiticoneNetCoreUI.SiticoneDropdown()
         SiticoneFlatPanel4 = New SiticoneNetCoreUI.SiticoneFlatPanel()
         SiticoneLabel28 = New SiticoneNetCoreUI.SiticoneLabel()
         SiticoneToggleSwitch_use_num_ctx = New SiticoneNetCoreUI.SiticoneToggleSwitch()
-        SiticoneChip_model_info_Speech = New SiticoneNetCoreUI.SiticoneChip()
-        SiticoneLabel_model_info_show = New SiticoneNetCoreUI.SiticoneLabel()
-        SiticoneLabel_model_info_tags = New SiticoneNetCoreUI.SiticoneLabel()
-        SiticoneChip_model_info_insert = New SiticoneNetCoreUI.SiticoneChip()
-        SiticoneChip_model_info_Rerank = New SiticoneNetCoreUI.SiticoneChip()
-        SiticoneChip_model_info_Completion = New SiticoneNetCoreUI.SiticoneChip()
         SiticoneLabel_vram_base = New SiticoneNetCoreUI.SiticoneLabel()
-        SiticoneDropdown_vram_base = New SiticoneNetCoreUI.SiticoneDropdown()
-        SiticoneLabel_num_ctx = New SiticoneNetCoreUI.SiticoneLabel()
-        SiticoneLabel_vram = New SiticoneNetCoreUI.SiticoneLabel()
-        PictureBox_vram_bar = New PictureBox()
-        SiticoneDropdown_calc_ctx = New SiticoneNetCoreUI.SiticoneDropdown()
-        SiticoneDropdown_vram = New SiticoneNetCoreUI.SiticoneDropdown()
-        SiticoneChip_model_info_Decision = New SiticoneNetCoreUI.SiticoneChip()
-        SiticoneChip_model_info_Audio = New SiticoneNetCoreUI.SiticoneChip()
+        SiticoneAuraGroupBox_chip_model_out = New SiticoneNetCoreUI.SiticoneAuraGroupBox()
+        SiticoneChip_model_info_Speech = New SiticoneNetCoreUI.SiticoneChip()
         SiticoneChip_model_info_Diffusion = New SiticoneNetCoreUI.SiticoneChip()
+        SiticoneAuraGroupBox_chip_model_in = New SiticoneNetCoreUI.SiticoneAuraGroupBox()
+        SiticoneChip_model_info_Vision = New SiticoneNetCoreUI.SiticoneChip()
+        SiticoneChip_model_info_Audio = New SiticoneNetCoreUI.SiticoneChip()
+        SiticoneAuraGroupBox_chip_model = New SiticoneNetCoreUI.SiticoneAuraGroupBox()
+        SiticoneChip_model_info_Completion = New SiticoneNetCoreUI.SiticoneChip()
+        SiticoneChip_model_info_Tools = New SiticoneNetCoreUI.SiticoneChip()
+        SiticoneChip_model_info_Thinking = New SiticoneNetCoreUI.SiticoneChip()
+        SiticoneChip_model_info_Embedding = New SiticoneNetCoreUI.SiticoneChip()
+        SiticoneChip_model_info_insert = New SiticoneNetCoreUI.SiticoneChip()
+        SiticoneChip_model_info_Decision = New SiticoneNetCoreUI.SiticoneChip()
+        SiticoneChip_model_info_Rerank = New SiticoneNetCoreUI.SiticoneChip()
+        SiticoneChip_model_info_Context = New SiticoneNetCoreUI.SiticoneChip()
+        SplitContainer_model_info = New SplitContainer()
+        SiticoneLabel_model_info_tags = New SiticoneNetCoreUI.SiticoneLabel()
         Scintilla_model_info = New ScintillaNET.Scintilla()
+        SiticoneLabel_model_info_show = New SiticoneNetCoreUI.SiticoneLabel()
         Scintilla_model_info_request = New ScintillaNET.Scintilla()
         SiticoneButton_show_licence = New SiticoneNetCoreUI.SiticoneButton()
-        SiticoneChip_model_info_Context = New SiticoneNetCoreUI.SiticoneChip()
-        SiticoneChip_model_info_Embedding = New SiticoneNetCoreUI.SiticoneChip()
-        SiticoneChip_model_info_Thinking = New SiticoneNetCoreUI.SiticoneChip()
-        SiticoneChip_model_info_Tools = New SiticoneNetCoreUI.SiticoneChip()
-        SiticoneChip_model_info_Vision = New SiticoneNetCoreUI.SiticoneChip()
         SiticoneLabel1_model_info_description = New SiticoneNetCoreUI.SiticoneLabel()
         TabPage_modelparameter = New TabPage()
         SiticoneFlatPanel6 = New SiticoneNetCoreUI.SiticoneFlatPanel()
@@ -257,8 +268,16 @@ Partial Class Form1
         CType(WebView21, ComponentModel.ISupportInitialize).BeginInit()
         SiticoneTabControl_tab.SuspendLayout()
         TabPage_modelinfo.SuspendLayout()
-        SiticoneFlatPanel4.SuspendLayout()
+        SiticoneAuraGroupBox_vram_calc.SuspendLayout()
         CType(PictureBox_vram_bar, ComponentModel.ISupportInitialize).BeginInit()
+        SiticoneFlatPanel4.SuspendLayout()
+        SiticoneAuraGroupBox_chip_model_out.SuspendLayout()
+        SiticoneAuraGroupBox_chip_model_in.SuspendLayout()
+        SiticoneAuraGroupBox_chip_model.SuspendLayout()
+        CType(SplitContainer_model_info, ComponentModel.ISupportInitialize).BeginInit()
+        SplitContainer_model_info.Panel1.SuspendLayout()
+        SplitContainer_model_info.Panel2.SuspendLayout()
+        SplitContainer_model_info.SuspendLayout()
         TabPage_modelparameter.SuspendLayout()
         SiticoneFlatPanel6.SuspendLayout()
         SiticoneFlatPanel_trenn4.SuspendLayout()
@@ -499,7 +518,7 @@ Partial Class Form1
         SiticoneTextArea_prompt.BackColor = Color.LightGray
         SiticoneTextArea_prompt.BorderStyle = BorderStyle.None
         SiticoneTextArea_prompt.Dock = DockStyle.Top
-        SiticoneTextArea_prompt.Font = New Font("Consolas", 12F, FontStyle.Bold, GraphicsUnit.Point, CByte(0))
+        SiticoneTextArea_prompt.Font = New Font("Cascadia Mono", 11.25F, FontStyle.Regular, GraphicsUnit.Point, CByte(0))
         SiticoneTextArea_prompt.Location = New Point(10, 10)
         SiticoneTextArea_prompt.Margin = New Padding(5)
         SiticoneTextArea_prompt.MinimumSize = New Size(100, 10)
@@ -643,31 +662,12 @@ Partial Class Form1
         ' TabPage_modelinfo
         ' 
         TabPage_modelinfo.BackColor = Color.WhiteSmoke
-        TabPage_modelinfo.Controls.Add(SiticoneFlatPanel4)
-        TabPage_modelinfo.Controls.Add(SiticoneChip_model_info_Speech)
-        TabPage_modelinfo.Controls.Add(SiticoneLabel_model_info_show)
-        TabPage_modelinfo.Controls.Add(SiticoneLabel_model_info_tags)
-        TabPage_modelinfo.Controls.Add(SiticoneChip_model_info_insert)
-        TabPage_modelinfo.Controls.Add(SiticoneChip_model_info_Rerank)
-        TabPage_modelinfo.Controls.Add(SiticoneChip_model_info_Completion)
-        TabPage_modelinfo.Controls.Add(SiticoneLabel_vram_base)
-        TabPage_modelinfo.Controls.Add(SiticoneDropdown_vram_base)
-        TabPage_modelinfo.Controls.Add(SiticoneLabel_num_ctx)
-        TabPage_modelinfo.Controls.Add(SiticoneLabel_vram)
-        TabPage_modelinfo.Controls.Add(PictureBox_vram_bar)
-        TabPage_modelinfo.Controls.Add(SiticoneDropdown_calc_ctx)
-        TabPage_modelinfo.Controls.Add(SiticoneDropdown_vram)
-        TabPage_modelinfo.Controls.Add(SiticoneChip_model_info_Decision)
-        TabPage_modelinfo.Controls.Add(SiticoneChip_model_info_Audio)
-        TabPage_modelinfo.Controls.Add(SiticoneChip_model_info_Diffusion)
-        TabPage_modelinfo.Controls.Add(Scintilla_model_info)
-        TabPage_modelinfo.Controls.Add(Scintilla_model_info_request)
+        TabPage_modelinfo.Controls.Add(SiticoneAuraGroupBox_vram_calc)
+        TabPage_modelinfo.Controls.Add(SiticoneAuraGroupBox_chip_model_out)
+        TabPage_modelinfo.Controls.Add(SiticoneAuraGroupBox_chip_model_in)
+        TabPage_modelinfo.Controls.Add(SiticoneAuraGroupBox_chip_model)
+        TabPage_modelinfo.Controls.Add(SplitContainer_model_info)
         TabPage_modelinfo.Controls.Add(SiticoneButton_show_licence)
-        TabPage_modelinfo.Controls.Add(SiticoneChip_model_info_Context)
-        TabPage_modelinfo.Controls.Add(SiticoneChip_model_info_Embedding)
-        TabPage_modelinfo.Controls.Add(SiticoneChip_model_info_Thinking)
-        TabPage_modelinfo.Controls.Add(SiticoneChip_model_info_Tools)
-        TabPage_modelinfo.Controls.Add(SiticoneChip_model_info_Vision)
         TabPage_modelinfo.Controls.Add(SiticoneLabel1_model_info_description)
         TabPage_modelinfo.Location = New Point(4, 54)
         TabPage_modelinfo.Name = "TabPage_modelinfo"
@@ -677,15 +677,368 @@ Partial Class Form1
         TabPage_modelinfo.TabIndex = 5
         TabPage_modelinfo.Text = "Model Info"
         ' 
+        ' SiticoneAuraGroupBox_vram_calc
+        ' 
+        SiticoneAuraGroupBox_vram_calc.AccentLineColor = Color.FromArgb(CByte(0), CByte(122), CByte(204))
+        SiticoneAuraGroupBox_vram_calc.BackColor = Color.Transparent
+        SiticoneAuraGroupBox_vram_calc.BorderColor = Color.FromArgb(CByte(201), CByte(207), CByte(216))
+        SiticoneAuraGroupBox_vram_calc.Controls.Add(SiticoneLabel_kv_cache_type)
+        SiticoneAuraGroupBox_vram_calc.Controls.Add(SiticoneDropdown_kv_cache_type)
+        SiticoneAuraGroupBox_vram_calc.Controls.Add(SiticoneLabel_vram1)
+        SiticoneAuraGroupBox_vram_calc.Controls.Add(SiticoneDropdown_vram1)
+        SiticoneAuraGroupBox_vram_calc.Controls.Add(SiticoneDropdown_vram_base1)
+        SiticoneAuraGroupBox_vram_calc.Controls.Add(SiticoneLabel_vram_base1)
+        SiticoneAuraGroupBox_vram_calc.Controls.Add(SiticoneLabel_vram)
+        SiticoneAuraGroupBox_vram_calc.Controls.Add(PictureBox_vram_bar)
+        SiticoneAuraGroupBox_vram_calc.Controls.Add(SiticoneDropdown_vram)
+        SiticoneAuraGroupBox_vram_calc.Controls.Add(SiticoneDropdown_calc_ctx)
+        SiticoneAuraGroupBox_vram_calc.Controls.Add(SiticoneLabel_num_ctx)
+        SiticoneAuraGroupBox_vram_calc.Controls.Add(SiticoneDropdown_vram_base)
+        SiticoneAuraGroupBox_vram_calc.Controls.Add(SiticoneFlatPanel4)
+        SiticoneAuraGroupBox_vram_calc.Controls.Add(SiticoneLabel_vram_base)
+        SiticoneAuraGroupBox_vram_calc.FillColor = Color.White
+        SiticoneAuraGroupBox_vram_calc.HeaderColor1 = Color.FromArgb(CByte(240), CByte(242), CByte(245))
+        SiticoneAuraGroupBox_vram_calc.HeaderColor2 = Color.FromArgb(CByte(224), CByte(228), CByte(233))
+        SiticoneAuraGroupBox_vram_calc.Location = New Point(6, 154)
+        SiticoneAuraGroupBox_vram_calc.Name = "SiticoneAuraGroupBox_vram_calc"
+        SiticoneAuraGroupBox_vram_calc.Padding = New Padding(8, 40, 8, 8)
+        SiticoneAuraGroupBox_vram_calc.Size = New Size(1442, 179)
+        SiticoneAuraGroupBox_vram_calc.TabIndex = 74
+        SiticoneAuraGroupBox_vram_calc.Text = "VRAM Calculator"
+        SiticoneAuraGroupBox_vram_calc.TitleFont = New Font("Segoe UI Semibold", 10F, FontStyle.Bold)
+        SiticoneAuraGroupBox_vram_calc.TitleTextColor = Color.FromArgb(CByte(55), CByte(65), CByte(81))
+        ' 
+        ' SiticoneLabel_kv_cache_type
+        ' 
+        SiticoneLabel_kv_cache_type.BackColor = Color.Transparent
+        SiticoneLabel_kv_cache_type.Font = New Font("Segoe UI", 10F)
+        SiticoneLabel_kv_cache_type.Location = New Point(974, 83)
+        SiticoneLabel_kv_cache_type.Name = "SiticoneLabel_kv_cache_type"
+        SiticoneLabel_kv_cache_type.Size = New Size(157, 21)
+        SiticoneLabel_kv_cache_type.TabIndex = 74
+        SiticoneLabel_kv_cache_type.Text = "Ollama KV Cache Type:"
+        ' 
+        ' SiticoneDropdown_kv_cache_type
+        ' 
+        SiticoneDropdown_kv_cache_type.AllowMultipleSelection = False
+        SiticoneDropdown_kv_cache_type.BackColor = Color.FromArgb(CByte(209), CByte(232), CByte(255))
+        SiticoneDropdown_kv_cache_type.BorderColor = Color.Gray
+        SiticoneDropdown_kv_cache_type.BorderSize = 2
+        SiticoneDropdown_kv_cache_type.CanBeep = False
+        SiticoneDropdown_kv_cache_type.CanShake = True
+        SiticoneDropdown_kv_cache_type.CornerRadius = 8
+        SiticoneDropdown_kv_cache_type.DataSource = Nothing
+        SiticoneDropdown_kv_cache_type.DisplayMember = Nothing
+        SiticoneDropdown_kv_cache_type.DropdownBackColor = Color.White
+        SiticoneDropdown_kv_cache_type.DropdownCornerRadius = 8
+        SiticoneDropdown_kv_cache_type.DropdownWidth = 0
+        SiticoneDropdown_kv_cache_type.DropShadowEnabled = False
+        SiticoneDropdown_kv_cache_type.Font = New Font("Segoe UI", 10F)
+        SiticoneDropdown_kv_cache_type.ForeColor = Color.DimGray
+        SiticoneDropdown_kv_cache_type.HoveredItemBackColor = Color.LightGray
+        SiticoneDropdown_kv_cache_type.HoveredItemTextColor = Color.Black
+        SiticoneDropdown_kv_cache_type.IsReadonly = False
+        SiticoneDropdown_kv_cache_type.ItemHeight = 30
+        SiticoneDropdown_kv_cache_type.Items.AddRange(New String() {"q4_0", "q8_0", "f16"})
+        SiticoneDropdown_kv_cache_type.Location = New Point(1138, 77)
+        SiticoneDropdown_kv_cache_type.MaxDropDownItems = 8
+        SiticoneDropdown_kv_cache_type.Name = "SiticoneDropdown_kv_cache_type"
+        SiticoneDropdown_kv_cache_type.NotFoundBackColor = Color.Transparent
+        SiticoneDropdown_kv_cache_type.NotFoundFont = Nothing
+        SiticoneDropdown_kv_cache_type.NotFoundTextColor = Color.Gray
+        SiticoneDropdown_kv_cache_type.PlaceholderColor = Color.Gray
+        SiticoneDropdown_kv_cache_type.PlaceholderDisappearsOnFocus = False
+        SiticoneDropdown_kv_cache_type.PlaceholderText = "Select KV Cache Type"
+        SiticoneDropdown_kv_cache_type.SearchTextColor = Color.DimGray
+        SiticoneDropdown_kv_cache_type.SearchTextFont = Nothing
+        SiticoneDropdown_kv_cache_type.SelectedIndex = -1
+        SiticoneDropdown_kv_cache_type.SelectedItem = Nothing
+        SiticoneDropdown_kv_cache_type.SelectedItemBackColor = Color.LightBlue
+        SiticoneDropdown_kv_cache_type.SelectedItemTextColor = Color.Black
+        SiticoneDropdown_kv_cache_type.SelectedValue = Nothing
+        SiticoneDropdown_kv_cache_type.Size = New Size(135, 30)
+        SiticoneDropdown_kv_cache_type.TabIndex = 73
+        ToolTip1.SetToolTip(SiticoneDropdown_kv_cache_type, "Select the type of KV Cache  if you set in Ollama env.")
+        SiticoneDropdown_kv_cache_type.UnselectedItemTextColor = Color.Black
+        SiticoneDropdown_kv_cache_type.ValueMember = Nothing
+        ' 
+        ' SiticoneLabel_vram1
+        ' 
+        SiticoneLabel_vram1.BackColor = Color.Transparent
+        SiticoneLabel_vram1.Font = New Font("Segoe UI", 10F)
+        SiticoneLabel_vram1.Location = New Point(7, 83)
+        SiticoneLabel_vram1.Name = "SiticoneLabel_vram1"
+        SiticoneLabel_vram1.Size = New Size(63, 21)
+        SiticoneLabel_vram1.TabIndex = 70
+        SiticoneLabel_vram1.Text = "VRAM1:"
+        ' 
+        ' SiticoneDropdown_vram1
+        ' 
+        SiticoneDropdown_vram1.AllowMultipleSelection = False
+        SiticoneDropdown_vram1.BackColor = Color.FromArgb(CByte(209), CByte(232), CByte(255))
+        SiticoneDropdown_vram1.BorderColor = Color.Gray
+        SiticoneDropdown_vram1.BorderSize = 2
+        SiticoneDropdown_vram1.CanBeep = False
+        SiticoneDropdown_vram1.CanShake = True
+        SiticoneDropdown_vram1.CornerRadius = 8
+        SiticoneDropdown_vram1.DataSource = Nothing
+        SiticoneDropdown_vram1.DisplayMember = Nothing
+        SiticoneDropdown_vram1.DropdownBackColor = Color.White
+        SiticoneDropdown_vram1.DropdownCornerRadius = 8
+        SiticoneDropdown_vram1.DropdownWidth = 0
+        SiticoneDropdown_vram1.DropShadowEnabled = False
+        SiticoneDropdown_vram1.Font = New Font("Segoe UI", 10F)
+        SiticoneDropdown_vram1.ForeColor = Color.DimGray
+        SiticoneDropdown_vram1.HoveredItemBackColor = Color.LightGray
+        SiticoneDropdown_vram1.HoveredItemTextColor = Color.Black
+        SiticoneDropdown_vram1.IsReadonly = False
+        SiticoneDropdown_vram1.ItemHeight = 30
+        SiticoneDropdown_vram1.Items.AddRange(New String() {"0 GB (no second GPU)", "1 GB", "2 GB", "3 GB", "4 GB", "6 GB", "8 GB", "10 GB", "11 GB", "12 GB", "16 GB", "18 GB", "20 GB", "24 GB", "32 GB", "36 GB", "40 GB", "48 GB", "64 GB", "72 GB", "80 GB", "96 GB", "120 GB", "128 GB", "144 GB", "192 GB", "256 GB", "512 GB", "1024 GB"})
+        SiticoneDropdown_vram1.Location = New Point(76, 77)
+        SiticoneDropdown_vram1.MaxDropDownItems = 8
+        SiticoneDropdown_vram1.Name = "SiticoneDropdown_vram1"
+        SiticoneDropdown_vram1.NotFoundBackColor = Color.Transparent
+        SiticoneDropdown_vram1.NotFoundFont = Nothing
+        SiticoneDropdown_vram1.NotFoundTextColor = Color.Gray
+        SiticoneDropdown_vram1.PlaceholderColor = Color.Gray
+        SiticoneDropdown_vram1.PlaceholderDisappearsOnFocus = False
+        SiticoneDropdown_vram1.PlaceholderText = "Select VRAM Size "
+        SiticoneDropdown_vram1.SearchTextColor = Color.DimGray
+        SiticoneDropdown_vram1.SearchTextFont = Nothing
+        SiticoneDropdown_vram1.SelectedIndex = -1
+        SiticoneDropdown_vram1.SelectedItem = Nothing
+        SiticoneDropdown_vram1.SelectedItemBackColor = Color.LightBlue
+        SiticoneDropdown_vram1.SelectedItemTextColor = Color.Black
+        SiticoneDropdown_vram1.SelectedValue = Nothing
+        SiticoneDropdown_vram1.Size = New Size(231, 30)
+        SiticoneDropdown_vram1.TabIndex = 69
+        ToolTip1.SetToolTip(SiticoneDropdown_vram1, "Select the total available VRAM (video memory) of your second GPU or unified memory system.")
+        SiticoneDropdown_vram1.UnselectedItemTextColor = Color.Black
+        SiticoneDropdown_vram1.ValueMember = Nothing
+        ' 
+        ' SiticoneDropdown_vram_base1
+        ' 
+        SiticoneDropdown_vram_base1.AllowMultipleSelection = False
+        SiticoneDropdown_vram_base1.BackColor = Color.FromArgb(CByte(209), CByte(232), CByte(255))
+        SiticoneDropdown_vram_base1.BorderColor = Color.Gray
+        SiticoneDropdown_vram_base1.BorderSize = 2
+        SiticoneDropdown_vram_base1.CanBeep = False
+        SiticoneDropdown_vram_base1.CanShake = True
+        SiticoneDropdown_vram_base1.CornerRadius = 8
+        SiticoneDropdown_vram_base1.DataSource = Nothing
+        SiticoneDropdown_vram_base1.DisplayMember = Nothing
+        SiticoneDropdown_vram_base1.DropdownBackColor = Color.White
+        SiticoneDropdown_vram_base1.DropdownCornerRadius = 8
+        SiticoneDropdown_vram_base1.DropdownWidth = 0
+        SiticoneDropdown_vram_base1.DropShadowEnabled = False
+        SiticoneDropdown_vram_base1.Font = New Font("Segoe UI", 10F)
+        SiticoneDropdown_vram_base1.ForeColor = Color.DimGray
+        SiticoneDropdown_vram_base1.HoveredItemBackColor = Color.LightGray
+        SiticoneDropdown_vram_base1.HoveredItemTextColor = Color.Black
+        SiticoneDropdown_vram_base1.IsReadonly = False
+        SiticoneDropdown_vram_base1.ItemHeight = 30
+        SiticoneDropdown_vram_base1.Items.AddRange(New String() {"0 GB", "0.5 GB (Dedicated / Headless)", "1.0 GB", "1.2 GB", "1.4 GB", "1.6 GB (Standard)", "1.8 GB", "2.0 GB", "2.2 GB (Multi-Monitor / 4K)"})
+        SiticoneDropdown_vram_base1.Location = New Point(428, 77)
+        SiticoneDropdown_vram_base1.MaxDropDownItems = 8
+        SiticoneDropdown_vram_base1.Name = "SiticoneDropdown_vram_base1"
+        SiticoneDropdown_vram_base1.NotFoundBackColor = Color.Transparent
+        SiticoneDropdown_vram_base1.NotFoundFont = Nothing
+        SiticoneDropdown_vram_base1.NotFoundTextColor = Color.Gray
+        SiticoneDropdown_vram_base1.PlaceholderColor = Color.Gray
+        SiticoneDropdown_vram_base1.PlaceholderDisappearsOnFocus = False
+        SiticoneDropdown_vram_base1.PlaceholderText = "Select VRAM Size "
+        SiticoneDropdown_vram_base1.SearchTextColor = Color.DimGray
+        SiticoneDropdown_vram_base1.SearchTextFont = Nothing
+        SiticoneDropdown_vram_base1.SelectedIndex = -1
+        SiticoneDropdown_vram_base1.SelectedItem = Nothing
+        SiticoneDropdown_vram_base1.SelectedItemBackColor = Color.LightBlue
+        SiticoneDropdown_vram_base1.SelectedItemTextColor = Color.Black
+        SiticoneDropdown_vram_base1.SelectedValue = Nothing
+        SiticoneDropdown_vram_base1.Size = New Size(231, 30)
+        SiticoneDropdown_vram_base1.TabIndex = 71
+        ToolTip1.SetToolTip(SiticoneDropdown_vram_base1, "Select the base VRAM overhead reserved by the OS, display output, and CUDA runtime (e.g., 0.5 GB for headless GPUs, 1.6 GB for standard desktop use).")
+        SiticoneDropdown_vram_base1.UnselectedItemTextColor = Color.Black
+        SiticoneDropdown_vram_base1.ValueMember = Nothing
+        ' 
+        ' SiticoneLabel_vram_base1
+        ' 
+        SiticoneLabel_vram_base1.BackColor = Color.Transparent
+        SiticoneLabel_vram_base1.Font = New Font("Segoe UI", 10F)
+        SiticoneLabel_vram_base1.Location = New Point(326, 83)
+        SiticoneLabel_vram_base1.Name = "SiticoneLabel_vram_base1"
+        SiticoneLabel_vram_base1.Size = New Size(96, 21)
+        SiticoneLabel_vram_base1.TabIndex = 72
+        SiticoneLabel_vram_base1.Text = "VRAM1 Base:"
+        ' 
+        ' SiticoneLabel_vram
+        ' 
+        SiticoneLabel_vram.BackColor = Color.Transparent
+        SiticoneLabel_vram.Font = New Font("Segoe UI", 10F)
+        SiticoneLabel_vram.Location = New Point(7, 45)
+        SiticoneLabel_vram.Name = "SiticoneLabel_vram"
+        SiticoneLabel_vram.Size = New Size(63, 21)
+        SiticoneLabel_vram.TabIndex = 58
+        SiticoneLabel_vram.Text = "VRAM:"
+        ' 
+        ' PictureBox_vram_bar
+        ' 
+        PictureBox_vram_bar.Location = New Point(1, 113)
+        PictureBox_vram_bar.Name = "PictureBox_vram_bar"
+        PictureBox_vram_bar.Size = New Size(1440, 55)
+        PictureBox_vram_bar.TabIndex = 56
+        PictureBox_vram_bar.TabStop = False
+        ' 
+        ' SiticoneDropdown_vram
+        ' 
+        SiticoneDropdown_vram.AllowMultipleSelection = False
+        SiticoneDropdown_vram.BackColor = Color.FromArgb(CByte(209), CByte(232), CByte(255))
+        SiticoneDropdown_vram.BorderColor = Color.Gray
+        SiticoneDropdown_vram.BorderSize = 2
+        SiticoneDropdown_vram.CanBeep = False
+        SiticoneDropdown_vram.CanShake = True
+        SiticoneDropdown_vram.CornerRadius = 8
+        SiticoneDropdown_vram.DataSource = Nothing
+        SiticoneDropdown_vram.DisplayMember = Nothing
+        SiticoneDropdown_vram.DropdownBackColor = Color.White
+        SiticoneDropdown_vram.DropdownCornerRadius = 8
+        SiticoneDropdown_vram.DropdownWidth = 0
+        SiticoneDropdown_vram.DropShadowEnabled = False
+        SiticoneDropdown_vram.Font = New Font("Segoe UI", 10F)
+        SiticoneDropdown_vram.ForeColor = Color.DimGray
+        SiticoneDropdown_vram.HoveredItemBackColor = Color.LightGray
+        SiticoneDropdown_vram.HoveredItemTextColor = Color.Black
+        SiticoneDropdown_vram.IsReadonly = False
+        SiticoneDropdown_vram.ItemHeight = 30
+        SiticoneDropdown_vram.Items.AddRange(New String() {"1 GB", "2 GB", "3 GB", "4 GB", "6 GB", "8 GB", "10 GB", "11 GB", "12 GB", "16 GB", "18 GB", "20 GB", "24 GB", "32 GB", "36 GB", "40 GB", "48 GB", "64 GB", "72 GB", "80 GB", "96 GB", "120 GB", "128 GB", "144 GB", "192 GB", "256 GB", "512 GB", "1024 GB"})
+        SiticoneDropdown_vram.Location = New Point(76, 39)
+        SiticoneDropdown_vram.MaxDropDownItems = 8
+        SiticoneDropdown_vram.Name = "SiticoneDropdown_vram"
+        SiticoneDropdown_vram.NotFoundBackColor = Color.Transparent
+        SiticoneDropdown_vram.NotFoundFont = Nothing
+        SiticoneDropdown_vram.NotFoundTextColor = Color.Gray
+        SiticoneDropdown_vram.PlaceholderColor = Color.Gray
+        SiticoneDropdown_vram.PlaceholderDisappearsOnFocus = False
+        SiticoneDropdown_vram.PlaceholderText = "Select VRAM Size "
+        SiticoneDropdown_vram.SearchTextColor = Color.DimGray
+        SiticoneDropdown_vram.SearchTextFont = Nothing
+        SiticoneDropdown_vram.SelectedIndex = -1
+        SiticoneDropdown_vram.SelectedItem = Nothing
+        SiticoneDropdown_vram.SelectedItemBackColor = Color.LightBlue
+        SiticoneDropdown_vram.SelectedItemTextColor = Color.Black
+        SiticoneDropdown_vram.SelectedValue = Nothing
+        SiticoneDropdown_vram.Size = New Size(231, 30)
+        SiticoneDropdown_vram.TabIndex = 54
+        ToolTip1.SetToolTip(SiticoneDropdown_vram, "Select the total available VRAM (video memory) of your main GPU or unified memory system.")
+        SiticoneDropdown_vram.UnselectedItemTextColor = Color.Black
+        SiticoneDropdown_vram.ValueMember = Nothing
+        ' 
+        ' SiticoneDropdown_calc_ctx
+        ' 
+        SiticoneDropdown_calc_ctx.AllowMultipleSelection = False
+        SiticoneDropdown_calc_ctx.BackColor = Color.FromArgb(CByte(209), CByte(232), CByte(255))
+        SiticoneDropdown_calc_ctx.BorderColor = Color.Gray
+        SiticoneDropdown_calc_ctx.BorderSize = 2
+        SiticoneDropdown_calc_ctx.CanBeep = False
+        SiticoneDropdown_calc_ctx.CanShake = True
+        SiticoneDropdown_calc_ctx.CornerRadius = 8
+        SiticoneDropdown_calc_ctx.DataSource = Nothing
+        SiticoneDropdown_calc_ctx.DisplayMember = Nothing
+        SiticoneDropdown_calc_ctx.DropdownBackColor = Color.White
+        SiticoneDropdown_calc_ctx.DropdownCornerRadius = 8
+        SiticoneDropdown_calc_ctx.DropdownWidth = 0
+        SiticoneDropdown_calc_ctx.DropShadowEnabled = False
+        SiticoneDropdown_calc_ctx.Font = New Font("Segoe UI", 10F)
+        SiticoneDropdown_calc_ctx.ForeColor = Color.DimGray
+        SiticoneDropdown_calc_ctx.HoveredItemBackColor = Color.LightGray
+        SiticoneDropdown_calc_ctx.HoveredItemTextColor = Color.Black
+        SiticoneDropdown_calc_ctx.IsReadonly = False
+        SiticoneDropdown_calc_ctx.ItemHeight = 30
+        SiticoneDropdown_calc_ctx.Items.AddRange(New String() {"512", "1024", "2048", "4096", "8192", "12288", "16384", "24576", "32768", "49152", "65536", "98304", "131072", "196608", "262144", "524288", "1048576", "2097152"})
+        SiticoneDropdown_calc_ctx.Location = New Point(1138, 40)
+        SiticoneDropdown_calc_ctx.MaxDropDownItems = 8
+        SiticoneDropdown_calc_ctx.Name = "SiticoneDropdown_calc_ctx"
+        SiticoneDropdown_calc_ctx.NotFoundBackColor = Color.Transparent
+        SiticoneDropdown_calc_ctx.NotFoundFont = Nothing
+        SiticoneDropdown_calc_ctx.NotFoundTextColor = Color.Gray
+        SiticoneDropdown_calc_ctx.PlaceholderColor = Color.Gray
+        SiticoneDropdown_calc_ctx.PlaceholderDisappearsOnFocus = False
+        SiticoneDropdown_calc_ctx.PlaceholderText = "Select num_ctx"
+        SiticoneDropdown_calc_ctx.SearchTextColor = Color.DimGray
+        SiticoneDropdown_calc_ctx.SearchTextFont = Nothing
+        SiticoneDropdown_calc_ctx.SelectedIndex = -1
+        SiticoneDropdown_calc_ctx.SelectedItem = Nothing
+        SiticoneDropdown_calc_ctx.SelectedItemBackColor = Color.LightBlue
+        SiticoneDropdown_calc_ctx.SelectedItemTextColor = Color.Black
+        SiticoneDropdown_calc_ctx.SelectedValue = Nothing
+        SiticoneDropdown_calc_ctx.Size = New Size(135, 30)
+        SiticoneDropdown_calc_ctx.TabIndex = 55
+        ToolTip1.SetToolTip(SiticoneDropdown_calc_ctx, "Select the target context window size (in tokens) to preview the estimated KV cache and VRAM usage.")
+        SiticoneDropdown_calc_ctx.UnselectedItemTextColor = Color.Black
+        SiticoneDropdown_calc_ctx.ValueMember = Nothing
+        ' 
+        ' SiticoneLabel_num_ctx
+        ' 
+        SiticoneLabel_num_ctx.BackColor = Color.Transparent
+        SiticoneLabel_num_ctx.Font = New Font("Segoe UI", 10F)
+        SiticoneLabel_num_ctx.Location = New Point(974, 45)
+        SiticoneLabel_num_ctx.Name = "SiticoneLabel_num_ctx"
+        SiticoneLabel_num_ctx.Size = New Size(157, 21)
+        SiticoneLabel_num_ctx.TabIndex = 59
+        SiticoneLabel_num_ctx.Text = "Context Size (num_ctx):"
+        ' 
+        ' SiticoneDropdown_vram_base
+        ' 
+        SiticoneDropdown_vram_base.AllowMultipleSelection = False
+        SiticoneDropdown_vram_base.BackColor = Color.FromArgb(CByte(209), CByte(232), CByte(255))
+        SiticoneDropdown_vram_base.BorderColor = Color.Gray
+        SiticoneDropdown_vram_base.BorderSize = 2
+        SiticoneDropdown_vram_base.CanBeep = False
+        SiticoneDropdown_vram_base.CanShake = True
+        SiticoneDropdown_vram_base.CornerRadius = 8
+        SiticoneDropdown_vram_base.DataSource = Nothing
+        SiticoneDropdown_vram_base.DisplayMember = Nothing
+        SiticoneDropdown_vram_base.DropdownBackColor = Color.White
+        SiticoneDropdown_vram_base.DropdownCornerRadius = 8
+        SiticoneDropdown_vram_base.DropdownWidth = 0
+        SiticoneDropdown_vram_base.DropShadowEnabled = False
+        SiticoneDropdown_vram_base.Font = New Font("Segoe UI", 10F)
+        SiticoneDropdown_vram_base.ForeColor = Color.DimGray
+        SiticoneDropdown_vram_base.HoveredItemBackColor = Color.LightGray
+        SiticoneDropdown_vram_base.HoveredItemTextColor = Color.Black
+        SiticoneDropdown_vram_base.IsReadonly = False
+        SiticoneDropdown_vram_base.ItemHeight = 30
+        SiticoneDropdown_vram_base.Items.AddRange(New String() {"0 GB", "0.5 GB (Dedicated / Headless)", "1.0 GB", "1.2 GB", "1.4 GB", "1.6 GB (Standard)", "1.8 GB", "2.0 GB", "2.2 GB (Multi-Monitor / 4K)"})
+        SiticoneDropdown_vram_base.Location = New Point(428, 39)
+        SiticoneDropdown_vram_base.MaxDropDownItems = 8
+        SiticoneDropdown_vram_base.Name = "SiticoneDropdown_vram_base"
+        SiticoneDropdown_vram_base.NotFoundBackColor = Color.Transparent
+        SiticoneDropdown_vram_base.NotFoundFont = Nothing
+        SiticoneDropdown_vram_base.NotFoundTextColor = Color.Gray
+        SiticoneDropdown_vram_base.PlaceholderColor = Color.Gray
+        SiticoneDropdown_vram_base.PlaceholderDisappearsOnFocus = False
+        SiticoneDropdown_vram_base.PlaceholderText = "Select VRAM Size "
+        SiticoneDropdown_vram_base.SearchTextColor = Color.DimGray
+        SiticoneDropdown_vram_base.SearchTextFont = Nothing
+        SiticoneDropdown_vram_base.SelectedIndex = -1
+        SiticoneDropdown_vram_base.SelectedItem = Nothing
+        SiticoneDropdown_vram_base.SelectedItemBackColor = Color.LightBlue
+        SiticoneDropdown_vram_base.SelectedItemTextColor = Color.Black
+        SiticoneDropdown_vram_base.SelectedValue = Nothing
+        SiticoneDropdown_vram_base.Size = New Size(231, 30)
+        SiticoneDropdown_vram_base.TabIndex = 60
+        ToolTip1.SetToolTip(SiticoneDropdown_vram_base, "Select the base VRAM overhead reserved by the OS, display output, and CUDA runtime (e.g., 0.5 GB for headless GPUs, 1.6 GB for standard desktop use).")
+        SiticoneDropdown_vram_base.UnselectedItemTextColor = Color.Black
+        SiticoneDropdown_vram_base.ValueMember = Nothing
+        ' 
         ' SiticoneFlatPanel4
         ' 
         SiticoneFlatPanel4.BackColor = Color.Transparent
         SiticoneFlatPanel4.Controls.Add(SiticoneLabel28)
         SiticoneFlatPanel4.Controls.Add(SiticoneToggleSwitch_use_num_ctx)
-        SiticoneFlatPanel4.Location = New Point(961, 69)
+        SiticoneFlatPanel4.Location = New Point(1284, 43)
         SiticoneFlatPanel4.MinimumSize = New Size(20, 20)
         SiticoneFlatPanel4.Name = "SiticoneFlatPanel4"
-        SiticoneFlatPanel4.Size = New Size(220, 25)
+        SiticoneFlatPanel4.Size = New Size(159, 25)
         SiticoneFlatPanel4.TabIndex = 68
         ' 
         ' SiticoneLabel28
@@ -693,9 +1046,9 @@ Partial Class Form1
         SiticoneLabel28.BackColor = Color.Transparent
         SiticoneLabel28.Dock = DockStyle.Right
         SiticoneLabel28.Font = New Font("Segoe UI", 10F)
-        SiticoneLabel28.Location = New Point(56, 0)
+        SiticoneLabel28.Location = New Point(61, 0)
         SiticoneLabel28.Name = "SiticoneLabel28"
-        SiticoneLabel28.Size = New Size(164, 25)
+        SiticoneLabel28.Size = New Size(98, 25)
         SiticoneLabel28.TabIndex = 55
         SiticoneLabel28.Text = "Use num_ctx"
         SiticoneLabel28.TextAlign = ContentAlignment.MiddleLeft
@@ -745,6 +1098,35 @@ Partial Class Form1
         SiticoneToggleSwitch_use_num_ctx.ToolTipText = ""
         SiticoneToggleSwitch_use_num_ctx.TrackDeviceTheme = True
         ' 
+        ' SiticoneLabel_vram_base
+        ' 
+        SiticoneLabel_vram_base.BackColor = Color.Transparent
+        SiticoneLabel_vram_base.Font = New Font("Segoe UI", 10F)
+        SiticoneLabel_vram_base.Location = New Point(326, 45)
+        SiticoneLabel_vram_base.Name = "SiticoneLabel_vram_base"
+        SiticoneLabel_vram_base.Size = New Size(96, 21)
+        SiticoneLabel_vram_base.TabIndex = 61
+        SiticoneLabel_vram_base.Text = "VRAM Base:"
+        ' 
+        ' SiticoneAuraGroupBox_chip_model_out
+        ' 
+        SiticoneAuraGroupBox_chip_model_out.AccentLineColor = Color.FromArgb(CByte(0), CByte(122), CByte(204))
+        SiticoneAuraGroupBox_chip_model_out.BackColor = Color.Transparent
+        SiticoneAuraGroupBox_chip_model_out.BorderColor = Color.FromArgb(CByte(201), CByte(207), CByte(216))
+        SiticoneAuraGroupBox_chip_model_out.Controls.Add(SiticoneChip_model_info_Speech)
+        SiticoneAuraGroupBox_chip_model_out.Controls.Add(SiticoneChip_model_info_Diffusion)
+        SiticoneAuraGroupBox_chip_model_out.FillColor = Color.White
+        SiticoneAuraGroupBox_chip_model_out.HeaderColor1 = Color.FromArgb(CByte(240), CByte(242), CByte(245))
+        SiticoneAuraGroupBox_chip_model_out.HeaderColor2 = Color.FromArgb(CByte(224), CByte(228), CByte(233))
+        SiticoneAuraGroupBox_chip_model_out.Location = New Point(1183, 38)
+        SiticoneAuraGroupBox_chip_model_out.Name = "SiticoneAuraGroupBox_chip_model_out"
+        SiticoneAuraGroupBox_chip_model_out.Padding = New Padding(8, 40, 8, 8)
+        SiticoneAuraGroupBox_chip_model_out.Size = New Size(265, 110)
+        SiticoneAuraGroupBox_chip_model_out.TabIndex = 73
+        SiticoneAuraGroupBox_chip_model_out.Text = "Model Output"
+        SiticoneAuraGroupBox_chip_model_out.TitleFont = New Font("Segoe UI Semibold", 10F, FontStyle.Bold)
+        SiticoneAuraGroupBox_chip_model_out.TitleTextColor = Color.FromArgb(CByte(55), CByte(65), CByte(81))
+        ' 
         ' SiticoneChip_model_info_Speech
         ' 
         SiticoneChip_model_info_Speech.AccentColor = Color.FromArgb(CByte(0), CByte(122), CByte(204))
@@ -772,14 +1154,14 @@ Partial Class Form1
         SiticoneChip_model_info_Speech.EnableHoverAnimation = False
         SiticoneChip_model_info_Speech.EnableRipples = False
         SiticoneChip_model_info_Speech.EnableSelection = False
-        SiticoneChip_model_info_Speech.FillColor = Color.FromArgb(CByte(255), CByte(192), CByte(192))
-        SiticoneChip_model_info_Speech.Font = New Font("Segoe UI", 12F, FontStyle.Bold)
+        SiticoneChip_model_info_Speech.FillColor = Color.Silver
+        SiticoneChip_model_info_Speech.Font = New Font("Segoe UI", 9.75F, FontStyle.Bold, GraphicsUnit.Point, CByte(0))
         SiticoneChip_model_info_Speech.ForeColor = Color.FromArgb(CByte(20), CByte(20), CByte(20))
         SiticoneChip_model_info_Speech.Group = ""
-        SiticoneChip_model_info_Speech.HoverColor = Color.FromArgb(CByte(255), CByte(192), CByte(192))
+        SiticoneChip_model_info_Speech.HoverColor = Color.Silver
         SiticoneChip_model_info_Speech.HoverTextColor = Color.Empty
         SiticoneChip_model_info_Speech.IsSelected = False
-        SiticoneChip_model_info_Speech.Location = New Point(1187, 31)
+        SiticoneChip_model_info_Speech.Location = New Point(6, 40)
         SiticoneChip_model_info_Speech.Name = "SiticoneChip_model_info_Speech"
         SiticoneChip_model_info_Speech.Padding = New Padding(8, 4, 8, 4)
         SiticoneChip_model_info_Speech.PressedColor = Color.FromArgb(CByte(224), CByte(224), CByte(224))
@@ -791,467 +1173,12 @@ Partial Class Form1
         SiticoneChip_model_info_Speech.ShowCheckmark = True
         SiticoneChip_model_info_Speech.ShowCloseButton = False
         SiticoneChip_model_info_Speech.ShowCloseButtonBorder = False
-        SiticoneChip_model_info_Speech.Size = New Size(130, 29)
+        SiticoneChip_model_info_Speech.Size = New Size(125, 29)
         SiticoneChip_model_info_Speech.TabIndex = 67
         SiticoneChip_model_info_Speech.Text = "speech"
         ToolTip1.SetToolTip(SiticoneChip_model_info_Speech, "Indicates whether the model can generate voices from text.")
         SiticoneChip_model_info_Speech.TopLeftRadius = 20F
         SiticoneChip_model_info_Speech.TopRightRadius = 20F
-        ' 
-        ' SiticoneLabel_model_info_show
-        ' 
-        SiticoneLabel_model_info_show.BackColor = Color.Transparent
-        SiticoneLabel_model_info_show.Font = New Font("Segoe UI", 10F)
-        SiticoneLabel_model_info_show.Location = New Point(10, 367)
-        SiticoneLabel_model_info_show.Name = "SiticoneLabel_model_info_show"
-        SiticoneLabel_model_info_show.Size = New Size(151, 21)
-        SiticoneLabel_model_info_show.TabIndex = 66
-        SiticoneLabel_model_info_show.Text = "Model Info (/api/show):"
-        ' 
-        ' SiticoneLabel_model_info_tags
-        ' 
-        SiticoneLabel_model_info_tags.BackColor = Color.Transparent
-        SiticoneLabel_model_info_tags.Font = New Font("Segoe UI", 10F)
-        SiticoneLabel_model_info_tags.Location = New Point(10, 138)
-        SiticoneLabel_model_info_tags.Name = "SiticoneLabel_model_info_tags"
-        SiticoneLabel_model_info_tags.Size = New Size(151, 21)
-        SiticoneLabel_model_info_tags.TabIndex = 65
-        SiticoneLabel_model_info_tags.Text = "Model Info (/api/tags):"
-        ' 
-        ' SiticoneChip_model_info_insert
-        ' 
-        SiticoneChip_model_info_insert.AccentColor = Color.FromArgb(CByte(0), CByte(122), CByte(204))
-        SiticoneChip_model_info_insert.AutoDisposeOnClose = True
-        SiticoneChip_model_info_insert.Avatar = Nothing
-        SiticoneChip_model_info_insert.BackColor = Color.Transparent
-        SiticoneChip_model_info_insert.BorderColor = Color.FromArgb(CByte(210), CByte(210), CByte(210))
-        SiticoneChip_model_info_insert.BorderWidth = 1
-        SiticoneChip_model_info_insert.BottomLeftRadius = 20F
-        SiticoneChip_model_info_insert.BottomRightRadius = 20F
-        SiticoneChip_model_info_insert.CheckmarkColor = Color.FromArgb(CByte(64), CByte(64), CByte(64))
-        SiticoneChip_model_info_insert.CheckmarkPadding = New Padding(8, 8, 0, 8)
-        SiticoneChip_model_info_insert.CheckmarkScale = 0.6F
-        SiticoneChip_model_info_insert.CheckmarkThickness = 2F
-        SiticoneChip_model_info_insert.CheckmarkWidth = 20
-        SiticoneChip_model_info_insert.CloseButtonBorderColor = Color.FromArgb(CByte(128), CByte(128), CByte(128))
-        SiticoneChip_model_info_insert.CloseButtonBorderThickness = 1F
-        SiticoneChip_model_info_insert.CloseButtonHoverBackColor = Color.FromArgb(CByte(30), CByte(128), CByte(128), CByte(128))
-        SiticoneChip_model_info_insert.CloseIconColor = Color.Black
-        SiticoneChip_model_info_insert.CloseIconHoverColor = Color.FromArgb(CByte(64), CByte(64), CByte(64))
-        SiticoneChip_model_info_insert.CloseIconInnerPadding = 4
-        SiticoneChip_model_info_insert.CloseIconPadding = New Padding(8)
-        SiticoneChip_model_info_insert.CloseIconSize = 20
-        SiticoneChip_model_info_insert.CloseIconThickness = 1.5F
-        SiticoneChip_model_info_insert.EnableHoverAnimation = False
-        SiticoneChip_model_info_insert.EnableRipples = False
-        SiticoneChip_model_info_insert.EnableSelection = False
-        SiticoneChip_model_info_insert.FillColor = Color.FromArgb(CByte(255), CByte(192), CByte(192))
-        SiticoneChip_model_info_insert.Font = New Font("Segoe UI", 12F, FontStyle.Bold)
-        SiticoneChip_model_info_insert.ForeColor = Color.FromArgb(CByte(20), CByte(20), CByte(20))
-        SiticoneChip_model_info_insert.Group = ""
-        SiticoneChip_model_info_insert.HoverColor = Color.FromArgb(CByte(255), CByte(192), CByte(192))
-        SiticoneChip_model_info_insert.HoverTextColor = Color.Empty
-        SiticoneChip_model_info_insert.IsSelected = False
-        SiticoneChip_model_info_insert.Location = New Point(139, 31)
-        SiticoneChip_model_info_insert.Name = "SiticoneChip_model_info_insert"
-        SiticoneChip_model_info_insert.Padding = New Padding(8, 4, 8, 4)
-        SiticoneChip_model_info_insert.PressedColor = Color.FromArgb(CByte(224), CByte(224), CByte(224))
-        SiticoneChip_model_info_insert.RippleColor = Color.Gray
-        SiticoneChip_model_info_insert.RippleDurationMS = 500
-        SiticoneChip_model_info_insert.RippleOpacity = 0.1F
-        SiticoneChip_model_info_insert.SelectedFillColor = Color.FromArgb(CByte(192), CByte(255), CByte(192))
-        SiticoneChip_model_info_insert.SelectedTextColor = Color.Empty
-        SiticoneChip_model_info_insert.ShowCheckmark = True
-        SiticoneChip_model_info_insert.ShowCloseButton = False
-        SiticoneChip_model_info_insert.ShowCloseButtonBorder = False
-        SiticoneChip_model_info_insert.Size = New Size(130, 29)
-        SiticoneChip_model_info_insert.TabIndex = 64
-        SiticoneChip_model_info_insert.Text = "insert"
-        ToolTip1.SetToolTip(SiticoneChip_model_info_insert, "Indicates whether the model supports fill-in-the-middle (FIM) text or code insertion.")
-        SiticoneChip_model_info_insert.TopLeftRadius = 20F
-        SiticoneChip_model_info_insert.TopRightRadius = 20F
-        ' 
-        ' SiticoneChip_model_info_Rerank
-        ' 
-        SiticoneChip_model_info_Rerank.AccentColor = Color.FromArgb(CByte(0), CByte(122), CByte(204))
-        SiticoneChip_model_info_Rerank.AutoDisposeOnClose = True
-        SiticoneChip_model_info_Rerank.Avatar = Nothing
-        SiticoneChip_model_info_Rerank.BackColor = Color.Transparent
-        SiticoneChip_model_info_Rerank.BorderColor = Color.FromArgb(CByte(210), CByte(210), CByte(210))
-        SiticoneChip_model_info_Rerank.BorderWidth = 1
-        SiticoneChip_model_info_Rerank.BottomLeftRadius = 20F
-        SiticoneChip_model_info_Rerank.BottomRightRadius = 20F
-        SiticoneChip_model_info_Rerank.CheckmarkColor = Color.FromArgb(CByte(64), CByte(64), CByte(64))
-        SiticoneChip_model_info_Rerank.CheckmarkPadding = New Padding(8, 8, 0, 8)
-        SiticoneChip_model_info_Rerank.CheckmarkScale = 0.6F
-        SiticoneChip_model_info_Rerank.CheckmarkThickness = 2F
-        SiticoneChip_model_info_Rerank.CheckmarkWidth = 20
-        SiticoneChip_model_info_Rerank.CloseButtonBorderColor = Color.FromArgb(CByte(128), CByte(128), CByte(128))
-        SiticoneChip_model_info_Rerank.CloseButtonBorderThickness = 1F
-        SiticoneChip_model_info_Rerank.CloseButtonHoverBackColor = Color.FromArgb(CByte(30), CByte(128), CByte(128), CByte(128))
-        SiticoneChip_model_info_Rerank.CloseIconColor = Color.Black
-        SiticoneChip_model_info_Rerank.CloseIconHoverColor = Color.FromArgb(CByte(64), CByte(64), CByte(64))
-        SiticoneChip_model_info_Rerank.CloseIconInnerPadding = 4
-        SiticoneChip_model_info_Rerank.CloseIconPadding = New Padding(8)
-        SiticoneChip_model_info_Rerank.CloseIconSize = 20
-        SiticoneChip_model_info_Rerank.CloseIconThickness = 1.5F
-        SiticoneChip_model_info_Rerank.EnableHoverAnimation = False
-        SiticoneChip_model_info_Rerank.EnableRipples = False
-        SiticoneChip_model_info_Rerank.EnableSelection = False
-        SiticoneChip_model_info_Rerank.FillColor = Color.FromArgb(CByte(255), CByte(192), CByte(192))
-        SiticoneChip_model_info_Rerank.Font = New Font("Segoe UI", 12F, FontStyle.Bold)
-        SiticoneChip_model_info_Rerank.ForeColor = Color.FromArgb(CByte(20), CByte(20), CByte(20))
-        SiticoneChip_model_info_Rerank.Group = ""
-        SiticoneChip_model_info_Rerank.HoverColor = Color.FromArgb(CByte(255), CByte(192), CByte(192))
-        SiticoneChip_model_info_Rerank.HoverTextColor = Color.Empty
-        SiticoneChip_model_info_Rerank.IsSelected = False
-        SiticoneChip_model_info_Rerank.Location = New Point(401, 31)
-        SiticoneChip_model_info_Rerank.Name = "SiticoneChip_model_info_Rerank"
-        SiticoneChip_model_info_Rerank.Padding = New Padding(8, 4, 8, 4)
-        SiticoneChip_model_info_Rerank.PressedColor = Color.FromArgb(CByte(224), CByte(224), CByte(224))
-        SiticoneChip_model_info_Rerank.RippleColor = Color.Gray
-        SiticoneChip_model_info_Rerank.RippleDurationMS = 500
-        SiticoneChip_model_info_Rerank.RippleOpacity = 0.1F
-        SiticoneChip_model_info_Rerank.SelectedFillColor = Color.FromArgb(CByte(192), CByte(255), CByte(192))
-        SiticoneChip_model_info_Rerank.SelectedTextColor = Color.Empty
-        SiticoneChip_model_info_Rerank.ShowCheckmark = True
-        SiticoneChip_model_info_Rerank.ShowCloseButton = False
-        SiticoneChip_model_info_Rerank.ShowCloseButtonBorder = False
-        SiticoneChip_model_info_Rerank.Size = New Size(130, 29)
-        SiticoneChip_model_info_Rerank.TabIndex = 63
-        SiticoneChip_model_info_Rerank.Text = "rerank"
-        ToolTip1.SetToolTip(SiticoneChip_model_info_Rerank, "Indicates whether the model supports reranking search results by relevance.")
-        SiticoneChip_model_info_Rerank.TopLeftRadius = 20F
-        SiticoneChip_model_info_Rerank.TopRightRadius = 20F
-        ' 
-        ' SiticoneChip_model_info_Completion
-        ' 
-        SiticoneChip_model_info_Completion.AccentColor = Color.FromArgb(CByte(0), CByte(122), CByte(204))
-        SiticoneChip_model_info_Completion.AutoDisposeOnClose = True
-        SiticoneChip_model_info_Completion.Avatar = Nothing
-        SiticoneChip_model_info_Completion.BackColor = Color.Transparent
-        SiticoneChip_model_info_Completion.BorderColor = Color.FromArgb(CByte(210), CByte(210), CByte(210))
-        SiticoneChip_model_info_Completion.BorderWidth = 1
-        SiticoneChip_model_info_Completion.BottomLeftRadius = 20F
-        SiticoneChip_model_info_Completion.BottomRightRadius = 20F
-        SiticoneChip_model_info_Completion.CheckmarkColor = Color.FromArgb(CByte(64), CByte(64), CByte(64))
-        SiticoneChip_model_info_Completion.CheckmarkPadding = New Padding(8, 8, 0, 8)
-        SiticoneChip_model_info_Completion.CheckmarkScale = 0.6F
-        SiticoneChip_model_info_Completion.CheckmarkThickness = 2F
-        SiticoneChip_model_info_Completion.CheckmarkWidth = 20
-        SiticoneChip_model_info_Completion.CloseButtonBorderColor = Color.FromArgb(CByte(128), CByte(128), CByte(128))
-        SiticoneChip_model_info_Completion.CloseButtonBorderThickness = 1F
-        SiticoneChip_model_info_Completion.CloseButtonHoverBackColor = Color.FromArgb(CByte(30), CByte(128), CByte(128), CByte(128))
-        SiticoneChip_model_info_Completion.CloseIconColor = Color.Black
-        SiticoneChip_model_info_Completion.CloseIconHoverColor = Color.FromArgb(CByte(64), CByte(64), CByte(64))
-        SiticoneChip_model_info_Completion.CloseIconInnerPadding = 4
-        SiticoneChip_model_info_Completion.CloseIconPadding = New Padding(8)
-        SiticoneChip_model_info_Completion.CloseIconSize = 20
-        SiticoneChip_model_info_Completion.CloseIconThickness = 1.5F
-        SiticoneChip_model_info_Completion.EnableHoverAnimation = True
-        SiticoneChip_model_info_Completion.EnableRipples = True
-        SiticoneChip_model_info_Completion.EnableSelection = False
-        SiticoneChip_model_info_Completion.FillColor = Color.FromArgb(CByte(255), CByte(192), CByte(192))
-        SiticoneChip_model_info_Completion.Font = New Font("Segoe UI", 12F, FontStyle.Bold)
-        SiticoneChip_model_info_Completion.ForeColor = Color.FromArgb(CByte(20), CByte(20), CByte(20))
-        SiticoneChip_model_info_Completion.Group = ""
-        SiticoneChip_model_info_Completion.HoverColor = Color.FromArgb(CByte(255), CByte(192), CByte(192))
-        SiticoneChip_model_info_Completion.HoverTextColor = Color.Empty
-        SiticoneChip_model_info_Completion.IsSelected = False
-        SiticoneChip_model_info_Completion.Location = New Point(8, 31)
-        SiticoneChip_model_info_Completion.Name = "SiticoneChip_model_info_Completion"
-        SiticoneChip_model_info_Completion.Padding = New Padding(8, 4, 8, 4)
-        SiticoneChip_model_info_Completion.PressedColor = Color.FromArgb(CByte(224), CByte(224), CByte(224))
-        SiticoneChip_model_info_Completion.RippleColor = Color.Gray
-        SiticoneChip_model_info_Completion.RippleDurationMS = 500
-        SiticoneChip_model_info_Completion.RippleOpacity = 0.1F
-        SiticoneChip_model_info_Completion.SelectedFillColor = Color.FromArgb(CByte(192), CByte(255), CByte(192))
-        SiticoneChip_model_info_Completion.SelectedTextColor = Color.Empty
-        SiticoneChip_model_info_Completion.ShowCheckmark = True
-        SiticoneChip_model_info_Completion.ShowCloseButton = False
-        SiticoneChip_model_info_Completion.ShowCloseButtonBorder = False
-        SiticoneChip_model_info_Completion.Size = New Size(130, 29)
-        SiticoneChip_model_info_Completion.TabIndex = 62
-        SiticoneChip_model_info_Completion.Text = "completion"
-        ToolTip1.SetToolTip(SiticoneChip_model_info_Completion, "Indicates whether the model supports standard text and chat completion.")
-        SiticoneChip_model_info_Completion.TopLeftRadius = 20F
-        SiticoneChip_model_info_Completion.TopRightRadius = 20F
-        ' 
-        ' SiticoneLabel_vram_base
-        ' 
-        SiticoneLabel_vram_base.BackColor = Color.Transparent
-        SiticoneLabel_vram_base.Font = New Font("Segoe UI", 10F)
-        SiticoneLabel_vram_base.Location = New Point(315, 72)
-        SiticoneLabel_vram_base.Name = "SiticoneLabel_vram_base"
-        SiticoneLabel_vram_base.Size = New Size(84, 21)
-        SiticoneLabel_vram_base.TabIndex = 61
-        SiticoneLabel_vram_base.Text = "VRAM Base:"
-        ' 
-        ' SiticoneDropdown_vram_base
-        ' 
-        SiticoneDropdown_vram_base.AllowMultipleSelection = False
-        SiticoneDropdown_vram_base.BackColor = Color.FromArgb(CByte(209), CByte(232), CByte(255))
-        SiticoneDropdown_vram_base.BorderColor = Color.Gray
-        SiticoneDropdown_vram_base.BorderSize = 2
-        SiticoneDropdown_vram_base.CanBeep = False
-        SiticoneDropdown_vram_base.CanShake = True
-        SiticoneDropdown_vram_base.CornerRadius = 8
-        SiticoneDropdown_vram_base.DataSource = Nothing
-        SiticoneDropdown_vram_base.DisplayMember = Nothing
-        SiticoneDropdown_vram_base.DropdownBackColor = Color.White
-        SiticoneDropdown_vram_base.DropdownCornerRadius = 8
-        SiticoneDropdown_vram_base.DropdownWidth = 0
-        SiticoneDropdown_vram_base.DropShadowEnabled = False
-        SiticoneDropdown_vram_base.Font = New Font("Segoe UI", 10F)
-        SiticoneDropdown_vram_base.ForeColor = Color.DimGray
-        SiticoneDropdown_vram_base.HoveredItemBackColor = Color.LightGray
-        SiticoneDropdown_vram_base.HoveredItemTextColor = Color.Black
-        SiticoneDropdown_vram_base.IsReadonly = False
-        SiticoneDropdown_vram_base.ItemHeight = 30
-        SiticoneDropdown_vram_base.Items.AddRange(New String() {"0 GB", "0.5 GB (Dedicated / Headless)", "1.0 GB", "1.2 GB", "1.4 GB", "1.6 GB (Standard)", "1.8 GB", "2.0 GB", "2.2 GB (Multi-Monitor / 4K)"})
-        SiticoneDropdown_vram_base.Location = New Point(405, 66)
-        SiticoneDropdown_vram_base.MaxDropDownItems = 8
-        SiticoneDropdown_vram_base.Name = "SiticoneDropdown_vram_base"
-        SiticoneDropdown_vram_base.NotFoundBackColor = Color.Transparent
-        SiticoneDropdown_vram_base.NotFoundFont = Nothing
-        SiticoneDropdown_vram_base.NotFoundTextColor = Color.Gray
-        SiticoneDropdown_vram_base.PlaceholderColor = Color.Gray
-        SiticoneDropdown_vram_base.PlaceholderDisappearsOnFocus = False
-        SiticoneDropdown_vram_base.PlaceholderText = "Select VRAM Size "
-        SiticoneDropdown_vram_base.SearchTextColor = Color.DimGray
-        SiticoneDropdown_vram_base.SearchTextFont = Nothing
-        SiticoneDropdown_vram_base.SelectedIndex = -1
-        SiticoneDropdown_vram_base.SelectedItem = Nothing
-        SiticoneDropdown_vram_base.SelectedItemBackColor = Color.LightBlue
-        SiticoneDropdown_vram_base.SelectedItemTextColor = Color.Black
-        SiticoneDropdown_vram_base.SelectedValue = Nothing
-        SiticoneDropdown_vram_base.Size = New Size(231, 30)
-        SiticoneDropdown_vram_base.TabIndex = 60
-        ToolTip1.SetToolTip(SiticoneDropdown_vram_base, "Select the base VRAM overhead reserved by the OS, display output, and CUDA runtime (e.g., 0.5 GB for headless GPUs, 1.6 GB for standard desktop use).")
-        SiticoneDropdown_vram_base.UnselectedItemTextColor = Color.Black
-        SiticoneDropdown_vram_base.ValueMember = Nothing
-        ' 
-        ' SiticoneLabel_num_ctx
-        ' 
-        SiticoneLabel_num_ctx.BackColor = Color.Transparent
-        SiticoneLabel_num_ctx.Font = New Font("Segoe UI", 10F)
-        SiticoneLabel_num_ctx.Location = New Point(659, 72)
-        SiticoneLabel_num_ctx.Name = "SiticoneLabel_num_ctx"
-        SiticoneLabel_num_ctx.Size = New Size(150, 21)
-        SiticoneLabel_num_ctx.TabIndex = 59
-        SiticoneLabel_num_ctx.Text = "Context Size (num_ctx):"
-        ' 
-        ' SiticoneLabel_vram
-        ' 
-        SiticoneLabel_vram.BackColor = Color.Transparent
-        SiticoneLabel_vram.Font = New Font("Segoe UI", 10F)
-        SiticoneLabel_vram.Location = New Point(7, 72)
-        SiticoneLabel_vram.Name = "SiticoneLabel_vram"
-        SiticoneLabel_vram.Size = New Size(52, 21)
-        SiticoneLabel_vram.TabIndex = 58
-        SiticoneLabel_vram.Text = "VRAM:"
-        ' 
-        ' PictureBox_vram_bar
-        ' 
-        PictureBox_vram_bar.Location = New Point(8, 102)
-        PictureBox_vram_bar.Name = "PictureBox_vram_bar"
-        PictureBox_vram_bar.Size = New Size(1440, 33)
-        PictureBox_vram_bar.TabIndex = 56
-        PictureBox_vram_bar.TabStop = False
-        ' 
-        ' SiticoneDropdown_calc_ctx
-        ' 
-        SiticoneDropdown_calc_ctx.AllowMultipleSelection = False
-        SiticoneDropdown_calc_ctx.BackColor = Color.FromArgb(CByte(209), CByte(232), CByte(255))
-        SiticoneDropdown_calc_ctx.BorderColor = Color.Gray
-        SiticoneDropdown_calc_ctx.BorderSize = 2
-        SiticoneDropdown_calc_ctx.CanBeep = False
-        SiticoneDropdown_calc_ctx.CanShake = True
-        SiticoneDropdown_calc_ctx.CornerRadius = 8
-        SiticoneDropdown_calc_ctx.DataSource = Nothing
-        SiticoneDropdown_calc_ctx.DisplayMember = Nothing
-        SiticoneDropdown_calc_ctx.DropdownBackColor = Color.White
-        SiticoneDropdown_calc_ctx.DropdownCornerRadius = 8
-        SiticoneDropdown_calc_ctx.DropdownWidth = 0
-        SiticoneDropdown_calc_ctx.DropShadowEnabled = False
-        SiticoneDropdown_calc_ctx.Font = New Font("Segoe UI", 10F)
-        SiticoneDropdown_calc_ctx.ForeColor = Color.DimGray
-        SiticoneDropdown_calc_ctx.HoveredItemBackColor = Color.LightGray
-        SiticoneDropdown_calc_ctx.HoveredItemTextColor = Color.Black
-        SiticoneDropdown_calc_ctx.IsReadonly = False
-        SiticoneDropdown_calc_ctx.ItemHeight = 30
-        SiticoneDropdown_calc_ctx.Items.AddRange(New String() {"512", "1024", "2048", "4096", "8192", "12288", "16384", "24576", "32768", "49152", "65536", "98304", "131072", "196608", "262144", "524288", "1048576", "2097152"})
-        SiticoneDropdown_calc_ctx.Location = New Point(816, 67)
-        SiticoneDropdown_calc_ctx.MaxDropDownItems = 8
-        SiticoneDropdown_calc_ctx.Name = "SiticoneDropdown_calc_ctx"
-        SiticoneDropdown_calc_ctx.NotFoundBackColor = Color.Transparent
-        SiticoneDropdown_calc_ctx.NotFoundFont = Nothing
-        SiticoneDropdown_calc_ctx.NotFoundTextColor = Color.Gray
-        SiticoneDropdown_calc_ctx.PlaceholderColor = Color.Gray
-        SiticoneDropdown_calc_ctx.PlaceholderDisappearsOnFocus = False
-        SiticoneDropdown_calc_ctx.PlaceholderText = "Select num_ctx"
-        SiticoneDropdown_calc_ctx.SearchTextColor = Color.DimGray
-        SiticoneDropdown_calc_ctx.SearchTextFont = Nothing
-        SiticoneDropdown_calc_ctx.SelectedIndex = -1
-        SiticoneDropdown_calc_ctx.SelectedItem = Nothing
-        SiticoneDropdown_calc_ctx.SelectedItemBackColor = Color.LightBlue
-        SiticoneDropdown_calc_ctx.SelectedItemTextColor = Color.Black
-        SiticoneDropdown_calc_ctx.SelectedValue = Nothing
-        SiticoneDropdown_calc_ctx.Size = New Size(135, 30)
-        SiticoneDropdown_calc_ctx.TabIndex = 55
-        ToolTip1.SetToolTip(SiticoneDropdown_calc_ctx, "Select the target context window size (in tokens) to preview the estimated KV cache and VRAM usage.")
-        SiticoneDropdown_calc_ctx.UnselectedItemTextColor = Color.Black
-        SiticoneDropdown_calc_ctx.ValueMember = Nothing
-        ' 
-        ' SiticoneDropdown_vram
-        ' 
-        SiticoneDropdown_vram.AllowMultipleSelection = False
-        SiticoneDropdown_vram.BackColor = Color.FromArgb(CByte(209), CByte(232), CByte(255))
-        SiticoneDropdown_vram.BorderColor = Color.Gray
-        SiticoneDropdown_vram.BorderSize = 2
-        SiticoneDropdown_vram.CanBeep = False
-        SiticoneDropdown_vram.CanShake = True
-        SiticoneDropdown_vram.CornerRadius = 8
-        SiticoneDropdown_vram.DataSource = Nothing
-        SiticoneDropdown_vram.DisplayMember = Nothing
-        SiticoneDropdown_vram.DropdownBackColor = Color.White
-        SiticoneDropdown_vram.DropdownCornerRadius = 8
-        SiticoneDropdown_vram.DropdownWidth = 0
-        SiticoneDropdown_vram.DropShadowEnabled = False
-        SiticoneDropdown_vram.Font = New Font("Segoe UI", 10F)
-        SiticoneDropdown_vram.ForeColor = Color.DimGray
-        SiticoneDropdown_vram.HoveredItemBackColor = Color.LightGray
-        SiticoneDropdown_vram.HoveredItemTextColor = Color.Black
-        SiticoneDropdown_vram.IsReadonly = False
-        SiticoneDropdown_vram.ItemHeight = 30
-        SiticoneDropdown_vram.Items.AddRange(New String() {"1 GB", "2 GB", "3 GB", "4 GB", "6 GB", "8 GB", "10 GB", "11 GB", "12 GB", "16 GB", "18 GB", "20 GB", "24 GB", "32 GB", "36 GB", "40 GB", "48 GB", "64 GB", "72 GB", "80 GB", "96 GB", "120 GB", "128 GB", "144 GB", "192 GB", "256 GB", "512 GB", "1024 GB"})
-        SiticoneDropdown_vram.Location = New Point(65, 66)
-        SiticoneDropdown_vram.MaxDropDownItems = 8
-        SiticoneDropdown_vram.Name = "SiticoneDropdown_vram"
-        SiticoneDropdown_vram.NotFoundBackColor = Color.Transparent
-        SiticoneDropdown_vram.NotFoundFont = Nothing
-        SiticoneDropdown_vram.NotFoundTextColor = Color.Gray
-        SiticoneDropdown_vram.PlaceholderColor = Color.Gray
-        SiticoneDropdown_vram.PlaceholderDisappearsOnFocus = False
-        SiticoneDropdown_vram.PlaceholderText = "Select VRAM Size "
-        SiticoneDropdown_vram.SearchTextColor = Color.DimGray
-        SiticoneDropdown_vram.SearchTextFont = Nothing
-        SiticoneDropdown_vram.SelectedIndex = -1
-        SiticoneDropdown_vram.SelectedItem = Nothing
-        SiticoneDropdown_vram.SelectedItemBackColor = Color.LightBlue
-        SiticoneDropdown_vram.SelectedItemTextColor = Color.Black
-        SiticoneDropdown_vram.SelectedValue = Nothing
-        SiticoneDropdown_vram.Size = New Size(231, 30)
-        SiticoneDropdown_vram.TabIndex = 54
-        ToolTip1.SetToolTip(SiticoneDropdown_vram, "Select the total available VRAM (video memory) of your GPU or unified memory system.")
-        SiticoneDropdown_vram.UnselectedItemTextColor = Color.Black
-        SiticoneDropdown_vram.ValueMember = Nothing
-        ' 
-        ' SiticoneChip_model_info_Decision
-        ' 
-        SiticoneChip_model_info_Decision.AccentColor = Color.FromArgb(CByte(0), CByte(122), CByte(204))
-        SiticoneChip_model_info_Decision.AutoDisposeOnClose = True
-        SiticoneChip_model_info_Decision.Avatar = Nothing
-        SiticoneChip_model_info_Decision.BackColor = Color.Transparent
-        SiticoneChip_model_info_Decision.BorderColor = Color.FromArgb(CByte(210), CByte(210), CByte(210))
-        SiticoneChip_model_info_Decision.BorderWidth = 1
-        SiticoneChip_model_info_Decision.BottomLeftRadius = 20F
-        SiticoneChip_model_info_Decision.BottomRightRadius = 20F
-        SiticoneChip_model_info_Decision.CheckmarkColor = Color.FromArgb(CByte(64), CByte(64), CByte(64))
-        SiticoneChip_model_info_Decision.CheckmarkPadding = New Padding(8, 8, 0, 8)
-        SiticoneChip_model_info_Decision.CheckmarkScale = 0.6F
-        SiticoneChip_model_info_Decision.CheckmarkThickness = 2F
-        SiticoneChip_model_info_Decision.CheckmarkWidth = 20
-        SiticoneChip_model_info_Decision.CloseButtonBorderColor = Color.FromArgb(CByte(128), CByte(128), CByte(128))
-        SiticoneChip_model_info_Decision.CloseButtonBorderThickness = 1F
-        SiticoneChip_model_info_Decision.CloseButtonHoverBackColor = Color.FromArgb(CByte(30), CByte(128), CByte(128), CByte(128))
-        SiticoneChip_model_info_Decision.CloseIconColor = Color.Black
-        SiticoneChip_model_info_Decision.CloseIconHoverColor = Color.FromArgb(CByte(64), CByte(64), CByte(64))
-        SiticoneChip_model_info_Decision.CloseIconInnerPadding = 4
-        SiticoneChip_model_info_Decision.CloseIconPadding = New Padding(8)
-        SiticoneChip_model_info_Decision.CloseIconSize = 20
-        SiticoneChip_model_info_Decision.CloseIconThickness = 1.5F
-        SiticoneChip_model_info_Decision.EnableHoverAnimation = False
-        SiticoneChip_model_info_Decision.EnableRipples = False
-        SiticoneChip_model_info_Decision.EnableSelection = False
-        SiticoneChip_model_info_Decision.FillColor = Color.FromArgb(CByte(255), CByte(192), CByte(192))
-        SiticoneChip_model_info_Decision.Font = New Font("Segoe UI", 12F, FontStyle.Bold)
-        SiticoneChip_model_info_Decision.ForeColor = Color.FromArgb(CByte(20), CByte(20), CByte(20))
-        SiticoneChip_model_info_Decision.Group = ""
-        SiticoneChip_model_info_Decision.HoverColor = Color.FromArgb(CByte(255), CByte(192), CByte(192))
-        SiticoneChip_model_info_Decision.HoverTextColor = Color.Empty
-        SiticoneChip_model_info_Decision.IsSelected = False
-        SiticoneChip_model_info_Decision.Location = New Point(532, 31)
-        SiticoneChip_model_info_Decision.Name = "SiticoneChip_model_info_Decision"
-        SiticoneChip_model_info_Decision.Padding = New Padding(8, 4, 8, 4)
-        SiticoneChip_model_info_Decision.PressedColor = Color.FromArgb(CByte(224), CByte(224), CByte(224))
-        SiticoneChip_model_info_Decision.RippleColor = Color.Gray
-        SiticoneChip_model_info_Decision.RippleDurationMS = 500
-        SiticoneChip_model_info_Decision.RippleOpacity = 0.1F
-        SiticoneChip_model_info_Decision.SelectedFillColor = Color.FromArgb(CByte(192), CByte(255), CByte(192))
-        SiticoneChip_model_info_Decision.SelectedTextColor = Color.Empty
-        SiticoneChip_model_info_Decision.ShowCheckmark = True
-        SiticoneChip_model_info_Decision.ShowCloseButton = False
-        SiticoneChip_model_info_Decision.ShowCloseButtonBorder = False
-        SiticoneChip_model_info_Decision.Size = New Size(130, 29)
-        SiticoneChip_model_info_Decision.TabIndex = 52
-        SiticoneChip_model_info_Decision.Text = "decision"
-        ToolTip1.SetToolTip(SiticoneChip_model_info_Decision, "Indicates whether the model is optimized for structured decision-making and classification tasks.")
-        SiticoneChip_model_info_Decision.TopLeftRadius = 20F
-        SiticoneChip_model_info_Decision.TopRightRadius = 20F
-        ' 
-        ' SiticoneChip_model_info_Audio
-        ' 
-        SiticoneChip_model_info_Audio.AccentColor = Color.FromArgb(CByte(0), CByte(122), CByte(204))
-        SiticoneChip_model_info_Audio.AutoDisposeOnClose = True
-        SiticoneChip_model_info_Audio.Avatar = Nothing
-        SiticoneChip_model_info_Audio.BackColor = Color.Transparent
-        SiticoneChip_model_info_Audio.BorderColor = Color.FromArgb(CByte(210), CByte(210), CByte(210))
-        SiticoneChip_model_info_Audio.BorderWidth = 1
-        SiticoneChip_model_info_Audio.BottomLeftRadius = 20F
-        SiticoneChip_model_info_Audio.BottomRightRadius = 20F
-        SiticoneChip_model_info_Audio.CheckmarkColor = Color.FromArgb(CByte(64), CByte(64), CByte(64))
-        SiticoneChip_model_info_Audio.CheckmarkPadding = New Padding(8, 8, 0, 8)
-        SiticoneChip_model_info_Audio.CheckmarkScale = 0.6F
-        SiticoneChip_model_info_Audio.CheckmarkThickness = 2F
-        SiticoneChip_model_info_Audio.CheckmarkWidth = 20
-        SiticoneChip_model_info_Audio.CloseButtonBorderColor = Color.FromArgb(CByte(128), CByte(128), CByte(128))
-        SiticoneChip_model_info_Audio.CloseButtonBorderThickness = 1F
-        SiticoneChip_model_info_Audio.CloseButtonHoverBackColor = Color.FromArgb(CByte(30), CByte(128), CByte(128), CByte(128))
-        SiticoneChip_model_info_Audio.CloseIconColor = Color.Black
-        SiticoneChip_model_info_Audio.CloseIconHoverColor = Color.FromArgb(CByte(64), CByte(64), CByte(64))
-        SiticoneChip_model_info_Audio.CloseIconInnerPadding = 4
-        SiticoneChip_model_info_Audio.CloseIconPadding = New Padding(8)
-        SiticoneChip_model_info_Audio.CloseIconSize = 20
-        SiticoneChip_model_info_Audio.CloseIconThickness = 1.5F
-        SiticoneChip_model_info_Audio.EnableHoverAnimation = True
-        SiticoneChip_model_info_Audio.EnableRipples = True
-        SiticoneChip_model_info_Audio.EnableSelection = False
-        SiticoneChip_model_info_Audio.FillColor = Color.FromArgb(CByte(255), CByte(192), CByte(192))
-        SiticoneChip_model_info_Audio.Font = New Font("Segoe UI", 12F, FontStyle.Bold)
-        SiticoneChip_model_info_Audio.ForeColor = Color.FromArgb(CByte(20), CByte(20), CByte(20))
-        SiticoneChip_model_info_Audio.Group = ""
-        SiticoneChip_model_info_Audio.HoverColor = Color.FromArgb(CByte(255), CByte(192), CByte(192))
-        SiticoneChip_model_info_Audio.HoverTextColor = Color.Empty
-        SiticoneChip_model_info_Audio.IsSelected = False
-        SiticoneChip_model_info_Audio.Location = New Point(1056, 31)
-        SiticoneChip_model_info_Audio.Name = "SiticoneChip_model_info_Audio"
-        SiticoneChip_model_info_Audio.Padding = New Padding(8, 4, 8, 4)
-        SiticoneChip_model_info_Audio.PressedColor = Color.FromArgb(CByte(224), CByte(224), CByte(224))
-        SiticoneChip_model_info_Audio.RippleColor = Color.Gray
-        SiticoneChip_model_info_Audio.RippleDurationMS = 500
-        SiticoneChip_model_info_Audio.RippleOpacity = 0.1F
-        SiticoneChip_model_info_Audio.SelectedFillColor = Color.FromArgb(CByte(192), CByte(255), CByte(192))
-        SiticoneChip_model_info_Audio.SelectedTextColor = Color.Empty
-        SiticoneChip_model_info_Audio.ShowCheckmark = True
-        SiticoneChip_model_info_Audio.ShowCloseButton = False
-        SiticoneChip_model_info_Audio.ShowCloseButtonBorder = False
-        SiticoneChip_model_info_Audio.Size = New Size(130, 29)
-        SiticoneChip_model_info_Audio.TabIndex = 51
-        SiticoneChip_model_info_Audio.Text = "audio"
-        ToolTip1.SetToolTip(SiticoneChip_model_info_Audio, "Indicates whether the model can process audio and speech data.")
-        SiticoneChip_model_info_Audio.TopLeftRadius = 20F
-        SiticoneChip_model_info_Audio.TopRightRadius = 20F
         ' 
         ' SiticoneChip_model_info_Diffusion
         ' 
@@ -1280,14 +1207,14 @@ Partial Class Form1
         SiticoneChip_model_info_Diffusion.EnableHoverAnimation = False
         SiticoneChip_model_info_Diffusion.EnableRipples = False
         SiticoneChip_model_info_Diffusion.EnableSelection = False
-        SiticoneChip_model_info_Diffusion.FillColor = Color.FromArgb(CByte(255), CByte(192), CByte(192))
-        SiticoneChip_model_info_Diffusion.Font = New Font("Segoe UI", 12F, FontStyle.Bold)
+        SiticoneChip_model_info_Diffusion.FillColor = Color.Silver
+        SiticoneChip_model_info_Diffusion.Font = New Font("Segoe UI", 9.75F, FontStyle.Bold, GraphicsUnit.Point, CByte(0))
         SiticoneChip_model_info_Diffusion.ForeColor = Color.FromArgb(CByte(20), CByte(20), CByte(20))
         SiticoneChip_model_info_Diffusion.Group = ""
-        SiticoneChip_model_info_Diffusion.HoverColor = Color.FromArgb(CByte(255), CByte(192), CByte(192))
+        SiticoneChip_model_info_Diffusion.HoverColor = Color.Silver
         SiticoneChip_model_info_Diffusion.HoverTextColor = Color.Empty
         SiticoneChip_model_info_Diffusion.IsSelected = False
-        SiticoneChip_model_info_Diffusion.Location = New Point(1318, 31)
+        SiticoneChip_model_info_Diffusion.Location = New Point(133, 40)
         SiticoneChip_model_info_Diffusion.Name = "SiticoneChip_model_info_Diffusion"
         SiticoneChip_model_info_Diffusion.Padding = New Padding(8, 4, 8, 4)
         SiticoneChip_model_info_Diffusion.PressedColor = Color.FromArgb(CByte(224), CByte(224), CByte(224))
@@ -1299,24 +1226,637 @@ Partial Class Form1
         SiticoneChip_model_info_Diffusion.ShowCheckmark = True
         SiticoneChip_model_info_Diffusion.ShowCloseButton = False
         SiticoneChip_model_info_Diffusion.ShowCloseButtonBorder = False
-        SiticoneChip_model_info_Diffusion.Size = New Size(130, 29)
+        SiticoneChip_model_info_Diffusion.Size = New Size(125, 29)
         SiticoneChip_model_info_Diffusion.TabIndex = 50
         SiticoneChip_model_info_Diffusion.Text = "diffusion"
         ToolTip1.SetToolTip(SiticoneChip_model_info_Diffusion, "Indicates whether the model can generate images from text prompts.")
         SiticoneChip_model_info_Diffusion.TopLeftRadius = 20F
         SiticoneChip_model_info_Diffusion.TopRightRadius = 20F
         ' 
+        ' SiticoneAuraGroupBox_chip_model_in
+        ' 
+        SiticoneAuraGroupBox_chip_model_in.AccentLineColor = Color.FromArgb(CByte(0), CByte(122), CByte(204))
+        SiticoneAuraGroupBox_chip_model_in.BackColor = Color.Transparent
+        SiticoneAuraGroupBox_chip_model_in.BorderColor = Color.FromArgb(CByte(201), CByte(207), CByte(216))
+        SiticoneAuraGroupBox_chip_model_in.Controls.Add(SiticoneChip_model_info_Vision)
+        SiticoneAuraGroupBox_chip_model_in.Controls.Add(SiticoneChip_model_info_Audio)
+        SiticoneAuraGroupBox_chip_model_in.FillColor = Color.White
+        SiticoneAuraGroupBox_chip_model_in.HeaderColor1 = Color.FromArgb(CByte(240), CByte(242), CByte(245))
+        SiticoneAuraGroupBox_chip_model_in.HeaderColor2 = Color.FromArgb(CByte(224), CByte(228), CByte(233))
+        SiticoneAuraGroupBox_chip_model_in.Location = New Point(912, 38)
+        SiticoneAuraGroupBox_chip_model_in.Name = "SiticoneAuraGroupBox_chip_model_in"
+        SiticoneAuraGroupBox_chip_model_in.Padding = New Padding(8, 40, 8, 8)
+        SiticoneAuraGroupBox_chip_model_in.Size = New Size(265, 110)
+        SiticoneAuraGroupBox_chip_model_in.TabIndex = 72
+        SiticoneAuraGroupBox_chip_model_in.Text = "Model Input"
+        SiticoneAuraGroupBox_chip_model_in.TitleFont = New Font("Segoe UI Semibold", 10F, FontStyle.Bold)
+        SiticoneAuraGroupBox_chip_model_in.TitleTextColor = Color.FromArgb(CByte(55), CByte(65), CByte(81))
+        ' 
+        ' SiticoneChip_model_info_Vision
+        ' 
+        SiticoneChip_model_info_Vision.AccentColor = Color.FromArgb(CByte(0), CByte(122), CByte(204))
+        SiticoneChip_model_info_Vision.AutoDisposeOnClose = True
+        SiticoneChip_model_info_Vision.Avatar = Nothing
+        SiticoneChip_model_info_Vision.BackColor = Color.Transparent
+        SiticoneChip_model_info_Vision.BorderColor = Color.FromArgb(CByte(210), CByte(210), CByte(210))
+        SiticoneChip_model_info_Vision.BorderWidth = 1
+        SiticoneChip_model_info_Vision.BottomLeftRadius = 20F
+        SiticoneChip_model_info_Vision.BottomRightRadius = 20F
+        SiticoneChip_model_info_Vision.CheckmarkColor = Color.FromArgb(CByte(64), CByte(64), CByte(64))
+        SiticoneChip_model_info_Vision.CheckmarkPadding = New Padding(8, 8, 0, 8)
+        SiticoneChip_model_info_Vision.CheckmarkScale = 0.6F
+        SiticoneChip_model_info_Vision.CheckmarkThickness = 2F
+        SiticoneChip_model_info_Vision.CheckmarkWidth = 20
+        SiticoneChip_model_info_Vision.CloseButtonBorderColor = Color.FromArgb(CByte(128), CByte(128), CByte(128))
+        SiticoneChip_model_info_Vision.CloseButtonBorderThickness = 1F
+        SiticoneChip_model_info_Vision.CloseButtonHoverBackColor = Color.FromArgb(CByte(30), CByte(128), CByte(128), CByte(128))
+        SiticoneChip_model_info_Vision.CloseIconColor = Color.Black
+        SiticoneChip_model_info_Vision.CloseIconHoverColor = Color.FromArgb(CByte(64), CByte(64), CByte(64))
+        SiticoneChip_model_info_Vision.CloseIconInnerPadding = 4
+        SiticoneChip_model_info_Vision.CloseIconPadding = New Padding(8)
+        SiticoneChip_model_info_Vision.CloseIconSize = 20
+        SiticoneChip_model_info_Vision.CloseIconThickness = 1.5F
+        SiticoneChip_model_info_Vision.EnableHoverAnimation = True
+        SiticoneChip_model_info_Vision.EnableRipples = True
+        SiticoneChip_model_info_Vision.EnableSelection = False
+        SiticoneChip_model_info_Vision.FillColor = Color.Silver
+        SiticoneChip_model_info_Vision.Font = New Font("Segoe UI", 9.75F, FontStyle.Bold, GraphicsUnit.Point, CByte(0))
+        SiticoneChip_model_info_Vision.ForeColor = Color.FromArgb(CByte(20), CByte(20), CByte(20))
+        SiticoneChip_model_info_Vision.Group = ""
+        SiticoneChip_model_info_Vision.HoverColor = Color.Silver
+        SiticoneChip_model_info_Vision.HoverTextColor = Color.Empty
+        SiticoneChip_model_info_Vision.IsSelected = False
+        SiticoneChip_model_info_Vision.Location = New Point(6, 40)
+        SiticoneChip_model_info_Vision.Name = "SiticoneChip_model_info_Vision"
+        SiticoneChip_model_info_Vision.Padding = New Padding(8, 4, 8, 4)
+        SiticoneChip_model_info_Vision.PressedColor = Color.FromArgb(CByte(224), CByte(224), CByte(224))
+        SiticoneChip_model_info_Vision.RippleColor = Color.Gray
+        SiticoneChip_model_info_Vision.RippleDurationMS = 500
+        SiticoneChip_model_info_Vision.RippleOpacity = 0.1F
+        SiticoneChip_model_info_Vision.SelectedFillColor = Color.FromArgb(CByte(192), CByte(255), CByte(192))
+        SiticoneChip_model_info_Vision.SelectedTextColor = Color.Empty
+        SiticoneChip_model_info_Vision.ShowCheckmark = True
+        SiticoneChip_model_info_Vision.ShowCloseButton = False
+        SiticoneChip_model_info_Vision.ShowCloseButtonBorder = False
+        SiticoneChip_model_info_Vision.Size = New Size(125, 29)
+        SiticoneChip_model_info_Vision.TabIndex = 5
+        SiticoneChip_model_info_Vision.Text = "vision"
+        ToolTip1.SetToolTip(SiticoneChip_model_info_Vision, "Indicates whether the model can process and analyze images (multimodal vision).")
+        SiticoneChip_model_info_Vision.TopLeftRadius = 20F
+        SiticoneChip_model_info_Vision.TopRightRadius = 20F
+        ' 
+        ' SiticoneChip_model_info_Audio
+        ' 
+        SiticoneChip_model_info_Audio.AccentColor = Color.FromArgb(CByte(0), CByte(122), CByte(204))
+        SiticoneChip_model_info_Audio.AutoDisposeOnClose = True
+        SiticoneChip_model_info_Audio.Avatar = Nothing
+        SiticoneChip_model_info_Audio.BackColor = Color.Transparent
+        SiticoneChip_model_info_Audio.BorderColor = Color.FromArgb(CByte(210), CByte(210), CByte(210))
+        SiticoneChip_model_info_Audio.BorderWidth = 1
+        SiticoneChip_model_info_Audio.BottomLeftRadius = 20F
+        SiticoneChip_model_info_Audio.BottomRightRadius = 20F
+        SiticoneChip_model_info_Audio.CheckmarkColor = Color.FromArgb(CByte(64), CByte(64), CByte(64))
+        SiticoneChip_model_info_Audio.CheckmarkPadding = New Padding(8, 8, 0, 8)
+        SiticoneChip_model_info_Audio.CheckmarkScale = 0.6F
+        SiticoneChip_model_info_Audio.CheckmarkThickness = 2F
+        SiticoneChip_model_info_Audio.CheckmarkWidth = 20
+        SiticoneChip_model_info_Audio.CloseButtonBorderColor = Color.FromArgb(CByte(128), CByte(128), CByte(128))
+        SiticoneChip_model_info_Audio.CloseButtonBorderThickness = 1F
+        SiticoneChip_model_info_Audio.CloseButtonHoverBackColor = Color.FromArgb(CByte(30), CByte(128), CByte(128), CByte(128))
+        SiticoneChip_model_info_Audio.CloseIconColor = Color.Black
+        SiticoneChip_model_info_Audio.CloseIconHoverColor = Color.FromArgb(CByte(64), CByte(64), CByte(64))
+        SiticoneChip_model_info_Audio.CloseIconInnerPadding = 4
+        SiticoneChip_model_info_Audio.CloseIconPadding = New Padding(8)
+        SiticoneChip_model_info_Audio.CloseIconSize = 20
+        SiticoneChip_model_info_Audio.CloseIconThickness = 1.5F
+        SiticoneChip_model_info_Audio.EnableHoverAnimation = True
+        SiticoneChip_model_info_Audio.EnableRipples = True
+        SiticoneChip_model_info_Audio.EnableSelection = False
+        SiticoneChip_model_info_Audio.FillColor = Color.Silver
+        SiticoneChip_model_info_Audio.Font = New Font("Segoe UI", 9.75F, FontStyle.Bold, GraphicsUnit.Point, CByte(0))
+        SiticoneChip_model_info_Audio.ForeColor = Color.FromArgb(CByte(20), CByte(20), CByte(20))
+        SiticoneChip_model_info_Audio.Group = ""
+        SiticoneChip_model_info_Audio.HoverColor = Color.Silver
+        SiticoneChip_model_info_Audio.HoverTextColor = Color.Empty
+        SiticoneChip_model_info_Audio.IsSelected = False
+        SiticoneChip_model_info_Audio.Location = New Point(133, 40)
+        SiticoneChip_model_info_Audio.Name = "SiticoneChip_model_info_Audio"
+        SiticoneChip_model_info_Audio.Padding = New Padding(8, 4, 8, 4)
+        SiticoneChip_model_info_Audio.PressedColor = Color.FromArgb(CByte(224), CByte(224), CByte(224))
+        SiticoneChip_model_info_Audio.RippleColor = Color.Gray
+        SiticoneChip_model_info_Audio.RippleDurationMS = 500
+        SiticoneChip_model_info_Audio.RippleOpacity = 0.1F
+        SiticoneChip_model_info_Audio.SelectedFillColor = Color.FromArgb(CByte(192), CByte(255), CByte(192))
+        SiticoneChip_model_info_Audio.SelectedTextColor = Color.Empty
+        SiticoneChip_model_info_Audio.ShowCheckmark = True
+        SiticoneChip_model_info_Audio.ShowCloseButton = False
+        SiticoneChip_model_info_Audio.ShowCloseButtonBorder = False
+        SiticoneChip_model_info_Audio.Size = New Size(125, 29)
+        SiticoneChip_model_info_Audio.TabIndex = 51
+        SiticoneChip_model_info_Audio.Text = "audio"
+        ToolTip1.SetToolTip(SiticoneChip_model_info_Audio, "Indicates whether the model can process audio and speech data.")
+        SiticoneChip_model_info_Audio.TopLeftRadius = 20F
+        SiticoneChip_model_info_Audio.TopRightRadius = 20F
+        ' 
+        ' SiticoneAuraGroupBox_chip_model
+        ' 
+        SiticoneAuraGroupBox_chip_model.AccentLineColor = Color.FromArgb(CByte(0), CByte(122), CByte(204))
+        SiticoneAuraGroupBox_chip_model.BackColor = Color.Transparent
+        SiticoneAuraGroupBox_chip_model.BorderColor = Color.FromArgb(CByte(201), CByte(207), CByte(216))
+        SiticoneAuraGroupBox_chip_model.Controls.Add(SiticoneChip_model_info_Completion)
+        SiticoneAuraGroupBox_chip_model.Controls.Add(SiticoneChip_model_info_Tools)
+        SiticoneAuraGroupBox_chip_model.Controls.Add(SiticoneChip_model_info_Thinking)
+        SiticoneAuraGroupBox_chip_model.Controls.Add(SiticoneChip_model_info_Embedding)
+        SiticoneAuraGroupBox_chip_model.Controls.Add(SiticoneChip_model_info_insert)
+        SiticoneAuraGroupBox_chip_model.Controls.Add(SiticoneChip_model_info_Decision)
+        SiticoneAuraGroupBox_chip_model.Controls.Add(SiticoneChip_model_info_Rerank)
+        SiticoneAuraGroupBox_chip_model.Controls.Add(SiticoneChip_model_info_Context)
+        SiticoneAuraGroupBox_chip_model.FillColor = Color.White
+        SiticoneAuraGroupBox_chip_model.HeaderColor1 = Color.FromArgb(CByte(240), CByte(242), CByte(245))
+        SiticoneAuraGroupBox_chip_model.HeaderColor2 = Color.FromArgb(CByte(224), CByte(228), CByte(233))
+        SiticoneAuraGroupBox_chip_model.Location = New Point(7, 38)
+        SiticoneAuraGroupBox_chip_model.Name = "SiticoneAuraGroupBox_chip_model"
+        SiticoneAuraGroupBox_chip_model.Padding = New Padding(8, 40, 8, 8)
+        SiticoneAuraGroupBox_chip_model.Size = New Size(899, 110)
+        SiticoneAuraGroupBox_chip_model.TabIndex = 71
+        SiticoneAuraGroupBox_chip_model.Text = "Model Properties"
+        SiticoneAuraGroupBox_chip_model.TitleFont = New Font("Segoe UI Semibold", 10F, FontStyle.Bold)
+        SiticoneAuraGroupBox_chip_model.TitleTextColor = Color.FromArgb(CByte(55), CByte(65), CByte(81))
+        ' 
+        ' SiticoneChip_model_info_Completion
+        ' 
+        SiticoneChip_model_info_Completion.AccentColor = Color.FromArgb(CByte(0), CByte(122), CByte(204))
+        SiticoneChip_model_info_Completion.AutoDisposeOnClose = True
+        SiticoneChip_model_info_Completion.Avatar = Nothing
+        SiticoneChip_model_info_Completion.BackColor = Color.Transparent
+        SiticoneChip_model_info_Completion.BorderColor = Color.FromArgb(CByte(210), CByte(210), CByte(210))
+        SiticoneChip_model_info_Completion.BorderWidth = 1
+        SiticoneChip_model_info_Completion.BottomLeftRadius = 20F
+        SiticoneChip_model_info_Completion.BottomRightRadius = 20F
+        SiticoneChip_model_info_Completion.CheckmarkColor = Color.FromArgb(CByte(64), CByte(64), CByte(64))
+        SiticoneChip_model_info_Completion.CheckmarkPadding = New Padding(8, 8, 0, 8)
+        SiticoneChip_model_info_Completion.CheckmarkScale = 0.6F
+        SiticoneChip_model_info_Completion.CheckmarkThickness = 2F
+        SiticoneChip_model_info_Completion.CheckmarkWidth = 20
+        SiticoneChip_model_info_Completion.CloseButtonBorderColor = Color.FromArgb(CByte(128), CByte(128), CByte(128))
+        SiticoneChip_model_info_Completion.CloseButtonBorderThickness = 1F
+        SiticoneChip_model_info_Completion.CloseButtonHoverBackColor = Color.FromArgb(CByte(30), CByte(128), CByte(128), CByte(128))
+        SiticoneChip_model_info_Completion.CloseIconColor = Color.Black
+        SiticoneChip_model_info_Completion.CloseIconHoverColor = Color.FromArgb(CByte(64), CByte(64), CByte(64))
+        SiticoneChip_model_info_Completion.CloseIconInnerPadding = 4
+        SiticoneChip_model_info_Completion.CloseIconPadding = New Padding(8)
+        SiticoneChip_model_info_Completion.CloseIconSize = 20
+        SiticoneChip_model_info_Completion.CloseIconThickness = 1.5F
+        SiticoneChip_model_info_Completion.EnableHoverAnimation = True
+        SiticoneChip_model_info_Completion.EnableRipples = True
+        SiticoneChip_model_info_Completion.EnableSelection = False
+        SiticoneChip_model_info_Completion.FillColor = Color.Silver
+        SiticoneChip_model_info_Completion.Font = New Font("Segoe UI", 9.75F, FontStyle.Bold, GraphicsUnit.Point, CByte(0))
+        SiticoneChip_model_info_Completion.ForeColor = Color.FromArgb(CByte(20), CByte(20), CByte(20))
+        SiticoneChip_model_info_Completion.Group = ""
+        SiticoneChip_model_info_Completion.HoverColor = Color.Silver
+        SiticoneChip_model_info_Completion.HoverTextColor = Color.Empty
+        SiticoneChip_model_info_Completion.IsSelected = False
+        SiticoneChip_model_info_Completion.Location = New Point(6, 40)
+        SiticoneChip_model_info_Completion.Name = "SiticoneChip_model_info_Completion"
+        SiticoneChip_model_info_Completion.Padding = New Padding(8, 4, 8, 4)
+        SiticoneChip_model_info_Completion.PressedColor = Color.FromArgb(CByte(224), CByte(224), CByte(224))
+        SiticoneChip_model_info_Completion.RippleColor = Color.Gray
+        SiticoneChip_model_info_Completion.RippleDurationMS = 500
+        SiticoneChip_model_info_Completion.RippleOpacity = 0.1F
+        SiticoneChip_model_info_Completion.SelectedFillColor = Color.FromArgb(CByte(192), CByte(255), CByte(192))
+        SiticoneChip_model_info_Completion.SelectedTextColor = Color.Empty
+        SiticoneChip_model_info_Completion.ShowCheckmark = True
+        SiticoneChip_model_info_Completion.ShowCloseButton = False
+        SiticoneChip_model_info_Completion.ShowCloseButtonBorder = False
+        SiticoneChip_model_info_Completion.Size = New Size(125, 29)
+        SiticoneChip_model_info_Completion.TabIndex = 62
+        SiticoneChip_model_info_Completion.Text = "completion"
+        ToolTip1.SetToolTip(SiticoneChip_model_info_Completion, "Indicates whether the model supports standard text and chat completion.")
+        SiticoneChip_model_info_Completion.TopLeftRadius = 20F
+        SiticoneChip_model_info_Completion.TopRightRadius = 20F
+        ' 
+        ' SiticoneChip_model_info_Tools
+        ' 
+        SiticoneChip_model_info_Tools.AccentColor = Color.FromArgb(CByte(0), CByte(122), CByte(204))
+        SiticoneChip_model_info_Tools.AutoDisposeOnClose = True
+        SiticoneChip_model_info_Tools.Avatar = Nothing
+        SiticoneChip_model_info_Tools.BackColor = Color.Transparent
+        SiticoneChip_model_info_Tools.BorderColor = Color.FromArgb(CByte(210), CByte(210), CByte(210))
+        SiticoneChip_model_info_Tools.BorderWidth = 1
+        SiticoneChip_model_info_Tools.BottomLeftRadius = 20F
+        SiticoneChip_model_info_Tools.BottomRightRadius = 20F
+        SiticoneChip_model_info_Tools.CheckmarkColor = Color.FromArgb(CByte(64), CByte(64), CByte(64))
+        SiticoneChip_model_info_Tools.CheckmarkPadding = New Padding(8, 8, 0, 8)
+        SiticoneChip_model_info_Tools.CheckmarkScale = 0.6F
+        SiticoneChip_model_info_Tools.CheckmarkThickness = 2F
+        SiticoneChip_model_info_Tools.CheckmarkWidth = 20
+        SiticoneChip_model_info_Tools.CloseButtonBorderColor = Color.FromArgb(CByte(128), CByte(128), CByte(128))
+        SiticoneChip_model_info_Tools.CloseButtonBorderThickness = 1F
+        SiticoneChip_model_info_Tools.CloseButtonHoverBackColor = Color.FromArgb(CByte(30), CByte(128), CByte(128), CByte(128))
+        SiticoneChip_model_info_Tools.CloseIconColor = Color.Black
+        SiticoneChip_model_info_Tools.CloseIconHoverColor = Color.FromArgb(CByte(64), CByte(64), CByte(64))
+        SiticoneChip_model_info_Tools.CloseIconInnerPadding = 4
+        SiticoneChip_model_info_Tools.CloseIconPadding = New Padding(8)
+        SiticoneChip_model_info_Tools.CloseIconSize = 20
+        SiticoneChip_model_info_Tools.CloseIconThickness = 1.5F
+        SiticoneChip_model_info_Tools.EnableHoverAnimation = False
+        SiticoneChip_model_info_Tools.EnableRipples = False
+        SiticoneChip_model_info_Tools.EnableSelection = False
+        SiticoneChip_model_info_Tools.FillColor = Color.Silver
+        SiticoneChip_model_info_Tools.Font = New Font("Segoe UI", 9.75F, FontStyle.Bold, GraphicsUnit.Point, CByte(0))
+        SiticoneChip_model_info_Tools.ForeColor = Color.FromArgb(CByte(20), CByte(20), CByte(20))
+        SiticoneChip_model_info_Tools.Group = ""
+        SiticoneChip_model_info_Tools.HoverColor = Color.Silver
+        SiticoneChip_model_info_Tools.HoverTextColor = Color.Empty
+        SiticoneChip_model_info_Tools.IsSelected = False
+        SiticoneChip_model_info_Tools.Location = New Point(768, 40)
+        SiticoneChip_model_info_Tools.Name = "SiticoneChip_model_info_Tools"
+        SiticoneChip_model_info_Tools.Padding = New Padding(8, 4, 8, 4)
+        SiticoneChip_model_info_Tools.PressedColor = Color.FromArgb(CByte(224), CByte(224), CByte(224))
+        SiticoneChip_model_info_Tools.RippleColor = Color.Gray
+        SiticoneChip_model_info_Tools.RippleDurationMS = 500
+        SiticoneChip_model_info_Tools.RippleOpacity = 0.1F
+        SiticoneChip_model_info_Tools.SelectedFillColor = Color.FromArgb(CByte(192), CByte(255), CByte(192))
+        SiticoneChip_model_info_Tools.SelectedTextColor = Color.Empty
+        SiticoneChip_model_info_Tools.ShowCheckmark = True
+        SiticoneChip_model_info_Tools.ShowCloseButton = False
+        SiticoneChip_model_info_Tools.ShowCloseButtonBorder = False
+        SiticoneChip_model_info_Tools.Size = New Size(125, 29)
+        SiticoneChip_model_info_Tools.TabIndex = 6
+        SiticoneChip_model_info_Tools.Text = "tools"
+        ToolTip1.SetToolTip(SiticoneChip_model_info_Tools, "Indicates whether the model supports function calling and external tool use.")
+        SiticoneChip_model_info_Tools.TopLeftRadius = 20F
+        SiticoneChip_model_info_Tools.TopRightRadius = 20F
+        ' 
+        ' SiticoneChip_model_info_Thinking
+        ' 
+        SiticoneChip_model_info_Thinking.AccentColor = Color.FromArgb(CByte(0), CByte(122), CByte(204))
+        SiticoneChip_model_info_Thinking.AutoDisposeOnClose = True
+        SiticoneChip_model_info_Thinking.Avatar = Nothing
+        SiticoneChip_model_info_Thinking.BackColor = Color.Transparent
+        SiticoneChip_model_info_Thinking.BorderColor = Color.FromArgb(CByte(210), CByte(210), CByte(210))
+        SiticoneChip_model_info_Thinking.BorderWidth = 1
+        SiticoneChip_model_info_Thinking.BottomLeftRadius = 20F
+        SiticoneChip_model_info_Thinking.BottomRightRadius = 20F
+        SiticoneChip_model_info_Thinking.CheckmarkColor = Color.FromArgb(CByte(64), CByte(64), CByte(64))
+        SiticoneChip_model_info_Thinking.CheckmarkPadding = New Padding(8, 8, 0, 8)
+        SiticoneChip_model_info_Thinking.CheckmarkScale = 0.6F
+        SiticoneChip_model_info_Thinking.CheckmarkThickness = 2F
+        SiticoneChip_model_info_Thinking.CheckmarkWidth = 20
+        SiticoneChip_model_info_Thinking.CloseButtonBorderColor = Color.FromArgb(CByte(128), CByte(128), CByte(128))
+        SiticoneChip_model_info_Thinking.CloseButtonBorderThickness = 1F
+        SiticoneChip_model_info_Thinking.CloseButtonHoverBackColor = Color.FromArgb(CByte(30), CByte(128), CByte(128), CByte(128))
+        SiticoneChip_model_info_Thinking.CloseIconColor = Color.Black
+        SiticoneChip_model_info_Thinking.CloseIconHoverColor = Color.FromArgb(CByte(64), CByte(64), CByte(64))
+        SiticoneChip_model_info_Thinking.CloseIconInnerPadding = 4
+        SiticoneChip_model_info_Thinking.CloseIconPadding = New Padding(8)
+        SiticoneChip_model_info_Thinking.CloseIconSize = 20
+        SiticoneChip_model_info_Thinking.CloseIconThickness = 1.5F
+        SiticoneChip_model_info_Thinking.EnableHoverAnimation = False
+        SiticoneChip_model_info_Thinking.EnableRipples = False
+        SiticoneChip_model_info_Thinking.EnableSelection = False
+        SiticoneChip_model_info_Thinking.FillColor = Color.Silver
+        SiticoneChip_model_info_Thinking.Font = New Font("Segoe UI", 9.75F, FontStyle.Bold, GraphicsUnit.Point, CByte(0))
+        SiticoneChip_model_info_Thinking.ForeColor = Color.FromArgb(CByte(20), CByte(20), CByte(20))
+        SiticoneChip_model_info_Thinking.Group = ""
+        SiticoneChip_model_info_Thinking.HoverColor = Color.Silver
+        SiticoneChip_model_info_Thinking.HoverTextColor = Color.Empty
+        SiticoneChip_model_info_Thinking.IsSelected = False
+        SiticoneChip_model_info_Thinking.Location = New Point(641, 40)
+        SiticoneChip_model_info_Thinking.Name = "SiticoneChip_model_info_Thinking"
+        SiticoneChip_model_info_Thinking.Padding = New Padding(8, 4, 8, 4)
+        SiticoneChip_model_info_Thinking.PressedColor = Color.FromArgb(CByte(224), CByte(224), CByte(224))
+        SiticoneChip_model_info_Thinking.RippleColor = Color.Gray
+        SiticoneChip_model_info_Thinking.RippleDurationMS = 500
+        SiticoneChip_model_info_Thinking.RippleOpacity = 0.1F
+        SiticoneChip_model_info_Thinking.SelectedFillColor = Color.FromArgb(CByte(192), CByte(255), CByte(192))
+        SiticoneChip_model_info_Thinking.SelectedTextColor = Color.Empty
+        SiticoneChip_model_info_Thinking.ShowCheckmark = True
+        SiticoneChip_model_info_Thinking.ShowCloseButton = False
+        SiticoneChip_model_info_Thinking.ShowCloseButtonBorder = False
+        SiticoneChip_model_info_Thinking.Size = New Size(125, 29)
+        SiticoneChip_model_info_Thinking.TabIndex = 7
+        SiticoneChip_model_info_Thinking.Text = "thinking"
+        ToolTip1.SetToolTip(SiticoneChip_model_info_Thinking, "Indicates whether the model uses an internal reasoning (chain-of-thought) process before answering.")
+        SiticoneChip_model_info_Thinking.TopLeftRadius = 20F
+        SiticoneChip_model_info_Thinking.TopRightRadius = 20F
+        ' 
+        ' SiticoneChip_model_info_Embedding
+        ' 
+        SiticoneChip_model_info_Embedding.AccentColor = Color.FromArgb(CByte(0), CByte(122), CByte(204))
+        SiticoneChip_model_info_Embedding.AutoDisposeOnClose = True
+        SiticoneChip_model_info_Embedding.Avatar = Nothing
+        SiticoneChip_model_info_Embedding.BackColor = Color.Transparent
+        SiticoneChip_model_info_Embedding.BorderColor = Color.FromArgb(CByte(210), CByte(210), CByte(210))
+        SiticoneChip_model_info_Embedding.BorderWidth = 1
+        SiticoneChip_model_info_Embedding.BottomLeftRadius = 20F
+        SiticoneChip_model_info_Embedding.BottomRightRadius = 20F
+        SiticoneChip_model_info_Embedding.CheckmarkColor = Color.FromArgb(CByte(64), CByte(64), CByte(64))
+        SiticoneChip_model_info_Embedding.CheckmarkPadding = New Padding(8, 8, 0, 8)
+        SiticoneChip_model_info_Embedding.CheckmarkScale = 0.6F
+        SiticoneChip_model_info_Embedding.CheckmarkThickness = 2F
+        SiticoneChip_model_info_Embedding.CheckmarkWidth = 20
+        SiticoneChip_model_info_Embedding.CloseButtonBorderColor = Color.FromArgb(CByte(128), CByte(128), CByte(128))
+        SiticoneChip_model_info_Embedding.CloseButtonBorderThickness = 1F
+        SiticoneChip_model_info_Embedding.CloseButtonHoverBackColor = Color.FromArgb(CByte(30), CByte(128), CByte(128), CByte(128))
+        SiticoneChip_model_info_Embedding.CloseIconColor = Color.Black
+        SiticoneChip_model_info_Embedding.CloseIconHoverColor = Color.FromArgb(CByte(64), CByte(64), CByte(64))
+        SiticoneChip_model_info_Embedding.CloseIconInnerPadding = 4
+        SiticoneChip_model_info_Embedding.CloseIconPadding = New Padding(8)
+        SiticoneChip_model_info_Embedding.CloseIconSize = 20
+        SiticoneChip_model_info_Embedding.CloseIconThickness = 1.5F
+        SiticoneChip_model_info_Embedding.EnableHoverAnimation = False
+        SiticoneChip_model_info_Embedding.EnableRipples = False
+        SiticoneChip_model_info_Embedding.EnableSelection = False
+        SiticoneChip_model_info_Embedding.FillColor = Color.Silver
+        SiticoneChip_model_info_Embedding.Font = New Font("Segoe UI", 9.75F, FontStyle.Bold, GraphicsUnit.Point, CByte(0))
+        SiticoneChip_model_info_Embedding.ForeColor = Color.FromArgb(CByte(20), CByte(20), CByte(20))
+        SiticoneChip_model_info_Embedding.Group = ""
+        SiticoneChip_model_info_Embedding.HoverColor = Color.Silver
+        SiticoneChip_model_info_Embedding.HoverTextColor = Color.Empty
+        SiticoneChip_model_info_Embedding.IsSelected = False
+        SiticoneChip_model_info_Embedding.Location = New Point(260, 40)
+        SiticoneChip_model_info_Embedding.Name = "SiticoneChip_model_info_Embedding"
+        SiticoneChip_model_info_Embedding.Padding = New Padding(8, 4, 8, 4)
+        SiticoneChip_model_info_Embedding.PressedColor = Color.FromArgb(CByte(224), CByte(224), CByte(224))
+        SiticoneChip_model_info_Embedding.RippleColor = Color.Gray
+        SiticoneChip_model_info_Embedding.RippleDurationMS = 500
+        SiticoneChip_model_info_Embedding.RippleOpacity = 0.1F
+        SiticoneChip_model_info_Embedding.SelectedFillColor = Color.FromArgb(CByte(192), CByte(255), CByte(192))
+        SiticoneChip_model_info_Embedding.SelectedTextColor = Color.Empty
+        SiticoneChip_model_info_Embedding.ShowCheckmark = True
+        SiticoneChip_model_info_Embedding.ShowCloseButton = False
+        SiticoneChip_model_info_Embedding.ShowCloseButtonBorder = False
+        SiticoneChip_model_info_Embedding.Size = New Size(125, 29)
+        SiticoneChip_model_info_Embedding.TabIndex = 8
+        SiticoneChip_model_info_Embedding.Text = "embedding"
+        ToolTip1.SetToolTip(SiticoneChip_model_info_Embedding, "Indicates whether the model can generate vector embeddings for semantic search and RAG.")
+        SiticoneChip_model_info_Embedding.TopLeftRadius = 20F
+        SiticoneChip_model_info_Embedding.TopRightRadius = 20F
+        ' 
+        ' SiticoneChip_model_info_insert
+        ' 
+        SiticoneChip_model_info_insert.AccentColor = Color.FromArgb(CByte(0), CByte(122), CByte(204))
+        SiticoneChip_model_info_insert.AutoDisposeOnClose = True
+        SiticoneChip_model_info_insert.Avatar = Nothing
+        SiticoneChip_model_info_insert.BackColor = Color.Transparent
+        SiticoneChip_model_info_insert.BorderColor = Color.FromArgb(CByte(210), CByte(210), CByte(210))
+        SiticoneChip_model_info_insert.BorderWidth = 1
+        SiticoneChip_model_info_insert.BottomLeftRadius = 20F
+        SiticoneChip_model_info_insert.BottomRightRadius = 20F
+        SiticoneChip_model_info_insert.CheckmarkColor = Color.FromArgb(CByte(64), CByte(64), CByte(64))
+        SiticoneChip_model_info_insert.CheckmarkPadding = New Padding(8, 8, 0, 8)
+        SiticoneChip_model_info_insert.CheckmarkScale = 0.6F
+        SiticoneChip_model_info_insert.CheckmarkThickness = 2F
+        SiticoneChip_model_info_insert.CheckmarkWidth = 20
+        SiticoneChip_model_info_insert.CloseButtonBorderColor = Color.FromArgb(CByte(128), CByte(128), CByte(128))
+        SiticoneChip_model_info_insert.CloseButtonBorderThickness = 1F
+        SiticoneChip_model_info_insert.CloseButtonHoverBackColor = Color.FromArgb(CByte(30), CByte(128), CByte(128), CByte(128))
+        SiticoneChip_model_info_insert.CloseIconColor = Color.Black
+        SiticoneChip_model_info_insert.CloseIconHoverColor = Color.FromArgb(CByte(64), CByte(64), CByte(64))
+        SiticoneChip_model_info_insert.CloseIconInnerPadding = 4
+        SiticoneChip_model_info_insert.CloseIconPadding = New Padding(8)
+        SiticoneChip_model_info_insert.CloseIconSize = 20
+        SiticoneChip_model_info_insert.CloseIconThickness = 1.5F
+        SiticoneChip_model_info_insert.EnableHoverAnimation = False
+        SiticoneChip_model_info_insert.EnableRipples = False
+        SiticoneChip_model_info_insert.EnableSelection = False
+        SiticoneChip_model_info_insert.FillColor = Color.Silver
+        SiticoneChip_model_info_insert.Font = New Font("Segoe UI", 9.75F, FontStyle.Bold, GraphicsUnit.Point, CByte(0))
+        SiticoneChip_model_info_insert.ForeColor = Color.FromArgb(CByte(20), CByte(20), CByte(20))
+        SiticoneChip_model_info_insert.Group = ""
+        SiticoneChip_model_info_insert.HoverColor = Color.Silver
+        SiticoneChip_model_info_insert.HoverTextColor = Color.Empty
+        SiticoneChip_model_info_insert.IsSelected = False
+        SiticoneChip_model_info_insert.Location = New Point(133, 40)
+        SiticoneChip_model_info_insert.Name = "SiticoneChip_model_info_insert"
+        SiticoneChip_model_info_insert.Padding = New Padding(8, 4, 8, 4)
+        SiticoneChip_model_info_insert.PressedColor = Color.FromArgb(CByte(224), CByte(224), CByte(224))
+        SiticoneChip_model_info_insert.RippleColor = Color.Gray
+        SiticoneChip_model_info_insert.RippleDurationMS = 500
+        SiticoneChip_model_info_insert.RippleOpacity = 0.1F
+        SiticoneChip_model_info_insert.SelectedFillColor = Color.FromArgb(CByte(192), CByte(255), CByte(192))
+        SiticoneChip_model_info_insert.SelectedTextColor = Color.Empty
+        SiticoneChip_model_info_insert.ShowCheckmark = True
+        SiticoneChip_model_info_insert.ShowCloseButton = False
+        SiticoneChip_model_info_insert.ShowCloseButtonBorder = False
+        SiticoneChip_model_info_insert.Size = New Size(125, 29)
+        SiticoneChip_model_info_insert.TabIndex = 64
+        SiticoneChip_model_info_insert.Text = "insert"
+        ToolTip1.SetToolTip(SiticoneChip_model_info_insert, "Indicates whether the model supports fill-in-the-middle (FIM) text or code insertion.")
+        SiticoneChip_model_info_insert.TopLeftRadius = 20F
+        SiticoneChip_model_info_insert.TopRightRadius = 20F
+        ' 
+        ' SiticoneChip_model_info_Decision
+        ' 
+        SiticoneChip_model_info_Decision.AccentColor = Color.FromArgb(CByte(0), CByte(122), CByte(204))
+        SiticoneChip_model_info_Decision.AutoDisposeOnClose = True
+        SiticoneChip_model_info_Decision.Avatar = Nothing
+        SiticoneChip_model_info_Decision.BackColor = Color.Transparent
+        SiticoneChip_model_info_Decision.BorderColor = Color.FromArgb(CByte(210), CByte(210), CByte(210))
+        SiticoneChip_model_info_Decision.BorderWidth = 1
+        SiticoneChip_model_info_Decision.BottomLeftRadius = 20F
+        SiticoneChip_model_info_Decision.BottomRightRadius = 20F
+        SiticoneChip_model_info_Decision.CheckmarkColor = Color.FromArgb(CByte(64), CByte(64), CByte(64))
+        SiticoneChip_model_info_Decision.CheckmarkPadding = New Padding(8, 8, 0, 8)
+        SiticoneChip_model_info_Decision.CheckmarkScale = 0.6F
+        SiticoneChip_model_info_Decision.CheckmarkThickness = 2F
+        SiticoneChip_model_info_Decision.CheckmarkWidth = 20
+        SiticoneChip_model_info_Decision.CloseButtonBorderColor = Color.FromArgb(CByte(128), CByte(128), CByte(128))
+        SiticoneChip_model_info_Decision.CloseButtonBorderThickness = 1F
+        SiticoneChip_model_info_Decision.CloseButtonHoverBackColor = Color.FromArgb(CByte(30), CByte(128), CByte(128), CByte(128))
+        SiticoneChip_model_info_Decision.CloseIconColor = Color.Black
+        SiticoneChip_model_info_Decision.CloseIconHoverColor = Color.FromArgb(CByte(64), CByte(64), CByte(64))
+        SiticoneChip_model_info_Decision.CloseIconInnerPadding = 4
+        SiticoneChip_model_info_Decision.CloseIconPadding = New Padding(8)
+        SiticoneChip_model_info_Decision.CloseIconSize = 20
+        SiticoneChip_model_info_Decision.CloseIconThickness = 1.5F
+        SiticoneChip_model_info_Decision.EnableHoverAnimation = False
+        SiticoneChip_model_info_Decision.EnableRipples = False
+        SiticoneChip_model_info_Decision.EnableSelection = False
+        SiticoneChip_model_info_Decision.FillColor = Color.Silver
+        SiticoneChip_model_info_Decision.Font = New Font("Segoe UI", 9.75F, FontStyle.Bold, GraphicsUnit.Point, CByte(0))
+        SiticoneChip_model_info_Decision.ForeColor = Color.FromArgb(CByte(20), CByte(20), CByte(20))
+        SiticoneChip_model_info_Decision.Group = ""
+        SiticoneChip_model_info_Decision.HoverColor = Color.Silver
+        SiticoneChip_model_info_Decision.HoverTextColor = Color.Empty
+        SiticoneChip_model_info_Decision.IsSelected = False
+        SiticoneChip_model_info_Decision.Location = New Point(514, 40)
+        SiticoneChip_model_info_Decision.Name = "SiticoneChip_model_info_Decision"
+        SiticoneChip_model_info_Decision.Padding = New Padding(8, 4, 8, 4)
+        SiticoneChip_model_info_Decision.PressedColor = Color.FromArgb(CByte(224), CByte(224), CByte(224))
+        SiticoneChip_model_info_Decision.RippleColor = Color.Gray
+        SiticoneChip_model_info_Decision.RippleDurationMS = 500
+        SiticoneChip_model_info_Decision.RippleOpacity = 0.1F
+        SiticoneChip_model_info_Decision.SelectedFillColor = Color.FromArgb(CByte(192), CByte(255), CByte(192))
+        SiticoneChip_model_info_Decision.SelectedTextColor = Color.Empty
+        SiticoneChip_model_info_Decision.ShowCheckmark = True
+        SiticoneChip_model_info_Decision.ShowCloseButton = False
+        SiticoneChip_model_info_Decision.ShowCloseButtonBorder = False
+        SiticoneChip_model_info_Decision.Size = New Size(125, 29)
+        SiticoneChip_model_info_Decision.TabIndex = 52
+        SiticoneChip_model_info_Decision.Text = "decision"
+        ToolTip1.SetToolTip(SiticoneChip_model_info_Decision, "Indicates whether the model is optimized for structured decision-making and classification tasks.")
+        SiticoneChip_model_info_Decision.TopLeftRadius = 20F
+        SiticoneChip_model_info_Decision.TopRightRadius = 20F
+        ' 
+        ' SiticoneChip_model_info_Rerank
+        ' 
+        SiticoneChip_model_info_Rerank.AccentColor = Color.FromArgb(CByte(0), CByte(122), CByte(204))
+        SiticoneChip_model_info_Rerank.AutoDisposeOnClose = True
+        SiticoneChip_model_info_Rerank.Avatar = Nothing
+        SiticoneChip_model_info_Rerank.BackColor = Color.Transparent
+        SiticoneChip_model_info_Rerank.BorderColor = Color.FromArgb(CByte(210), CByte(210), CByte(210))
+        SiticoneChip_model_info_Rerank.BorderWidth = 1
+        SiticoneChip_model_info_Rerank.BottomLeftRadius = 20F
+        SiticoneChip_model_info_Rerank.BottomRightRadius = 20F
+        SiticoneChip_model_info_Rerank.CheckmarkColor = Color.FromArgb(CByte(64), CByte(64), CByte(64))
+        SiticoneChip_model_info_Rerank.CheckmarkPadding = New Padding(8, 8, 0, 8)
+        SiticoneChip_model_info_Rerank.CheckmarkScale = 0.6F
+        SiticoneChip_model_info_Rerank.CheckmarkThickness = 2F
+        SiticoneChip_model_info_Rerank.CheckmarkWidth = 20
+        SiticoneChip_model_info_Rerank.CloseButtonBorderColor = Color.FromArgb(CByte(128), CByte(128), CByte(128))
+        SiticoneChip_model_info_Rerank.CloseButtonBorderThickness = 1F
+        SiticoneChip_model_info_Rerank.CloseButtonHoverBackColor = Color.FromArgb(CByte(30), CByte(128), CByte(128), CByte(128))
+        SiticoneChip_model_info_Rerank.CloseIconColor = Color.Black
+        SiticoneChip_model_info_Rerank.CloseIconHoverColor = Color.FromArgb(CByte(64), CByte(64), CByte(64))
+        SiticoneChip_model_info_Rerank.CloseIconInnerPadding = 4
+        SiticoneChip_model_info_Rerank.CloseIconPadding = New Padding(8)
+        SiticoneChip_model_info_Rerank.CloseIconSize = 20
+        SiticoneChip_model_info_Rerank.CloseIconThickness = 1.5F
+        SiticoneChip_model_info_Rerank.EnableHoverAnimation = False
+        SiticoneChip_model_info_Rerank.EnableRipples = False
+        SiticoneChip_model_info_Rerank.EnableSelection = False
+        SiticoneChip_model_info_Rerank.FillColor = Color.Silver
+        SiticoneChip_model_info_Rerank.Font = New Font("Segoe UI", 9.75F, FontStyle.Bold, GraphicsUnit.Point, CByte(0))
+        SiticoneChip_model_info_Rerank.ForeColor = Color.FromArgb(CByte(20), CByte(20), CByte(20))
+        SiticoneChip_model_info_Rerank.Group = ""
+        SiticoneChip_model_info_Rerank.HoverColor = Color.Silver
+        SiticoneChip_model_info_Rerank.HoverTextColor = Color.Empty
+        SiticoneChip_model_info_Rerank.IsSelected = False
+        SiticoneChip_model_info_Rerank.Location = New Point(387, 40)
+        SiticoneChip_model_info_Rerank.Name = "SiticoneChip_model_info_Rerank"
+        SiticoneChip_model_info_Rerank.Padding = New Padding(8, 4, 8, 4)
+        SiticoneChip_model_info_Rerank.PressedColor = Color.FromArgb(CByte(224), CByte(224), CByte(224))
+        SiticoneChip_model_info_Rerank.RippleColor = Color.Gray
+        SiticoneChip_model_info_Rerank.RippleDurationMS = 500
+        SiticoneChip_model_info_Rerank.RippleOpacity = 0.1F
+        SiticoneChip_model_info_Rerank.SelectedFillColor = Color.FromArgb(CByte(192), CByte(255), CByte(192))
+        SiticoneChip_model_info_Rerank.SelectedTextColor = Color.Empty
+        SiticoneChip_model_info_Rerank.ShowCheckmark = True
+        SiticoneChip_model_info_Rerank.ShowCloseButton = False
+        SiticoneChip_model_info_Rerank.ShowCloseButtonBorder = False
+        SiticoneChip_model_info_Rerank.Size = New Size(125, 29)
+        SiticoneChip_model_info_Rerank.TabIndex = 63
+        SiticoneChip_model_info_Rerank.Text = "rerank"
+        ToolTip1.SetToolTip(SiticoneChip_model_info_Rerank, "Indicates whether the model supports reranking search results by relevance.")
+        SiticoneChip_model_info_Rerank.TopLeftRadius = 20F
+        SiticoneChip_model_info_Rerank.TopRightRadius = 20F
+        ' 
+        ' SiticoneChip_model_info_Context
+        ' 
+        SiticoneChip_model_info_Context.AccentColor = Color.FromArgb(CByte(0), CByte(122), CByte(204))
+        SiticoneChip_model_info_Context.AutoDisposeOnClose = True
+        SiticoneChip_model_info_Context.Avatar = Nothing
+        SiticoneChip_model_info_Context.BackColor = Color.Transparent
+        SiticoneChip_model_info_Context.BorderColor = Color.FromArgb(CByte(210), CByte(210), CByte(210))
+        SiticoneChip_model_info_Context.BorderWidth = 1
+        SiticoneChip_model_info_Context.BottomLeftRadius = 20F
+        SiticoneChip_model_info_Context.BottomRightRadius = 20F
+        SiticoneChip_model_info_Context.CheckmarkColor = Color.FromArgb(CByte(64), CByte(64), CByte(64))
+        SiticoneChip_model_info_Context.CheckmarkPadding = New Padding(8, 8, 0, 8)
+        SiticoneChip_model_info_Context.CheckmarkScale = 0.6F
+        SiticoneChip_model_info_Context.CheckmarkThickness = 2F
+        SiticoneChip_model_info_Context.CheckmarkWidth = 20
+        SiticoneChip_model_info_Context.CloseButtonBorderColor = Color.FromArgb(CByte(128), CByte(128), CByte(128))
+        SiticoneChip_model_info_Context.CloseButtonBorderThickness = 1F
+        SiticoneChip_model_info_Context.CloseButtonHoverBackColor = Color.FromArgb(CByte(30), CByte(128), CByte(128), CByte(128))
+        SiticoneChip_model_info_Context.CloseIconColor = Color.Black
+        SiticoneChip_model_info_Context.CloseIconHoverColor = Color.FromArgb(CByte(64), CByte(64), CByte(64))
+        SiticoneChip_model_info_Context.CloseIconInnerPadding = 4
+        SiticoneChip_model_info_Context.CloseIconPadding = New Padding(8)
+        SiticoneChip_model_info_Context.CloseIconSize = 20
+        SiticoneChip_model_info_Context.CloseIconThickness = 1.5F
+        SiticoneChip_model_info_Context.EnableHoverAnimation = False
+        SiticoneChip_model_info_Context.EnableRipples = False
+        SiticoneChip_model_info_Context.EnableSelection = False
+        SiticoneChip_model_info_Context.FillColor = Color.FromArgb(CByte(255), CByte(192), CByte(192))
+        SiticoneChip_model_info_Context.Font = New Font("Segoe UI", 9.75F, FontStyle.Bold, GraphicsUnit.Point, CByte(0))
+        SiticoneChip_model_info_Context.ForeColor = Color.FromArgb(CByte(20), CByte(20), CByte(20))
+        SiticoneChip_model_info_Context.Group = ""
+        SiticoneChip_model_info_Context.HoverColor = Color.FromArgb(CByte(255), CByte(192), CByte(192))
+        SiticoneChip_model_info_Context.HoverTextColor = Color.Empty
+        SiticoneChip_model_info_Context.IsSelected = False
+        SiticoneChip_model_info_Context.Location = New Point(6, 75)
+        SiticoneChip_model_info_Context.Name = "SiticoneChip_model_info_Context"
+        SiticoneChip_model_info_Context.Padding = New Padding(8, 4, 8, 4)
+        SiticoneChip_model_info_Context.PressedColor = Color.FromArgb(CByte(224), CByte(224), CByte(224))
+        SiticoneChip_model_info_Context.RippleColor = Color.Gray
+        SiticoneChip_model_info_Context.RippleDurationMS = 500
+        SiticoneChip_model_info_Context.RippleOpacity = 0.1F
+        SiticoneChip_model_info_Context.SelectedFillColor = Color.FromArgb(CByte(192), CByte(255), CByte(192))
+        SiticoneChip_model_info_Context.SelectedTextColor = Color.Empty
+        SiticoneChip_model_info_Context.ShowCheckmark = True
+        SiticoneChip_model_info_Context.ShowCloseButton = False
+        SiticoneChip_model_info_Context.ShowCloseButtonBorder = False
+        SiticoneChip_model_info_Context.Size = New Size(252, 29)
+        SiticoneChip_model_info_Context.TabIndex = 9
+        SiticoneChip_model_info_Context.Text = "context: ?"
+        ToolTip1.SetToolTip(SiticoneChip_model_info_Context, "Displays the maximum context window size (in tokens) supported by the model.")
+        SiticoneChip_model_info_Context.TopLeftRadius = 20F
+        SiticoneChip_model_info_Context.TopRightRadius = 20F
+        ' 
+        ' SplitContainer_model_info
+        ' 
+        SplitContainer_model_info.Anchor = AnchorStyles.Top Or AnchorStyles.Bottom Or AnchorStyles.Left Or AnchorStyles.Right
+        SplitContainer_model_info.Location = New Point(7, 339)
+        SplitContainer_model_info.Name = "SplitContainer_model_info"
+        ' 
+        ' SplitContainer_model_info.Panel1
+        ' 
+        SplitContainer_model_info.Panel1.Controls.Add(SiticoneLabel_model_info_tags)
+        SplitContainer_model_info.Panel1.Controls.Add(Scintilla_model_info)
+        ' 
+        ' SplitContainer_model_info.Panel2
+        ' 
+        SplitContainer_model_info.Panel2.Controls.Add(SiticoneLabel_model_info_show)
+        SplitContainer_model_info.Panel2.Controls.Add(Scintilla_model_info_request)
+        SplitContainer_model_info.Size = New Size(1442, 268)
+        SplitContainer_model_info.SplitterDistance = 696
+        SplitContainer_model_info.TabIndex = 70
+        ' 
+        ' SiticoneLabel_model_info_tags
+        ' 
+        SiticoneLabel_model_info_tags.BackColor = Color.Transparent
+        SiticoneLabel_model_info_tags.Font = New Font("Segoe UI", 10F)
+        SiticoneLabel_model_info_tags.Location = New Point(3, 0)
+        SiticoneLabel_model_info_tags.Name = "SiticoneLabel_model_info_tags"
+        SiticoneLabel_model_info_tags.Size = New Size(151, 21)
+        SiticoneLabel_model_info_tags.TabIndex = 65
+        SiticoneLabel_model_info_tags.Text = "Model Info (/api/tags):"
+        ' 
         ' Scintilla_model_info
         ' 
-        Scintilla_model_info.Anchor = AnchorStyles.Top Or AnchorStyles.Left Or AnchorStyles.Right
+        Scintilla_model_info.Anchor = AnchorStyles.Top Or AnchorStyles.Bottom Or AnchorStyles.Left Or AnchorStyles.Right
         Scintilla_model_info.AutocompleteListSelectedBackColor = Color.FromArgb(CByte(0), CByte(120), CByte(215))
         Scintilla_model_info.Font = New Font("Consolas", 10F)
         Scintilla_model_info.LexerName = "json"
-        Scintilla_model_info.Location = New Point(8, 162)
+        Scintilla_model_info.Location = New Point(3, 24)
         Scintilla_model_info.Name = "Scintilla_model_info"
         Scintilla_model_info.ScrollWidth = 70
-        Scintilla_model_info.Size = New Size(1441, 202)
+        Scintilla_model_info.Size = New Size(690, 241)
         Scintilla_model_info.TabIndex = 49
+        ' 
+        ' SiticoneLabel_model_info_show
+        ' 
+        SiticoneLabel_model_info_show.BackColor = Color.Transparent
+        SiticoneLabel_model_info_show.Font = New Font("Segoe UI", 10F)
+        SiticoneLabel_model_info_show.Location = New Point(3, 0)
+        SiticoneLabel_model_info_show.Name = "SiticoneLabel_model_info_show"
+        SiticoneLabel_model_info_show.Size = New Size(151, 21)
+        SiticoneLabel_model_info_show.TabIndex = 66
+        SiticoneLabel_model_info_show.Text = "Model Info (/api/show):"
         ' 
         ' Scintilla_model_info_request
         ' 
@@ -1324,10 +1864,10 @@ Partial Class Form1
         Scintilla_model_info_request.AutocompleteListSelectedBackColor = Color.FromArgb(CByte(0), CByte(120), CByte(215))
         Scintilla_model_info_request.Font = New Font("Consolas", 10F)
         Scintilla_model_info_request.LexerName = "json"
-        Scintilla_model_info_request.Location = New Point(8, 391)
+        Scintilla_model_info_request.Location = New Point(3, 24)
         Scintilla_model_info_request.Name = "Scintilla_model_info_request"
         Scintilla_model_info_request.ScrollWidth = 70
-        Scintilla_model_info_request.Size = New Size(1441, 217)
+        Scintilla_model_info_request.Size = New Size(736, 241)
         Scintilla_model_info_request.TabIndex = 48
         ' 
         ' SiticoneButton_show_licence
@@ -1407,271 +1947,6 @@ Partial Class Form1
         SiticoneButton_show_licence.TooltipText = Nothing
         SiticoneButton_show_licence.UseAdvancedRendering = True
         SiticoneButton_show_licence.UseParticles = False
-        ' 
-        ' SiticoneChip_model_info_Context
-        ' 
-        SiticoneChip_model_info_Context.AccentColor = Color.FromArgb(CByte(0), CByte(122), CByte(204))
-        SiticoneChip_model_info_Context.AutoDisposeOnClose = True
-        SiticoneChip_model_info_Context.Avatar = Nothing
-        SiticoneChip_model_info_Context.BackColor = Color.Transparent
-        SiticoneChip_model_info_Context.BorderColor = Color.FromArgb(CByte(210), CByte(210), CByte(210))
-        SiticoneChip_model_info_Context.BorderWidth = 1
-        SiticoneChip_model_info_Context.BottomLeftRadius = 20F
-        SiticoneChip_model_info_Context.BottomRightRadius = 20F
-        SiticoneChip_model_info_Context.CheckmarkColor = Color.FromArgb(CByte(64), CByte(64), CByte(64))
-        SiticoneChip_model_info_Context.CheckmarkPadding = New Padding(8, 8, 0, 8)
-        SiticoneChip_model_info_Context.CheckmarkScale = 0.6F
-        SiticoneChip_model_info_Context.CheckmarkThickness = 2F
-        SiticoneChip_model_info_Context.CheckmarkWidth = 20
-        SiticoneChip_model_info_Context.CloseButtonBorderColor = Color.FromArgb(CByte(128), CByte(128), CByte(128))
-        SiticoneChip_model_info_Context.CloseButtonBorderThickness = 1F
-        SiticoneChip_model_info_Context.CloseButtonHoverBackColor = Color.FromArgb(CByte(30), CByte(128), CByte(128), CByte(128))
-        SiticoneChip_model_info_Context.CloseIconColor = Color.Black
-        SiticoneChip_model_info_Context.CloseIconHoverColor = Color.FromArgb(CByte(64), CByte(64), CByte(64))
-        SiticoneChip_model_info_Context.CloseIconInnerPadding = 4
-        SiticoneChip_model_info_Context.CloseIconPadding = New Padding(8)
-        SiticoneChip_model_info_Context.CloseIconSize = 20
-        SiticoneChip_model_info_Context.CloseIconThickness = 1.5F
-        SiticoneChip_model_info_Context.EnableHoverAnimation = False
-        SiticoneChip_model_info_Context.EnableRipples = False
-        SiticoneChip_model_info_Context.EnableSelection = False
-        SiticoneChip_model_info_Context.FillColor = Color.FromArgb(CByte(255), CByte(192), CByte(192))
-        SiticoneChip_model_info_Context.Font = New Font("Segoe UI", 12F, FontStyle.Bold, GraphicsUnit.Point, CByte(0))
-        SiticoneChip_model_info_Context.ForeColor = Color.FromArgb(CByte(20), CByte(20), CByte(20))
-        SiticoneChip_model_info_Context.Group = ""
-        SiticoneChip_model_info_Context.HoverColor = Color.FromArgb(CByte(255), CByte(192), CByte(192))
-        SiticoneChip_model_info_Context.HoverTextColor = Color.Empty
-        SiticoneChip_model_info_Context.IsSelected = False
-        SiticoneChip_model_info_Context.Location = New Point(1187, 66)
-        SiticoneChip_model_info_Context.Name = "SiticoneChip_model_info_Context"
-        SiticoneChip_model_info_Context.Padding = New Padding(8, 4, 8, 4)
-        SiticoneChip_model_info_Context.PressedColor = Color.FromArgb(CByte(224), CByte(224), CByte(224))
-        SiticoneChip_model_info_Context.RippleColor = Color.Gray
-        SiticoneChip_model_info_Context.RippleDurationMS = 500
-        SiticoneChip_model_info_Context.RippleOpacity = 0.1F
-        SiticoneChip_model_info_Context.SelectedFillColor = Color.FromArgb(CByte(192), CByte(255), CByte(192))
-        SiticoneChip_model_info_Context.SelectedTextColor = Color.Empty
-        SiticoneChip_model_info_Context.ShowCheckmark = True
-        SiticoneChip_model_info_Context.ShowCloseButton = False
-        SiticoneChip_model_info_Context.ShowCloseButtonBorder = False
-        SiticoneChip_model_info_Context.Size = New Size(261, 29)
-        SiticoneChip_model_info_Context.TabIndex = 9
-        SiticoneChip_model_info_Context.Text = "context: ?"
-        ToolTip1.SetToolTip(SiticoneChip_model_info_Context, "Displays the maximum context window size (in tokens) supported by the model.")
-        SiticoneChip_model_info_Context.TopLeftRadius = 20F
-        SiticoneChip_model_info_Context.TopRightRadius = 20F
-        ' 
-        ' SiticoneChip_model_info_Embedding
-        ' 
-        SiticoneChip_model_info_Embedding.AccentColor = Color.FromArgb(CByte(0), CByte(122), CByte(204))
-        SiticoneChip_model_info_Embedding.AutoDisposeOnClose = True
-        SiticoneChip_model_info_Embedding.Avatar = Nothing
-        SiticoneChip_model_info_Embedding.BackColor = Color.Transparent
-        SiticoneChip_model_info_Embedding.BorderColor = Color.FromArgb(CByte(210), CByte(210), CByte(210))
-        SiticoneChip_model_info_Embedding.BorderWidth = 1
-        SiticoneChip_model_info_Embedding.BottomLeftRadius = 20F
-        SiticoneChip_model_info_Embedding.BottomRightRadius = 20F
-        SiticoneChip_model_info_Embedding.CheckmarkColor = Color.FromArgb(CByte(64), CByte(64), CByte(64))
-        SiticoneChip_model_info_Embedding.CheckmarkPadding = New Padding(8, 8, 0, 8)
-        SiticoneChip_model_info_Embedding.CheckmarkScale = 0.6F
-        SiticoneChip_model_info_Embedding.CheckmarkThickness = 2F
-        SiticoneChip_model_info_Embedding.CheckmarkWidth = 20
-        SiticoneChip_model_info_Embedding.CloseButtonBorderColor = Color.FromArgb(CByte(128), CByte(128), CByte(128))
-        SiticoneChip_model_info_Embedding.CloseButtonBorderThickness = 1F
-        SiticoneChip_model_info_Embedding.CloseButtonHoverBackColor = Color.FromArgb(CByte(30), CByte(128), CByte(128), CByte(128))
-        SiticoneChip_model_info_Embedding.CloseIconColor = Color.Black
-        SiticoneChip_model_info_Embedding.CloseIconHoverColor = Color.FromArgb(CByte(64), CByte(64), CByte(64))
-        SiticoneChip_model_info_Embedding.CloseIconInnerPadding = 4
-        SiticoneChip_model_info_Embedding.CloseIconPadding = New Padding(8)
-        SiticoneChip_model_info_Embedding.CloseIconSize = 20
-        SiticoneChip_model_info_Embedding.CloseIconThickness = 1.5F
-        SiticoneChip_model_info_Embedding.EnableHoverAnimation = False
-        SiticoneChip_model_info_Embedding.EnableRipples = False
-        SiticoneChip_model_info_Embedding.EnableSelection = False
-        SiticoneChip_model_info_Embedding.FillColor = Color.FromArgb(CByte(255), CByte(192), CByte(192))
-        SiticoneChip_model_info_Embedding.Font = New Font("Segoe UI", 12F, FontStyle.Bold)
-        SiticoneChip_model_info_Embedding.ForeColor = Color.FromArgb(CByte(20), CByte(20), CByte(20))
-        SiticoneChip_model_info_Embedding.Group = ""
-        SiticoneChip_model_info_Embedding.HoverColor = Color.FromArgb(CByte(255), CByte(192), CByte(192))
-        SiticoneChip_model_info_Embedding.HoverTextColor = Color.Empty
-        SiticoneChip_model_info_Embedding.IsSelected = False
-        SiticoneChip_model_info_Embedding.Location = New Point(270, 31)
-        SiticoneChip_model_info_Embedding.Name = "SiticoneChip_model_info_Embedding"
-        SiticoneChip_model_info_Embedding.Padding = New Padding(8, 4, 8, 4)
-        SiticoneChip_model_info_Embedding.PressedColor = Color.FromArgb(CByte(224), CByte(224), CByte(224))
-        SiticoneChip_model_info_Embedding.RippleColor = Color.Gray
-        SiticoneChip_model_info_Embedding.RippleDurationMS = 500
-        SiticoneChip_model_info_Embedding.RippleOpacity = 0.1F
-        SiticoneChip_model_info_Embedding.SelectedFillColor = Color.FromArgb(CByte(192), CByte(255), CByte(192))
-        SiticoneChip_model_info_Embedding.SelectedTextColor = Color.Empty
-        SiticoneChip_model_info_Embedding.ShowCheckmark = True
-        SiticoneChip_model_info_Embedding.ShowCloseButton = False
-        SiticoneChip_model_info_Embedding.ShowCloseButtonBorder = False
-        SiticoneChip_model_info_Embedding.Size = New Size(130, 29)
-        SiticoneChip_model_info_Embedding.TabIndex = 8
-        SiticoneChip_model_info_Embedding.Text = "embedding"
-        ToolTip1.SetToolTip(SiticoneChip_model_info_Embedding, "Indicates whether the model can generate vector embeddings for semantic search and RAG.")
-        SiticoneChip_model_info_Embedding.TopLeftRadius = 20F
-        SiticoneChip_model_info_Embedding.TopRightRadius = 20F
-        ' 
-        ' SiticoneChip_model_info_Thinking
-        ' 
-        SiticoneChip_model_info_Thinking.AccentColor = Color.FromArgb(CByte(0), CByte(122), CByte(204))
-        SiticoneChip_model_info_Thinking.AutoDisposeOnClose = True
-        SiticoneChip_model_info_Thinking.Avatar = Nothing
-        SiticoneChip_model_info_Thinking.BackColor = Color.Transparent
-        SiticoneChip_model_info_Thinking.BorderColor = Color.FromArgb(CByte(210), CByte(210), CByte(210))
-        SiticoneChip_model_info_Thinking.BorderWidth = 1
-        SiticoneChip_model_info_Thinking.BottomLeftRadius = 20F
-        SiticoneChip_model_info_Thinking.BottomRightRadius = 20F
-        SiticoneChip_model_info_Thinking.CheckmarkColor = Color.FromArgb(CByte(64), CByte(64), CByte(64))
-        SiticoneChip_model_info_Thinking.CheckmarkPadding = New Padding(8, 8, 0, 8)
-        SiticoneChip_model_info_Thinking.CheckmarkScale = 0.6F
-        SiticoneChip_model_info_Thinking.CheckmarkThickness = 2F
-        SiticoneChip_model_info_Thinking.CheckmarkWidth = 20
-        SiticoneChip_model_info_Thinking.CloseButtonBorderColor = Color.FromArgb(CByte(128), CByte(128), CByte(128))
-        SiticoneChip_model_info_Thinking.CloseButtonBorderThickness = 1F
-        SiticoneChip_model_info_Thinking.CloseButtonHoverBackColor = Color.FromArgb(CByte(30), CByte(128), CByte(128), CByte(128))
-        SiticoneChip_model_info_Thinking.CloseIconColor = Color.Black
-        SiticoneChip_model_info_Thinking.CloseIconHoverColor = Color.FromArgb(CByte(64), CByte(64), CByte(64))
-        SiticoneChip_model_info_Thinking.CloseIconInnerPadding = 4
-        SiticoneChip_model_info_Thinking.CloseIconPadding = New Padding(8)
-        SiticoneChip_model_info_Thinking.CloseIconSize = 20
-        SiticoneChip_model_info_Thinking.CloseIconThickness = 1.5F
-        SiticoneChip_model_info_Thinking.EnableHoverAnimation = False
-        SiticoneChip_model_info_Thinking.EnableRipples = False
-        SiticoneChip_model_info_Thinking.EnableSelection = False
-        SiticoneChip_model_info_Thinking.FillColor = Color.FromArgb(CByte(255), CByte(192), CByte(192))
-        SiticoneChip_model_info_Thinking.Font = New Font("Segoe UI", 12F, FontStyle.Bold)
-        SiticoneChip_model_info_Thinking.ForeColor = Color.FromArgb(CByte(20), CByte(20), CByte(20))
-        SiticoneChip_model_info_Thinking.Group = ""
-        SiticoneChip_model_info_Thinking.HoverColor = Color.FromArgb(CByte(255), CByte(192), CByte(192))
-        SiticoneChip_model_info_Thinking.HoverTextColor = Color.Empty
-        SiticoneChip_model_info_Thinking.IsSelected = False
-        SiticoneChip_model_info_Thinking.Location = New Point(663, 31)
-        SiticoneChip_model_info_Thinking.Name = "SiticoneChip_model_info_Thinking"
-        SiticoneChip_model_info_Thinking.Padding = New Padding(8, 4, 8, 4)
-        SiticoneChip_model_info_Thinking.PressedColor = Color.FromArgb(CByte(224), CByte(224), CByte(224))
-        SiticoneChip_model_info_Thinking.RippleColor = Color.Gray
-        SiticoneChip_model_info_Thinking.RippleDurationMS = 500
-        SiticoneChip_model_info_Thinking.RippleOpacity = 0.1F
-        SiticoneChip_model_info_Thinking.SelectedFillColor = Color.FromArgb(CByte(192), CByte(255), CByte(192))
-        SiticoneChip_model_info_Thinking.SelectedTextColor = Color.Empty
-        SiticoneChip_model_info_Thinking.ShowCheckmark = True
-        SiticoneChip_model_info_Thinking.ShowCloseButton = False
-        SiticoneChip_model_info_Thinking.ShowCloseButtonBorder = False
-        SiticoneChip_model_info_Thinking.Size = New Size(130, 29)
-        SiticoneChip_model_info_Thinking.TabIndex = 7
-        SiticoneChip_model_info_Thinking.Text = "thinking"
-        ToolTip1.SetToolTip(SiticoneChip_model_info_Thinking, "Indicates whether the model uses an internal reasoning (chain-of-thought) process before answering.")
-        SiticoneChip_model_info_Thinking.TopLeftRadius = 20F
-        SiticoneChip_model_info_Thinking.TopRightRadius = 20F
-        ' 
-        ' SiticoneChip_model_info_Tools
-        ' 
-        SiticoneChip_model_info_Tools.AccentColor = Color.FromArgb(CByte(0), CByte(122), CByte(204))
-        SiticoneChip_model_info_Tools.AutoDisposeOnClose = True
-        SiticoneChip_model_info_Tools.Avatar = Nothing
-        SiticoneChip_model_info_Tools.BackColor = Color.Transparent
-        SiticoneChip_model_info_Tools.BorderColor = Color.FromArgb(CByte(210), CByte(210), CByte(210))
-        SiticoneChip_model_info_Tools.BorderWidth = 1
-        SiticoneChip_model_info_Tools.BottomLeftRadius = 20F
-        SiticoneChip_model_info_Tools.BottomRightRadius = 20F
-        SiticoneChip_model_info_Tools.CheckmarkColor = Color.FromArgb(CByte(64), CByte(64), CByte(64))
-        SiticoneChip_model_info_Tools.CheckmarkPadding = New Padding(8, 8, 0, 8)
-        SiticoneChip_model_info_Tools.CheckmarkScale = 0.6F
-        SiticoneChip_model_info_Tools.CheckmarkThickness = 2F
-        SiticoneChip_model_info_Tools.CheckmarkWidth = 20
-        SiticoneChip_model_info_Tools.CloseButtonBorderColor = Color.FromArgb(CByte(128), CByte(128), CByte(128))
-        SiticoneChip_model_info_Tools.CloseButtonBorderThickness = 1F
-        SiticoneChip_model_info_Tools.CloseButtonHoverBackColor = Color.FromArgb(CByte(30), CByte(128), CByte(128), CByte(128))
-        SiticoneChip_model_info_Tools.CloseIconColor = Color.Black
-        SiticoneChip_model_info_Tools.CloseIconHoverColor = Color.FromArgb(CByte(64), CByte(64), CByte(64))
-        SiticoneChip_model_info_Tools.CloseIconInnerPadding = 4
-        SiticoneChip_model_info_Tools.CloseIconPadding = New Padding(8)
-        SiticoneChip_model_info_Tools.CloseIconSize = 20
-        SiticoneChip_model_info_Tools.CloseIconThickness = 1.5F
-        SiticoneChip_model_info_Tools.EnableHoverAnimation = False
-        SiticoneChip_model_info_Tools.EnableRipples = False
-        SiticoneChip_model_info_Tools.EnableSelection = False
-        SiticoneChip_model_info_Tools.FillColor = Color.FromArgb(CByte(255), CByte(192), CByte(192))
-        SiticoneChip_model_info_Tools.Font = New Font("Segoe UI", 12F, FontStyle.Bold, GraphicsUnit.Point, CByte(0))
-        SiticoneChip_model_info_Tools.ForeColor = Color.FromArgb(CByte(20), CByte(20), CByte(20))
-        SiticoneChip_model_info_Tools.Group = ""
-        SiticoneChip_model_info_Tools.HoverColor = Color.FromArgb(CByte(255), CByte(192), CByte(192))
-        SiticoneChip_model_info_Tools.HoverTextColor = Color.Empty
-        SiticoneChip_model_info_Tools.IsSelected = False
-        SiticoneChip_model_info_Tools.Location = New Point(794, 31)
-        SiticoneChip_model_info_Tools.Name = "SiticoneChip_model_info_Tools"
-        SiticoneChip_model_info_Tools.Padding = New Padding(8, 4, 8, 4)
-        SiticoneChip_model_info_Tools.PressedColor = Color.FromArgb(CByte(224), CByte(224), CByte(224))
-        SiticoneChip_model_info_Tools.RippleColor = Color.Gray
-        SiticoneChip_model_info_Tools.RippleDurationMS = 500
-        SiticoneChip_model_info_Tools.RippleOpacity = 0.1F
-        SiticoneChip_model_info_Tools.SelectedFillColor = Color.FromArgb(CByte(192), CByte(255), CByte(192))
-        SiticoneChip_model_info_Tools.SelectedTextColor = Color.Empty
-        SiticoneChip_model_info_Tools.ShowCheckmark = True
-        SiticoneChip_model_info_Tools.ShowCloseButton = False
-        SiticoneChip_model_info_Tools.ShowCloseButtonBorder = False
-        SiticoneChip_model_info_Tools.Size = New Size(130, 29)
-        SiticoneChip_model_info_Tools.TabIndex = 6
-        SiticoneChip_model_info_Tools.Text = "tools"
-        ToolTip1.SetToolTip(SiticoneChip_model_info_Tools, "Indicates whether the model supports function calling and external tool use.")
-        SiticoneChip_model_info_Tools.TopLeftRadius = 20F
-        SiticoneChip_model_info_Tools.TopRightRadius = 20F
-        ' 
-        ' SiticoneChip_model_info_Vision
-        ' 
-        SiticoneChip_model_info_Vision.AccentColor = Color.FromArgb(CByte(0), CByte(122), CByte(204))
-        SiticoneChip_model_info_Vision.AutoDisposeOnClose = True
-        SiticoneChip_model_info_Vision.Avatar = Nothing
-        SiticoneChip_model_info_Vision.BackColor = Color.Transparent
-        SiticoneChip_model_info_Vision.BorderColor = Color.FromArgb(CByte(210), CByte(210), CByte(210))
-        SiticoneChip_model_info_Vision.BorderWidth = 1
-        SiticoneChip_model_info_Vision.BottomLeftRadius = 20F
-        SiticoneChip_model_info_Vision.BottomRightRadius = 20F
-        SiticoneChip_model_info_Vision.CheckmarkColor = Color.FromArgb(CByte(64), CByte(64), CByte(64))
-        SiticoneChip_model_info_Vision.CheckmarkPadding = New Padding(8, 8, 0, 8)
-        SiticoneChip_model_info_Vision.CheckmarkScale = 0.6F
-        SiticoneChip_model_info_Vision.CheckmarkThickness = 2F
-        SiticoneChip_model_info_Vision.CheckmarkWidth = 20
-        SiticoneChip_model_info_Vision.CloseButtonBorderColor = Color.FromArgb(CByte(128), CByte(128), CByte(128))
-        SiticoneChip_model_info_Vision.CloseButtonBorderThickness = 1F
-        SiticoneChip_model_info_Vision.CloseButtonHoverBackColor = Color.FromArgb(CByte(30), CByte(128), CByte(128), CByte(128))
-        SiticoneChip_model_info_Vision.CloseIconColor = Color.Black
-        SiticoneChip_model_info_Vision.CloseIconHoverColor = Color.FromArgb(CByte(64), CByte(64), CByte(64))
-        SiticoneChip_model_info_Vision.CloseIconInnerPadding = 4
-        SiticoneChip_model_info_Vision.CloseIconPadding = New Padding(8)
-        SiticoneChip_model_info_Vision.CloseIconSize = 20
-        SiticoneChip_model_info_Vision.CloseIconThickness = 1.5F
-        SiticoneChip_model_info_Vision.EnableHoverAnimation = True
-        SiticoneChip_model_info_Vision.EnableRipples = True
-        SiticoneChip_model_info_Vision.EnableSelection = False
-        SiticoneChip_model_info_Vision.FillColor = Color.FromArgb(CByte(255), CByte(192), CByte(192))
-        SiticoneChip_model_info_Vision.Font = New Font("Segoe UI", 12F, FontStyle.Bold)
-        SiticoneChip_model_info_Vision.ForeColor = Color.FromArgb(CByte(20), CByte(20), CByte(20))
-        SiticoneChip_model_info_Vision.Group = ""
-        SiticoneChip_model_info_Vision.HoverColor = Color.FromArgb(CByte(255), CByte(192), CByte(192))
-        SiticoneChip_model_info_Vision.HoverTextColor = Color.Empty
-        SiticoneChip_model_info_Vision.IsSelected = False
-        SiticoneChip_model_info_Vision.Location = New Point(925, 31)
-        SiticoneChip_model_info_Vision.Name = "SiticoneChip_model_info_Vision"
-        SiticoneChip_model_info_Vision.Padding = New Padding(8, 4, 8, 4)
-        SiticoneChip_model_info_Vision.PressedColor = Color.FromArgb(CByte(224), CByte(224), CByte(224))
-        SiticoneChip_model_info_Vision.RippleColor = Color.Gray
-        SiticoneChip_model_info_Vision.RippleDurationMS = 500
-        SiticoneChip_model_info_Vision.RippleOpacity = 0.1F
-        SiticoneChip_model_info_Vision.SelectedFillColor = Color.FromArgb(CByte(192), CByte(255), CByte(192))
-        SiticoneChip_model_info_Vision.SelectedTextColor = Color.Empty
-        SiticoneChip_model_info_Vision.ShowCheckmark = True
-        SiticoneChip_model_info_Vision.ShowCloseButton = False
-        SiticoneChip_model_info_Vision.ShowCloseButtonBorder = False
-        SiticoneChip_model_info_Vision.Size = New Size(130, 29)
-        SiticoneChip_model_info_Vision.TabIndex = 5
-        SiticoneChip_model_info_Vision.Text = "vision"
-        ToolTip1.SetToolTip(SiticoneChip_model_info_Vision, "Indicates whether the model can process and analyze images (multimodal vision).")
-        SiticoneChip_model_info_Vision.TopLeftRadius = 20F
-        SiticoneChip_model_info_Vision.TopRightRadius = 20F
         ' 
         ' SiticoneLabel1_model_info_description
         ' 
@@ -7601,10 +7876,10 @@ Partial Class Form1
         SiticonePlayPauseButton_request.Size = New Size(36, 36)
         SiticonePlayPauseButton_request.StrokeWidth = 3F
         SiticonePlayPauseButton_request.TabIndex = 1
-        LayoutState1.Location = New Point(3, 3)
-        LayoutState1.Size = New Size(36, 36)
-        LayoutState1.Visible = True
-        SiticonePlayPauseButton_request.Tag = LayoutState1
+        LayoutState2.Location = New Point(3, 3)
+        LayoutState2.Size = New Size(36, 36)
+        LayoutState2.Visible = True
+        SiticonePlayPauseButton_request.Tag = LayoutState2
         SiticonePlayPauseButton_request.TopLeftRadius = 2
         SiticonePlayPauseButton_request.TopRightRadius = 2
         ' 
@@ -7918,15 +8193,15 @@ Partial Class Form1
         SiticoneNavbar_tab.IndicatorGradientEndColor = Color.FromArgb(CByte(0), CByte(180), CByte(240))
         SiticoneNavbar_tab.IndicatorGradientStartColor = Color.FromArgb(CByte(0), CByte(120), CByte(215))
         SiticoneNavbar_tab.IsCollapsed = True
-        NavBarItem1.BackColor = Color.Empty
-        NavBarItem1.BorderColor = Color.Empty
-        NavBarItem1.ForeColor = Color.Empty
-        NavBarItem1.PressBackColor = Color.Empty
-        NavBarItem1.SelectedBackColor = Color.Empty
-        NavBarItem1.SelectedBorderColor = Color.Empty
-        NavBarItem1.SelectedForeColor = Color.Empty
-        NavBarItem1.Text = "Button 1"
-        SiticoneNavbar_tab.Items.Add(NavBarItem1)
+        NavBarItem2.BackColor = Color.Empty
+        NavBarItem2.BorderColor = Color.Empty
+        NavBarItem2.ForeColor = Color.Empty
+        NavBarItem2.PressBackColor = Color.Empty
+        NavBarItem2.SelectedBackColor = Color.Empty
+        NavBarItem2.SelectedBorderColor = Color.Empty
+        NavBarItem2.SelectedForeColor = Color.Empty
+        NavBarItem2.Text = "Button 1"
+        SiticoneNavbar_tab.Items.Add(NavBarItem2)
         SiticoneNavbar_tab.Location = New Point(0, 0)
         SiticoneNavbar_tab.MaterialTabSelectedIndicatorColor = SystemColors.Highlight
         SiticoneNavbar_tab.MaxButtonHeight = 60
@@ -7941,7 +8216,7 @@ Partial Class Form1
         SiticoneNavbar_tab.SelectedIndex = 0
         SiticoneNavbar_tab.SelectedIndicatorSideColor = Color.FromArgb(CByte(16), CByte(100), CByte(220))
         SiticoneNavbar_tab.SelectedIndicatorThickness = 3
-        SiticoneNavbar_tab.SelectedItem = NavBarItem1
+        SiticoneNavbar_tab.SelectedItem = NavBarItem2
         SiticoneNavbar_tab.ShowHeaderTitle = True
         SiticoneNavbar_tab.ShowTitleSections = False
         SiticoneNavbar_tab.ShowTitleSeparator = True
@@ -9071,8 +9346,16 @@ Partial Class Form1
         CType(WebView21, ComponentModel.ISupportInitialize).EndInit()
         SiticoneTabControl_tab.ResumeLayout(False)
         TabPage_modelinfo.ResumeLayout(False)
-        SiticoneFlatPanel4.ResumeLayout(False)
+        SiticoneAuraGroupBox_vram_calc.ResumeLayout(False)
         CType(PictureBox_vram_bar, ComponentModel.ISupportInitialize).EndInit()
+        SiticoneFlatPanel4.ResumeLayout(False)
+        SiticoneAuraGroupBox_chip_model_out.ResumeLayout(False)
+        SiticoneAuraGroupBox_chip_model_in.ResumeLayout(False)
+        SiticoneAuraGroupBox_chip_model.ResumeLayout(False)
+        SplitContainer_model_info.Panel1.ResumeLayout(False)
+        SplitContainer_model_info.Panel2.ResumeLayout(False)
+        CType(SplitContainer_model_info, ComponentModel.ISupportInitialize).EndInit()
+        SplitContainer_model_info.ResumeLayout(False)
         TabPage_modelparameter.ResumeLayout(False)
         TabPage_modelparameter.PerformLayout()
         SiticoneFlatPanel6.ResumeLayout(False)
@@ -9356,5 +9639,16 @@ Partial Class Form1
     Friend WithEvents SiticoneFlatPanel6 As SiticoneNetCoreUI.SiticoneFlatPanel
     Friend WithEvents SiticoneLabel7 As SiticoneNetCoreUI.SiticoneLabel
     Friend WithEvents SiticoneToggleSwitch_speech_api_use As SiticoneNetCoreUI.SiticoneToggleSwitch
+    Friend WithEvents SplitContainer_model_info As SplitContainer
+    Friend WithEvents SiticoneAuraGroupBox_chip_model As SiticoneNetCoreUI.SiticoneAuraGroupBox
+    Friend WithEvents SiticoneAuraGroupBox_chip_model_in As SiticoneNetCoreUI.SiticoneAuraGroupBox
+    Friend WithEvents SiticoneAuraGroupBox_chip_model_out As SiticoneNetCoreUI.SiticoneAuraGroupBox
+    Friend WithEvents SiticoneAuraGroupBox_vram_calc As SiticoneNetCoreUI.SiticoneAuraGroupBox
+    Friend WithEvents SiticoneLabel_vram1 As SiticoneNetCoreUI.SiticoneLabel
+    Friend WithEvents SiticoneDropdown_vram1 As SiticoneNetCoreUI.SiticoneDropdown
+    Friend WithEvents SiticoneDropdown_vram_base1 As SiticoneNetCoreUI.SiticoneDropdown
+    Friend WithEvents SiticoneLabel_vram_base1 As SiticoneNetCoreUI.SiticoneLabel
+    Friend WithEvents SiticoneLabel_kv_cache_type As SiticoneNetCoreUI.SiticoneLabel
+    Friend WithEvents SiticoneDropdown_kv_cache_type As SiticoneNetCoreUI.SiticoneDropdown
 
 End Class

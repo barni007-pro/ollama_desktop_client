@@ -260,6 +260,16 @@ Public Class Form1
     Public Current_API As String = ""
 
     ' Model VRAM Berechnung
+    Public Class GpuVramSlice
+        Public Property TotalVramGB As Double
+        Public Property ModelWeightsGB As Double
+        Public Property BaseOverheadGB As Double
+        Public Property KvCacheGB As Double
+        Public Property TotalUsedGB As Double
+        Public Property FreeVramGB As Double
+        Public Property OverlapRamGB As Double
+    End Class
+
     Public Class VramCalculationResult
         Public Property TotalVramGB As Double
         Public Property ModelWeightsGB As Double
@@ -269,6 +279,9 @@ Public Class Form1
         Public Property FreeVramGB As Double
         Public Property OverlapRamGB As Double
         Public Property MaxTokensInVram As Integer
+        Public Property HasSecondGpu As Boolean
+        Public Property Gpu1 As GpuVramSlice
+        Public Property Gpu2 As GpuVramSlice
     End Class
 
     ' Ergebnis der letzten VRAM-Berechnung
@@ -540,6 +553,30 @@ Public Class Form1
             SiticoneDropdown_vram_base.SelectedItem = "1.6 GB (Standard)" ' Fallback
         End If
 
+        ' 1. Speichereinstellung für VRAM1 laden (zweite Grafikkarte)
+        savedVram = My.Settings.UserVRAM1
+        If Not String.IsNullOrWhiteSpace(savedVram) AndAlso SiticoneDropdown_vram1.Items.Contains(savedVram) Then
+            SiticoneDropdown_vram1.SelectedItem = savedVram
+        Else
+            SiticoneDropdown_vram1.SelectedItem = "0 GB (no second GPU)" ' Fallback
+        End If
+
+        ' 2. Speichereinstellung für VRAM Base1 laden (zweite Grafikkarte)
+        savedVramBase = My.Settings.BaseSystemOverheadGB1
+        If Not String.IsNullOrWhiteSpace(savedVramBase) AndAlso SiticoneDropdown_vram_base1.Items.Contains(savedVramBase) Then
+            SiticoneDropdown_vram_base1.SelectedItem = savedVramBase
+        Else
+            SiticoneDropdown_vram_base1.SelectedItem = "0.5 GB (Dedicated / Headless)" ' Fallback
+        End If
+
+        ' 3. Speichereinstellung für KV-Cache-Typ laden
+        Dim savedKvCacheType As String = My.Settings.kv_cache_type
+        If Not String.IsNullOrWhiteSpace(savedKvCacheType) AndAlso SiticoneDropdown_kv_cache_type.Items.Contains(savedKvCacheType) Then
+            SiticoneDropdown_kv_cache_type.SelectedItem = savedKvCacheType
+        Else
+            SiticoneDropdown_kv_cache_type.SelectedItem = "f16" ' Fallback (Ollama Standard)
+        End If
+
         ' Speichereinstellung für VRAM-Base sauber über Hilfsmethode synchronisieren
         SyncCalcCtxDropdownFromDgv()
         UpdateVramCalculationUI()
@@ -594,6 +631,16 @@ Public Class Form1
         End If
         If SiticoneDropdown_vram_base.SelectedItem IsNot Nothing Then
             My.Settings.BaseSystemOverheadGB = SiticoneDropdown_vram_base.SelectedItem.ToString()
+        End If
+        If SiticoneDropdown_vram1.SelectedItem IsNot Nothing Then
+            My.Settings.UserVRAM1 = SiticoneDropdown_vram1.SelectedItem.ToString()
+        End If
+        If SiticoneDropdown_vram_base1.SelectedItem IsNot Nothing Then
+            My.Settings.BaseSystemOverheadGB1 = SiticoneDropdown_vram_base1.SelectedItem.ToString()
+        End If
+
+        If SiticoneDropdown_kv_cache_type.SelectedItem IsNot Nothing Then
+            My.Settings.kv_cache_type = SiticoneDropdown_kv_cache_type.SelectedItem.ToString()
         End If
 
         My.Settings.serv_ver = Ollama_ver
@@ -5025,9 +5072,21 @@ Public Class Form1
         Dim match = System.Text.RegularExpressions.Regex.Match(selectedStr, "(\d+)")
         If match.Success Then
             Dim val As Double
-            If Double.TryParse(match.Groups(1).Value, val) Then Return val
+            If Double.TryParse(match.Groups(1).Value, Globalization.NumberStyles.Any, Globalization.CultureInfo.InvariantCulture, val) Then Return val
         End If
         Return 16.0
+    End Function
+
+    ' Extrahiert die gewählte VRAM-Größe in GB für GPU 2 (0.0 wenn "0 GB (...)" gewählt ist).
+    Private Function GetSelectedVram1Gb() As Double
+        If SiticoneDropdown_vram1 Is Nothing OrElse SiticoneDropdown_vram1.SelectedItem Is Nothing Then Return 0.0
+        Dim selectedStr As String = SiticoneDropdown_vram1.SelectedItem.ToString()
+        Dim match = System.Text.RegularExpressions.Regex.Match(selectedStr, "(\d+)")
+        If match.Success Then
+            Dim val As Double
+            If Double.TryParse(match.Groups(1).Value, Globalization.NumberStyles.Any, Globalization.CultureInfo.InvariantCulture, val) Then Return val
+        End If
+        Return 0.0
     End Function
 
     ' Extrahiert die Ziel-Kontextgröße in Tokens aus dem Dropdown (z. B. "8192" -> 8192).
@@ -5037,6 +5096,18 @@ Public Class Form1
         Dim val As Integer
         If Integer.TryParse(selectedStr, val) Then Return val
         Return 8192
+    End Function
+
+    ' Liest den gewählten KV-Cache-Typ aus dem Dropdown (q4_0, q8_0, f16; Fallback: f16).
+    Private Function GetSelectedKvCacheType() As String
+        If SiticoneDropdown_kv_cache_type Is Nothing OrElse SiticoneDropdown_kv_cache_type.SelectedItem Is Nothing Then
+            Return "f16"
+        End If
+        Dim val As String = SiticoneDropdown_kv_cache_type.SelectedItem.ToString().Trim().ToLowerInvariant()
+        If val = "q4_0" OrElse val = "q8_0" OrElse val = "f16" Then
+            Return val
+        End If
+        Return "f16"
     End Function
 
     ' Berechnet die Belegung neu und löst das Neuzeichnen des Panels aus.
@@ -5068,11 +5139,14 @@ Public Class Form1
             Dim userVramGB As Double = GetSelectedVramGb()
             Dim targetCtx As Integer = GetSelectedCtxTokens()
             Dim baseOverheadGB As Double = GetSelectedBaseOverheadGb()
+            Dim userVram1GB As Double = GetSelectedVram1Gb()
+            Dim baseOverhead1GB As Double = GetSelectedBaseOverhead1Gb()
+            Dim kvCacheType As String = GetSelectedKvCacheType()
 
-            AppLog($"[VRAM-CALC-TRACE] Werte ermittelt -> FileSize: {fileSize} Bytes, Param: {paramSize}, UserVRAM: {userVramGB}GB, Base: {baseOverheadGB}GB, Ctx: {targetCtx}, ShowJsonLoaded: {Not String.IsNullOrWhiteSpace(rawShowJson)}")
+            AppLog($"[VRAM-CALC-TRACE] Werte ermittelt -> FileSize: {fileSize} Bytes, Param: {paramSize}, GPU1: {userVramGB}GB (Base {baseOverheadGB}GB), GPU2: {userVram1GB}GB (Base {baseOverhead1GB}GB), Ctx: {targetCtx}, KV-Type: {kvCacheType}, ShowJsonLoaded: {Not String.IsNullOrWhiteSpace(rawShowJson)}")
 
             ' 4. Berechnen
-            currentVramResult = VramCalculator.CalculateVram(fileSize, paramSize, metadataJson, targetCtx, userVramGB, baseOverheadGB, AddressOf AppLog)
+            currentVramResult = VramCalculator.CalculateVram(fileSize, paramSize, metadataJson, targetCtx, userVramGB, baseOverheadGB, AddressOf AppLog, userVram1GB, baseOverhead1GB, kvCacheType)
 
             ' 5. Neu zeichnen
             PictureBox_vram_bar.Invalidate()
@@ -5082,7 +5156,126 @@ Public Class Form1
         End Try
     End Sub
 
-    ' Zeichnet die VRAM-Verteilung grafisch mit Beschriftung im PictureBox_vram_bar.
+    ' Zeichnet einen einzelnen VRAM-Balken (Segmente + Text-Overlay + Rahmen) in das übergebene Rechteck.
+    Private Sub DrawVramBar(g As System.Drawing.Graphics,
+                            barRect As Rectangle,
+                            labelPrefix As String,
+                            totalVram As Double,
+                            baseOverheadGB As Double,
+                            modelWeightsGB As Double,
+                            kvCacheGB As Double,
+                            freeVramGB As Double,
+                            overlapRamGB As Double,
+                            fontSize As Single)
+
+        Dim totalPx As Integer = barRect.Width
+        Dim modelBaseGB As Double = modelWeightsGB + baseOverheadGB
+        Dim totalUsedGB As Double = modelBaseGB + kvCacheGB
+
+        ' Farbpalette
+        Dim colorBase As Color = Color.FromArgb(241, 196, 15)           ' Gelb (Base-System-Overhead)
+        Dim colorModel As Color = Color.FromArgb(0, 122, 204)           ' Blau (Modell-Gewichte)
+        Dim colorKvNormal As Color = Color.FromArgb(46, 204, 113)       ' Grün (CTX ok)
+        Dim colorWarningRed As Color = Color.FromArgb(231, 76, 60)      ' Rot (CTX-Überlauf)
+        Dim colorModelOverflow As Color = Color.FromArgb(192, 57, 43)   ' Dunkelrot (Modell zu groß)
+        Dim colorFreeSpace As Color = Color.FromArgb(50, 50, 52)        ' Dunkelgrau (Freier VRAM)
+
+        If totalVram <= 0 OrElse modelBaseGB > totalVram Then
+            Using b As New SolidBrush(colorModelOverflow)
+                g.FillRectangle(b, barRect)
+            End Using
+
+        ElseIf totalUsedGB > totalVram Then
+            Dim basePct As Double = Math.Min(1.0, baseOverheadGB / totalVram)
+            Dim baseWidth As Integer = CInt(totalPx * basePct)
+
+            Dim modelPct As Double = Math.Min(1.0 - basePct, modelWeightsGB / totalVram)
+            Dim modelWidth As Integer = CInt(totalPx * modelPct)
+
+            If baseWidth > 0 Then
+                Using b As New SolidBrush(colorBase)
+                    g.FillRectangle(b, barRect.X, barRect.Y, baseWidth, barRect.Height)
+                End Using
+            End If
+
+            If modelWidth > 0 Then
+                Using b As New SolidBrush(colorModel)
+                    g.FillRectangle(b, barRect.X + baseWidth, barRect.Y, modelWidth, barRect.Height)
+                End Using
+            End If
+
+            Dim kvWidth As Integer = totalPx - baseWidth - modelWidth
+            If kvWidth > 0 Then
+                Using b As New SolidBrush(colorWarningRed)
+                    g.FillRectangle(b, barRect.X + baseWidth + modelWidth, barRect.Y, kvWidth, barRect.Height)
+                End Using
+            End If
+
+        Else
+            Dim basePct As Double = baseOverheadGB / totalVram
+            Dim modelPct As Double = modelWeightsGB / totalVram
+            Dim ctxPct As Double = kvCacheGB / totalVram
+
+            Dim baseWidth As Integer = CInt(totalPx * basePct)
+            Dim modelWidth As Integer = CInt(totalPx * modelPct)
+            Dim ctxWidth As Integer = CInt(totalPx * ctxPct)
+            Dim freeWidth As Integer = totalPx - baseWidth - modelWidth - ctxWidth
+            If freeWidth < 0 Then freeWidth = 0
+
+            If baseWidth > 0 Then
+                Using b As New SolidBrush(colorBase)
+                    g.FillRectangle(b, barRect.X, barRect.Y, baseWidth, barRect.Height)
+                End Using
+            End If
+
+            If modelWidth > 0 Then
+                Using b As New SolidBrush(colorModel)
+                    g.FillRectangle(b, barRect.X + baseWidth, barRect.Y, modelWidth, barRect.Height)
+                End Using
+            End If
+
+            If ctxWidth > 0 Then
+                Using b As New SolidBrush(colorKvNormal)
+                    g.FillRectangle(b, barRect.X + baseWidth + modelWidth, barRect.Y, ctxWidth, barRect.Height)
+                End Using
+            End If
+
+            If freeWidth > 0 Then
+                Using b As New SolidBrush(colorFreeSpace)
+                    g.FillRectangle(b, barRect.X + baseWidth + modelWidth + ctxWidth, barRect.Y, freeWidth, barRect.Height)
+                End Using
+            End If
+        End If
+
+        ' --- TEXT-OVERLAY ---
+        Dim statusText As String
+        If modelWeightsGB <= 0 AndAlso kvCacheGB <= 0 Then
+            statusText = $"{labelPrefix}Idle | Base: {baseOverheadGB:F1} GB | Free VRAM: {freeVramGB:F1} GB / {totalVram:F0} GB"
+        ElseIf modelBaseGB > totalVram Then
+            statusText = $"{labelPrefix}⚠️ Modell zu groß! Base: {baseOverheadGB:F1} GB | Model: {modelWeightsGB:F1} GB | System RAM Offload: +{overlapRamGB:F1} GB"
+        ElseIf overlapRamGB > 0 Then
+            statusText = $"{labelPrefix}Base: {baseOverheadGB:F1} GB | Model: {modelWeightsGB:F1} GB | KV Cache: {kvCacheGB:F1} GB | ⚠️ System RAM Offload: +{overlapRamGB:F1} GB"
+        Else
+            statusText = $"{labelPrefix}Base: {baseOverheadGB:F1} GB | Model: {modelWeightsGB:F1} GB | KV Cache: {kvCacheGB:F1} GB | Free VRAM: {freeVramGB:F1} GB / {totalVram:F0} GB"
+        End If
+
+        Using font As New Font("Segoe UI", fontSize, FontStyle.Bold)
+            Using sf As New StringFormat With {.Alignment = StringAlignment.Center, .LineAlignment = StringAlignment.Center}
+                Using shadowBrush As New SolidBrush(Color.FromArgb(200, 0, 0, 0))
+                    g.DrawString(statusText, font, shadowBrush, New Rectangle(barRect.X + 1, barRect.Y + 1, barRect.Width, barRect.Height), sf)
+                End Using
+                Using textBrush As New SolidBrush(Color.White)
+                    g.DrawString(statusText, font, textBrush, barRect, sf)
+                End Using
+            End Using
+        End Using
+
+        Using p As New Pen(Color.FromArgb(70, 70, 75), 1)
+            g.DrawRectangle(p, barRect.X, barRect.Y, barRect.Width - 1, barRect.Height - 1)
+        End Using
+    End Sub
+
+    ' Zeichnet die VRAM-Verteilung grafisch mit Beschriftung im PictureBox_vram_bar (1 oder 2 GPUs).
     Private Sub PictureBox_vram_bar_Paint(sender As Object, e As PaintEventArgs) Handles PictureBox_vram_bar.Paint
         Dim g As System.Drawing.Graphics = e.Graphics
         g.SmoothingMode = Drawing2D.SmoothingMode.AntiAlias
@@ -5102,122 +5295,20 @@ Public Class Form1
             Return
         End If
 
-        Dim totalPx As Integer = rect.Width
-        Dim totalVram As Double = currentVramResult.TotalVramGB
+        If currentVramResult.HasSecondGpu AndAlso currentVramResult.Gpu1 IsNot Nothing AndAlso currentVramResult.Gpu2 IsNot Nothing Then
+            Dim barGap As Integer = 3
+            Dim barHeight As Integer = Math.Max(16, (rect.Height - barGap) \ 2)
+            Dim rectGpu1 As New Rectangle(0, 0, rect.Width, barHeight)
+            Dim rectGpu2 As New Rectangle(0, barHeight + barGap, rect.Width, Math.Max(16, rect.Height - barHeight - barGap))
 
-        ' 1. Fester Modell-Anteil (Blauer Balken) – ohne Base-Overhead
-        Dim baseOverheadGB As Double = currentVramResult.BaseOverheadGB
-        Dim modelWeightsGB As Double = currentVramResult.ModelWeightsGB
-        Dim modelBaseGB As Double = modelWeightsGB + baseOverheadGB
+            Dim g1 = currentVramResult.Gpu1
+            Dim g2 = currentVramResult.Gpu2
 
-        ' 2. Dynamischer Kontext-Bedarf (Grüner/Roter Balken - exakt identisch mit KvCacheGB!)
-        Dim totalCtxNeedGB As Double = currentVramResult.KvCacheGB
-        Dim totalUsedGB As Double = currentVramResult.TotalUsedGB
-
-        ' Farbpalette
-        Dim colorBase As Color = Color.FromArgb(241, 196, 15)           ' Gelb (Base-System-Overhead)
-        Dim colorModel As Color = Color.FromArgb(0, 122, 204)          ' Blau (Modell-Gewichte)
-        Dim colorKvNormal As Color = Color.FromArgb(46, 204, 113)       ' Grün (CTX ok)
-        Dim colorWarningRed As Color = Color.FromArgb(231, 76, 60)      ' Rot (CTX-Überlauf)
-        Dim colorModelOverflow As Color = Color.FromArgb(192, 57, 43)    ' Dunkelrot (Modell zu groß)
-        Dim colorFreeSpace As Color = Color.FromArgb(50, 50, 52)         ' Dunkelgrau (Freier VRAM)
-
-        ' --- GRAPHISCHE DARSTELLUNG ---
-
-        If modelBaseGB > totalVram Then
-            Using b As New SolidBrush(colorModelOverflow)
-                g.FillRectangle(b, 0, 0, totalPx, rect.Height)
-            End Using
-
-        ElseIf totalUsedGB > totalVram Then
-            ' Base-Anteil (Gelb) ganz am Anfang, dann Modell (Blau), Rest = Überlauf (Rot)
-            Dim basePct As Double = Math.Min(1.0, baseOverheadGB / totalVram)
-            Dim baseWidth As Integer = CInt(totalPx * basePct)
-
-            Dim modelPct As Double = Math.Min(1.0 - basePct, modelWeightsGB / totalVram)
-            Dim modelWidth As Integer = CInt(totalPx * modelPct)
-
-            If baseWidth > 0 Then
-                Using b As New SolidBrush(colorBase)
-                    g.FillRectangle(b, 0, 0, baseWidth, rect.Height)
-                End Using
-            End If
-
-            If modelWidth > 0 Then
-                Using b As New SolidBrush(colorModel)
-                    g.FillRectangle(b, baseWidth, 0, modelWidth, rect.Height)
-                End Using
-            End If
-
-            Dim kvWidth As Integer = totalPx - baseWidth - modelWidth
-            If kvWidth > 0 Then
-                Using b As New SolidBrush(colorWarningRed)
-                    g.FillRectangle(b, baseWidth + modelWidth, 0, kvWidth, rect.Height)
-                End Using
-            End If
-
+            DrawVramBar(g, rectGpu1, "GPU 1: ", g1.TotalVramGB, g1.BaseOverheadGB, g1.ModelWeightsGB, g1.KvCacheGB, g1.FreeVramGB, g1.OverlapRamGB, 8.5F)
+            DrawVramBar(g, rectGpu2, "GPU 2: ", g2.TotalVramGB, g2.BaseOverheadGB, g2.ModelWeightsGB, g2.KvCacheGB, g2.FreeVramGB, g2.OverlapRamGB, 8.5F)
         Else
-            ' Base-Anteil (Gelb) ganz am Anfang, dann Modell (Blau), dann KV-Cache (Grün), Rest frei (Grau)
-            Dim basePct As Double = baseOverheadGB / totalVram
-            Dim modelPct As Double = modelWeightsGB / totalVram
-            Dim ctxPct As Double = totalCtxNeedGB / totalVram
-
-            Dim baseWidth As Integer = CInt(totalPx * basePct)
-            Dim modelWidth As Integer = CInt(totalPx * modelPct)
-            Dim ctxWidth As Integer = CInt(totalPx * ctxPct)
-            Dim freeWidth As Integer = totalPx - baseWidth - modelWidth - ctxWidth
-            If freeWidth < 0 Then freeWidth = 0
-
-            If baseWidth > 0 Then
-                Using b As New SolidBrush(colorBase)
-                    g.FillRectangle(b, 0, 0, baseWidth, rect.Height)
-                End Using
-            End If
-
-            If modelWidth > 0 Then
-                Using b As New SolidBrush(colorModel)
-                    g.FillRectangle(b, baseWidth, 0, modelWidth, rect.Height)
-                End Using
-            End If
-
-            If ctxWidth > 0 Then
-                Using b As New SolidBrush(colorKvNormal)
-                    g.FillRectangle(b, baseWidth + modelWidth, 0, ctxWidth, rect.Height)
-                End Using
-            End If
-
-            If freeWidth > 0 Then
-                Using b As New SolidBrush(colorFreeSpace)
-                    g.FillRectangle(b, baseWidth + modelWidth + ctxWidth, 0, freeWidth, rect.Height)
-                End Using
-            End If
+            DrawVramBar(g, rect, "", currentVramResult.TotalVramGB, currentVramResult.BaseOverheadGB, currentVramResult.ModelWeightsGB, currentVramResult.KvCacheGB, currentVramResult.FreeVramGB, currentVramResult.OverlapRamGB, 9.0F)
         End If
-
-        ' --- TEXT-OVERLAY ---
-
-        Dim statusText As String = ""
-        If modelBaseGB > totalVram Then
-            statusText = $"⚠️ Modell zu groß! Base: {baseOverheadGB:F1} GB | Model: {currentVramResult.ModelWeightsGB:F1} GB | System RAM Offload: +{currentVramResult.OverlapRamGB:F1} GB"
-        ElseIf currentVramResult.OverlapRamGB > 0 Then
-            statusText = $"Base: {baseOverheadGB:F1} GB | Model: {currentVramResult.ModelWeightsGB:F1} GB | KV Cache: {currentVramResult.KvCacheGB:F1} GB | ⚠️ System RAM Offload: +{currentVramResult.OverlapRamGB:F1} GB"
-        Else
-            statusText = $"Base: {baseOverheadGB:F1} GB | Model: {currentVramResult.ModelWeightsGB:F1} GB | KV Cache: {currentVramResult.KvCacheGB:F1} GB | Free VRAM: {currentVramResult.FreeVramGB:F1} GB / {currentVramResult.TotalVramGB:F0} GB"
-        End If
-
-        Using font As New Font("Segoe UI", 9, FontStyle.Bold)
-            Using sf As New StringFormat With {.Alignment = StringAlignment.Center, .LineAlignment = StringAlignment.Center}
-                Using shadowBrush As New SolidBrush(Color.FromArgb(200, 0, 0, 0))
-                    g.DrawString(statusText, font, shadowBrush, New Rectangle(rect.X + 1, rect.Y + 1, rect.Width, rect.Height), sf)
-                End Using
-                Using textBrush As New SolidBrush(Color.White)
-                    g.DrawString(statusText, font, textBrush, rect, sf)
-                End Using
-            End Using
-        End Using
-
-        Using p As New Pen(Color.FromArgb(70, 70, 75), 1)
-            g.DrawRectangle(p, 0, 0, rect.Width - 1, rect.Height - 1)
-        End Using
     End Sub
 
     ' Liest den in dgv_option hinterlegten 'num_ctx'-Wert aus und synchronisiert ihn mit dem Dropdown.
@@ -5259,11 +5350,20 @@ Public Class Form1
 
     ' Liest den gewählten Base-System-Overhead als Double aus dem Dropdown SiticoneDropdown_vram_base aus.
     Private Function GetSelectedBaseOverheadGb() As Double
-        If SiticoneDropdown_vram_base Is Nothing OrElse SiticoneDropdown_vram_base.SelectedItem Is Nothing Then
-            Return 1.6 ' Standard Fallback
+        Return ParseBaseOverheadDropdown(SiticoneDropdown_vram_base, 1.6)
+    End Function
+
+    ' Liest den gewählten Base-System-Overhead für GPU 2 aus dem Dropdown SiticoneDropdown_vram_base1 aus.
+    Private Function GetSelectedBaseOverhead1Gb() As Double
+        Return ParseBaseOverheadDropdown(SiticoneDropdown_vram_base1, 0.5)
+    End Function
+
+    Private Function ParseBaseOverheadDropdown(dd As SiticoneDropdown, fallbackGb As Double) As Double
+        If dd Is Nothing OrElse dd.SelectedItem Is Nothing Then
+            Return fallbackGb
         End If
 
-        Dim selectedStr As String = SiticoneDropdown_vram_base.SelectedItem.ToString()
+        Dim selectedStr As String = dd.SelectedItem.ToString()
         Dim match As System.Text.RegularExpressions.Match = System.Text.RegularExpressions.Regex.Match(selectedStr, "([\d\.]+)\s*GB", System.Text.RegularExpressions.RegexOptions.IgnoreCase)
 
         If match.Success Then
@@ -5273,26 +5373,63 @@ Public Class Form1
             End If
         End If
 
-        Return 1.6
+        Return fallbackGb
     End Function
 
-    ' Dropdown-Änderung: speichert die gewählte VRAM-Größe und triggert die VRAM-Berechnung.
+    ' Dropdown-Änderung: speichert die gewählte VRAM-Größe (GPU 1) und triggert die VRAM-Berechnung.
     Private Sub SiticoneDropdown_vram_SelectedIndexChanged(sender As Object, e As EventArgs) Handles SiticoneDropdown_vram.SelectedIndexChanged
-        If SiticoneDropdown_vram.SelectedItem IsNot Nothing Then
+        If isAppReady AndAlso SiticoneDropdown_vram.SelectedItem IsNot Nothing Then
             My.Settings.UserVRAM = SiticoneDropdown_vram.SelectedItem.ToString()
             My.Settings.Save()
         End If
         UpdateVramCalculationUI()
     End Sub
 
-    ' Dropdown-Änderung: speichert den Base-System-Overhead und triggert die VRAM-Berechnung.
+    ' Dropdown-Änderung: speichert den Base-System-Overhead (GPU 1) und triggert die VRAM-Berechnung.
     Private Sub SiticoneDropdown_vram_base_SelectedIndexChanged(sender As Object, e As EventArgs) Handles SiticoneDropdown_vram_base.SelectedIndexChanged
-        If isAppReady Then
+        If isAppReady AndAlso SiticoneDropdown_vram_base.SelectedItem IsNot Nothing Then
             Try
-                My.Settings.BaseSystemOverheadGB = GetSelectedBaseOverheadGb()
+                My.Settings.BaseSystemOverheadGB = SiticoneDropdown_vram_base.SelectedItem.ToString()
                 My.Settings.Save()
             Catch ex As Exception
                 AppLog("[SETTINGS] Fehler beim Speichern von BaseSystemOverheadGB: " & ex.Message)
+            End Try
+        End If
+
+        UpdateVramCalculationUI()
+    End Sub
+
+    ' Dropdown-Änderung: speichert die gewählte VRAM-Größe (GPU 2) und triggert die VRAM-Berechnung.
+    Private Sub SiticoneDropdown_vram1_SelectedIndexChanged(sender As Object, e As EventArgs) Handles SiticoneDropdown_vram1.SelectedIndexChanged
+        If isAppReady AndAlso SiticoneDropdown_vram1.SelectedItem IsNot Nothing Then
+            My.Settings.UserVRAM1 = SiticoneDropdown_vram1.SelectedItem.ToString()
+            My.Settings.Save()
+        End If
+        UpdateVramCalculationUI()
+    End Sub
+
+    ' Dropdown-Änderung: speichert den Base-System-Overhead (GPU 2) und triggert die VRAM-Berechnung.
+    Private Sub SiticoneDropdown_vram_base1_SelectedIndexChanged(sender As Object, e As EventArgs) Handles SiticoneDropdown_vram_base1.SelectedIndexChanged
+        If isAppReady AndAlso SiticoneDropdown_vram_base1.SelectedItem IsNot Nothing Then
+            Try
+                My.Settings.BaseSystemOverheadGB1 = SiticoneDropdown_vram_base1.SelectedItem.ToString()
+                My.Settings.Save()
+            Catch ex As Exception
+                AppLog("[SETTINGS] Fehler beim Speichern von BaseSystemOverheadGB1: " & ex.Message)
+            End Try
+        End If
+
+        UpdateVramCalculationUI()
+    End Sub
+
+    ' Dropdown-Änderung: speichert den gewählten KV-Cache-Typ und triggert die VRAM-Berechnung.
+    Private Sub SiticoneDropdown_kv_cache_type_SelectedIndexChanged(sender As Object, e As EventArgs) Handles SiticoneDropdown_kv_cache_type.SelectedIndexChanged
+        If isAppReady AndAlso SiticoneDropdown_kv_cache_type.SelectedItem IsNot Nothing Then
+            Try
+                My.Settings.kv_cache_type = SiticoneDropdown_kv_cache_type.SelectedItem.ToString()
+                My.Settings.Save()
+            Catch ex As Exception
+                AppLog("[SETTINGS] Fehler beim Speichern von kv_cache_type: " & ex.Message)
             End Try
         End If
 
@@ -6075,27 +6212,35 @@ Public Module VramCalculator
                              targetCtxTokens As Integer,
                              userVramGB As Double,
                              Optional baseSystemOverheadGB As Double = 1.6,
-                             Optional logCallback As Action(Of String) = Nothing) As VramCalculationResult
+                             Optional logCallback As Action(Of String) = Nothing,
+                             Optional userVram1GB As Double = 0.0,
+                             Optional baseSystemOverhead1GB As Double = 0.5,
+                             Optional kvCacheType As String = "f16") As VramCalculationResult
 
         Dim res As New VramCalculationResult()
-        res.TotalVramGB = userVramGB
+        Dim hasSecondGpu As Boolean = (userVram1GB > 0.0)
+        res.HasSecondGpu = hasSecondGpu
+        res.TotalVramGB = If(hasSecondGpu, userVramGB + userVram1GB, userVramGB)
 
         ' 1. Modellgewichte in GB
         Dim rawModelGB As Double = fileSizeBytes / (1024.0 * 1024.0 * 1024.0)
         res.ModelWeightsGB = rawModelGB
 
-        ' 2. Feste Grundlast (System/Display-Base + 3% CUDA-Model-Init) -> Blauer Balken
-        Dim baseCudaOverheadGB As Double = baseSystemOverheadGB + (rawModelGB * 0.03)
-        res.BaseOverheadGB = baseCudaOverheadGB
+        ' 2. Feste Grundlast (System/Display-Base + 3% CUDA-Model-Init)
+        Dim cudaInitGB As Double = rawModelGB * 0.03
+        Dim totalBaseOverheadGB As Double = If(hasSecondGpu, baseSystemOverheadGB + baseSystemOverhead1GB + cudaInitGB, baseSystemOverheadGB + cudaInitGB)
+        res.BaseOverheadGB = totalBaseOverheadGB
 
         ' 3. KV-Cache & Compute-Graph-Puffer berechnen -> Grüner Balken
+        Dim normalizedKvType As String = NormalizeKvCacheType(kvCacheType)
+        Dim kvBytesPerElement As Double = GetKvCacheBytesPerElement(normalizedKvType)
         Dim totalKvCacheMB As Double = 0
         Dim usedMetadata As Boolean = False
 
         If Not String.IsNullOrEmpty(rawModelInfoJson) Then
             Try
                 Dim jObj As JObject = JObject.Parse(rawModelInfoJson)
-                totalKvCacheMB = CalculateKvCacheFromMetadata(jObj, targetCtxTokens, rawModelGB, logCallback)
+                totalKvCacheMB = CalculateKvCacheFromMetadata(jObj, targetCtxTokens, rawModelGB, normalizedKvType, kvBytesPerElement, logCallback)
                 If totalKvCacheMB > 0 Then usedMetadata = True
             Catch ex As Exception
                 If logCallback IsNot Nothing Then logCallback($"[VRAM-CALC] JSON-Parse-Fehler: {ex.Message}")
@@ -6124,9 +6269,10 @@ Public Module VramCalculator
                 End If
             End If
 
-            totalKvCacheMB = fixedContextOverheadMB + ((targetCtxTokens / 1000.0) * (paramBillions * factorPer1B))
+            Dim kvTypeScale As Double = kvBytesPerElement / 2.0
+            totalKvCacheMB = fixedContextOverheadMB + ((targetCtxTokens / 1000.0) * (paramBillions * factorPer1B) * kvTypeScale)
             If logCallback IsNot Nothing Then
-                logCallback($"[VRAM-CALC] Fallback aktiv ({paramBillions:F1}B x {factorPer1B} MB/1k) -> Context: {totalKvCacheMB / 1024.0:F2} GB")
+                logCallback($"[VRAM-CALC] Fallback aktiv ({paramBillions:F1}B x {factorPer1B} MB/1k, KV-Type: {normalizedKvType}) -> Context: {totalKvCacheMB / 1024.0:F2} GB")
             End If
         End If
 
@@ -6135,16 +6281,86 @@ Public Module VramCalculator
         res.TotalUsedGB = res.ModelWeightsGB + res.BaseOverheadGB + res.KvCacheGB
 
         ' 5. VRAM-Grenzen und RAM-Offload berechnen
-        If res.TotalUsedGB <= userVramGB Then
-            res.FreeVramGB = userVramGB - res.TotalUsedGB
-            res.OverlapRamGB = 0
+        ' Regel für Dual-GPU (wie Ollama): Passt das Modell inkl. KV-Cache komplett auf eine einzelne GPU,
+        ' wird nur die GPU mit dem größten freien VRAM genutzt; erst danach erfolgt ein proportionaler Split.
+        If hasSecondGpu Then
+            Dim avail1 As Double = Math.Max(0.0, userVramGB - baseSystemOverheadGB)
+            Dim avail2 As Double = Math.Max(0.0, userVram1GB - baseSystemOverhead1GB)
+            Dim totalAvail As Double = avail1 + avail2
+            Dim modelTotalNeedGB As Double = rawModelGB + cudaInitGB + res.KvCacheGB
+
+            Dim ratio1 As Double
+            Dim ratio2 As Double
+            If modelTotalNeedGB <= Math.Max(avail1, avail2) Then
+                ' Passt auf eine einzelne GPU -> GPU mit dem größten freien Platz wählen
+                If avail1 >= avail2 Then
+                    ratio1 = 1.0
+                    ratio2 = 0.0
+                Else
+                    ratio1 = 0.0
+                    ratio2 = 1.0
+                End If
+            ElseIf totalAvail > 0.0 Then
+                ' Modell braucht beide GPUs -> proportional nach freiem VRAM aufteilen
+                ratio1 = avail1 / totalAvail
+                ratio2 = avail2 / totalAvail
+            Else
+                ratio1 = userVramGB / Math.Max(0.001, userVramGB + userVram1GB)
+                ratio2 = 1.0 - ratio1
+            End If
+
+            Dim g1 As New GpuVramSlice() With {
+                .TotalVramGB = userVramGB,
+                .BaseOverheadGB = baseSystemOverheadGB + (cudaInitGB * ratio1),
+                .ModelWeightsGB = rawModelGB * ratio1,
+                .KvCacheGB = res.KvCacheGB * ratio1
+            }
+            g1.TotalUsedGB = g1.BaseOverheadGB + g1.ModelWeightsGB + g1.KvCacheGB
+            If ratio1 = 0.0 Then
+                g1.FreeVramGB = Math.Max(0.0, g1.TotalVramGB - g1.BaseOverheadGB)
+                g1.OverlapRamGB = 0
+            ElseIf g1.TotalUsedGB <= g1.TotalVramGB Then
+                g1.FreeVramGB = g1.TotalVramGB - g1.TotalUsedGB
+                g1.OverlapRamGB = 0
+            Else
+                g1.FreeVramGB = 0
+                g1.OverlapRamGB = g1.TotalUsedGB - g1.TotalVramGB
+            End If
+
+            Dim g2 As New GpuVramSlice() With {
+                .TotalVramGB = userVram1GB,
+                .BaseOverheadGB = baseSystemOverhead1GB + (cudaInitGB * ratio2),
+                .ModelWeightsGB = rawModelGB * ratio2,
+                .KvCacheGB = res.KvCacheGB * ratio2
+            }
+            g2.TotalUsedGB = g2.BaseOverheadGB + g2.ModelWeightsGB + g2.KvCacheGB
+            If ratio2 = 0.0 Then
+                g2.FreeVramGB = Math.Max(0.0, g2.TotalVramGB - g2.BaseOverheadGB)
+                g2.OverlapRamGB = 0
+            ElseIf g2.TotalUsedGB <= g2.TotalVramGB Then
+                g2.FreeVramGB = g2.TotalVramGB - g2.TotalUsedGB
+                g2.OverlapRamGB = 0
+            Else
+                g2.FreeVramGB = 0
+                g2.OverlapRamGB = g2.TotalUsedGB - g2.TotalVramGB
+            End If
+
+            res.Gpu1 = g1
+            res.Gpu2 = g2
+            res.FreeVramGB = g1.FreeVramGB + g2.FreeVramGB
+            res.OverlapRamGB = g1.OverlapRamGB + g2.OverlapRamGB
         Else
-            res.FreeVramGB = 0
-            res.OverlapRamGB = res.TotalUsedGB - userVramGB
+            If res.TotalUsedGB <= userVramGB Then
+                res.FreeVramGB = userVramGB - res.TotalUsedGB
+                res.OverlapRamGB = 0
+            Else
+                res.FreeVramGB = 0
+                res.OverlapRamGB = res.TotalUsedGB - userVramGB
+            End If
         End If
 
         ' 6. Maximale Tokens im freien VRAM abschätzen
-        Dim availableForCtxGB As Double = userVramGB - (res.ModelWeightsGB + res.BaseOverheadGB)
+        Dim availableForCtxGB As Double = res.TotalVramGB - (res.ModelWeightsGB + res.BaseOverheadGB)
         If availableForCtxGB > 0 AndAlso res.KvCacheGB > 0 Then
             Dim gbPerToken As Double = res.KvCacheGB / Math.Max(1, targetCtxTokens)
             res.MaxTokensInVram = CInt(Math.Floor(availableForCtxGB / gbPerToken))
@@ -6153,16 +6369,42 @@ Public Module VramCalculator
         End If
 
         If logCallback IsNot Nothing Then
-            logCallback($"[VRAM-CALC] Gesamt -> Model: {res.ModelWeightsGB:F2}GB | Base: {res.BaseOverheadGB:F2}GB | Context (KV+Graph): {res.KvCacheGB:F2}GB | Total: {res.TotalUsedGB:F2}GB | Free: {res.FreeVramGB:F2}GB | Offload: {res.OverlapRamGB:F2}GB")
+            If hasSecondGpu Then
+                logCallback($"[VRAM-CALC] Dual-GPU -> GPU1: {res.Gpu1.TotalUsedGB:F2}/{res.Gpu1.TotalVramGB:F0}GB | GPU2: {res.Gpu2.TotalUsedGB:F2}/{res.Gpu2.TotalVramGB:F0}GB | Total Free: {res.FreeVramGB:F2}GB | Offload: {res.OverlapRamGB:F2}GB")
+            Else
+                logCallback($"[VRAM-CALC] Gesamt -> Model: {res.ModelWeightsGB:F2}GB | Base: {res.BaseOverheadGB:F2}GB | Context (KV+Graph): {res.KvCacheGB:F2}GB | Total: {res.TotalUsedGB:F2}GB | Free: {res.FreeVramGB:F2}GB | Offload: {res.OverlapRamGB:F2}GB")
+            End If
         End If
 
         Return res
     End Function
 
+    ' Normalisiert den KV-Cache-Typ (q4_0, q8_0, f16; Fallback: f16).
+    Private Function NormalizeKvCacheType(kvCacheType As String) As String
+        Dim val As String = If(kvCacheType, "f16").Trim().ToLowerInvariant()
+        If val = "q4_0" OrElse val = "q8_0" OrElse val = "f16" Then
+            Return val
+        End If
+        Return "f16"
+    End Function
+
+    ' Gibt die Bytes pro KV-Cache-Element gemäß GGML-Blockformat zurück (inkl. FP16-Block-Skalierungsfaktor).
+    ' f16: 2.0 B/Elem | q8_0: 34/32 = 1.0625 B/Elem | q4_0: 18/32 = 0.5625 B/Elem
+    Private Function GetKvCacheBytesPerElement(kvCacheType As String) As Double
+        Select Case NormalizeKvCacheType(kvCacheType)
+            Case "q4_0"
+                Return 18.0 / 32.0
+            Case "q8_0"
+                Return 34.0 / 32.0
+            Case Else
+                Return 2.0
+        End Select
+    End Function
+
     ''' <summary>
-    ''' Berechnet den exakten KV-Cache Layer für Layer (inkl. SWA-Layern, Recurrent/SSM-Layern und Compute-Graph).
+    ''' Berechnet den exakten KV-Cache Layer für Layer (inkl. SWA-Layern, Recurrent/SSM-Layern, KV-Quantisierung und Compute-Graph).
     ''' </summary>
-    Private Function CalculateKvCacheFromMetadata(jObj As JObject, targetCtxTokens As Integer, rawModelGB As Double, logCallback As Action(Of String)) As Double
+    Private Function CalculateKvCacheFromMetadata(jObj As JObject, targetCtxTokens As Integer, rawModelGB As Double, kvCacheType As String, kvBytesPerElement As Double, logCallback As Action(Of String)) As Double
         Dim modelInfoObj As JObject = TryCast(jObj("model_info"), JObject)
         If modelInfoObj Is Nothing Then modelInfoObj = jObj
 
@@ -6273,8 +6515,8 @@ Public Module VramCalculator
                 layerCells = CDbl(targetCtxTokens)
             End If
 
-            ' FP16 KV-Cache für diesen Layer: KV-Heads * (KeyLen + ValLen) * 2 Bytes (FP16) * Cells
-            totalKvBytes += layerKvHeads * (layerKeyLen + layerValLen) * 2.0 * layerCells
+            ' KV-Cache für diesen Layer: KV-Heads * (KeyLen + ValLen) * Bytes/Element (f16/q8_0/q4_0) * Cells
+            totalKvBytes += layerKvHeads * (layerKeyLen + layerValLen) * kvBytesPerElement * layerCells
         Next
 
         Dim rawKvCacheMB As Double = totalKvBytes / (1024.0 * 1024.0)
@@ -6291,7 +6533,7 @@ Public Module VramCalculator
         Dim totalContextMB As Double = rawKvCacheMB + computeGraphMB
 
         If logCallback IsNot Nothing Then
-            logCallback($"[VRAM-CALC] Exakte Metadaten ({arch}) -> Layer: {activeKvLayers} (Global: {globalLayerCount}, SWA: {swaLayerCount}, Recurrent/SSM: {recurrentLayerCount}), Key/Val: {keyLenGlobal}/{valLenGlobal} -> KV: {rawKvCacheMB / 1024.0:F2} GB + Compute: {computeGraphMB / 1024.0:F2} GB = {totalContextMB / 1024.0:F2} GB")
+            logCallback($"[VRAM-CALC] Exakte Metadaten ({arch}, KV-Type: {kvCacheType}) -> Layer: {activeKvLayers} (Global: {globalLayerCount}, SWA: {swaLayerCount}, Recurrent/SSM: {recurrentLayerCount}), Key/Val: {keyLenGlobal}/{valLenGlobal} -> KV: {rawKvCacheMB / 1024.0:F2} GB + Compute: {computeGraphMB / 1024.0:F2} GB = {totalContextMB / 1024.0:F2} GB")
         End If
 
         Return totalContextMB
