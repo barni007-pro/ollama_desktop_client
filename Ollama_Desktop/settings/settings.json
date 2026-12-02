@@ -9,12 +9,12 @@
     "ssh_path": "settings\\default_DE.ssh.json"
   },
   "english": {
-    "help_path": "help\\index_GB.html",
-    "model_path": "settings\\default_GB.model.json",
-    "code_path": "settings\\default_GB.code.json",
-    "tools_path": "settings\\default_GB.tools.json",
-    "rag_path": "settings\\default_GB.rag.json",
-    "decision_path": "settings\\default_GB.decision.json",
-    "ssh_path": "settings\\default_GB.ssh.json"
+    "help_path": "help\\index_EN.html",
+    "model_path": "settings\\default_EN.model.json",
+    "code_path": "settings\\default_EN.code.json",
+    "tools_path": "settings\\default_EN.tools.json",
+    "rag_path": "settings\\default_EN.rag.json",
+    "decision_path": "settings\\default_EN.decision.json",
+    "ssh_path": "settings\\default_EN.ssh.json"
   }    
 }

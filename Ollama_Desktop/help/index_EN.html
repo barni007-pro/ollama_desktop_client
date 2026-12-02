@@ -159,29 +159,37 @@
 
         <div class="card">
             <h1>Ollama Desktop - Help</h1>
-            <p>Welcome! This application is a Graphical User Interface (GUI) for <strong>Ollama</strong>. It allows you to comfortably control locally installed AI models, fine-tune parameters, and enforce structured JSON responses.</p>
+            <p>Welcome! This application is a Graphical User Interface (GUI) for <strong>Ollama</strong>. It allows you to comfortably control local and remote AI models, fine-tune parameters, stream responses in real time, monitor VRAM and running models, and enforce structured JSON responses or autonomous workflows.</p>
         </div>
 
         <div class="card">
-            <h2>🚀 Quickstart</h2>
+            <h2>🚀 Quickstart &amp; Server Management</h2>
             <ol>
                 <li>
-                    Start the Ollama server in the background.<br>
-                    <span>(Terminal: <code>ollama serve</code>)</span>
+                    Start the Ollama server in the background, or select a remote/cloud server in the <strong>Server Manager</strong>.<br>
+                    <span>(Terminal for local use: <code>ollama serve</code>)</span>
                 </li>
                 <li>
                     Click on <strong>Get LLM List</strong> in the top left of the app.<br>
-                    <span>The list of your installed models will load.</span>
+                    <span>The list of your available models will load.</span>
                 </li>
                 <li>
-                    Select a model from the dropdown menu (e.g., <code>llama3</code> or <code>gemma2</code>).
+                    Select a model from the dropdown menu in the prompt area (e.g., <code>llama3</code>, <code>gemma4</code>, or <code>qwen3.5</code>).
                 </li>
                 <li>
-                    Enter your question below and press the <strong>Play Button (▶)</strong>.
+                    Enter your question below and press <strong>Enter</strong> or the <strong>Play Button (▶)</strong>.
                 </li>
             </ol>
+
+            <h3>🌐 Ollama Server Manager &amp; Cloud/Remote Support</h3>
+            <ul>
+                <li><strong>Local &amp; Remote Servers:</strong> Supports both local instances (<code>http://</code>, default: <code>localhost:11434</code>) and Ollama Cloud, remote servers, or secured reverse proxies (<code>https://</code>) with automatic <strong>HTTP Bearer API Key</strong> authentication.</li>
+                <li><strong>Server Manager:</strong> Store, switch, import, and export multiple server profiles including API keys (<code>*.server.json</code>).</li>
+                <li><strong>Debug Monitor:</strong> Press <code>Shift + F12</code> to open a live PowerShell debug log monitor whenever needed.</li>
+            </ul>
+
             <div class="note">
-                <strong>Tip:</strong> Ensure the address in the top left is correct (Default: <code>127.0.0.1:11434</code>). For the live dictation feature, verify that your multilingual model file (e.g., <code>ggml-base.bin</code>) resides in the application execution folder.
+                <strong>Tip:</strong> For the live voice dictation feature, the application loads <code>ggml-base.bin</code> from the application startup folder by default. If you prefer another multilingual GGML Whisper model (e.g., <code>ggml-tiny.bin</code>), place it in the startup folder and rename it to <code>ggml-base.bin</code>.
             </div>
         </div>
 
@@ -213,30 +221,61 @@
                 <li><strong>🔴 Red:</strong> Voice activity (VAD) is successfully detected. The application is buffering your active speech block.</li>
             </ul>
 
-            <h3>2. Language Selection & Voice Trimming</h3>
+            <h3>2. Language Selection &amp; Smart Trimming</h3>
             <ul>
-                <li><strong>SiticoneDropdown_wisperlang:</strong> Use this dedicated dropdown menu on the form to dynamically pick your desired input language. The last selected configuration choice is securely saved inside your persistent application parameters.</li>
+                <li><strong>Language Dropdown:</strong> Use the Whisper language dropdown directly on the interface to pick your desired input language (or automatic detection). Your selection is saved persistently in your application settings.</li>
                 <li><strong>Edge Correction:</strong> Once a pause in speech is encountered, the trailing dead space is programmatically trimmed out before sending the chunk to Whisper. This workflow naturally prevents neural hallucinations like unprompted music tags.</li>
-                <li><strong>Device Configuration:</strong> Right-clicking the button brings up a consolidated context list of all available input microcomputing interfaces, allowing you to quickly re-route hardware channels.</li>
+                <li><strong>Device Configuration:</strong> Right-clicking either audio button brings up a synchronized context menu of all available audio input devices / microphones, allowing you to switch hardware channels immediately. Your choice is remembered for the next startup.</li>
             </ul>
         </div>
 
         <div class="card">
-            <h2>💬 Generate Mode & Chat Functionality</h2>
+            <h2>💬 Generate Mode, Conversation History &amp; Branching</h2>
             <p>All chat functionality is fully integrated into <strong>Generate Mode</strong>. This unlocks expanded capabilities during continuous multi-turn conversations and multimodal requests.</p>
 
-            <h3>1. Integrated Conversation History & Context Memory</h3>
+            <h3>1. Integrated Conversation History &amp; Context Memory</h3>
             <p>When <strong>Use Last Context</strong> is enabled, the model's context from the previous turn is carried forward with each new prompt. The HTML response window displays the full conversation history, rendering user inputs as <strong>speech bubbles</strong> for clear visual structure.</p>
 
-            <h3>2. Multimodal Features (Vision & Audio)</h3>
+            <h3>2. Multimodal Features (Vision &amp; Audio)</h3>
             <p>Because Generate Mode grants complete access to the model interface, you can work directly with multimodal inputs during an ongoing dialogue:</p>
             <ul>
-                <li><strong>Images (Vision):</strong> Attach images using <code>+ File</code> or <code>+ Screenshot</code>. With a vision-capable LLM (e.g., <em>llava</em>), you can ask questions about images or refer back to them as the conversation progresses.</li>
-                <li><strong>Audio / Voice Dictation:</strong> Audio transcripts and spoken prompts can be seamlessly inserted into the ongoing context.</li>
+                <li><strong>Images (Vision):</strong> Attach images using <code>+ File</code> (<code>.jpg</code>, <code>.png</code>) or <code>+ Screenshot</code>. With a vision-capable LLM (e.g., <em>llava</em> or <em>gemma4</em>), you can ask questions about images or refer back to them as the conversation progresses.</li>
+                <li><strong>Audio &amp; Voice Recording:</strong> Import audio files (<code>.wav</code>, <code>.mp3</code>) or record directly from your microphone using the Audio Record button for analysis with audio-capable models (e.g., <em>gemma4</em>).</li>
             </ul>
 
-            <h3>3. Switching Models Mid-Session</h3>
-            <p>Please note that the <code>context</code> array returned by Ollama is architecture-specific and cannot be passed across different models. When switching to a new LLM from the dropdown menu, generation starts with a fresh context state for that model.</p>
+            <h3>3. History Navigation, Branching &amp; Model Switching</h3>
+            <ul>
+                <li><strong>Navigation &amp; Branching:</strong> Use the navigation buttons (<code>&lt;-</code> / <code>-&gt;</code>) to step through previous conversation turns. Token counts, metrics, and extracted code blocks automatically update for the selected turn. Submitting a new prompt from an earlier turn automatically branches the conversation from that exact point.</li>
+                <li><strong>Model-Aware Context Preservation:</strong> Context tokens returned by Ollama are bound to the model that generated them. Switching models temporarily does not discard the previous model's context—returning to the original model restores its conversation state. The context clear button's background color visually indicates whether the active context matches the currently selected model.</li>
+                <li><strong>Sessions &amp; Export:</strong> Save and reload complete conversations as <code>*.chat.json</code> or raw context files as <code>*.cnt</code> (including preloading context in new chats). Responses can also be exported as <strong>PDF</strong>, <strong>HTML</strong>, or <strong>Markdown</strong>.</li>
+            </ul>
+        </div>
+
+        <div class="card">
+            <h2>📊 Model Info, VRAM Calculator &amp; Process Monitor</h2>
+
+            <h3>1. Automatic Capability Detection &amp; Validation</h3>
+            <p>In the <strong>Model Info</strong> tab, the app dynamically detects all capabilities of the selected model (<code>completion</code>, <code>vision</code>, <code>audio</code>, <code>speech</code>, <code>diffusion</code>, <code>tools</code>, <code>thinking</code>, <code>embedding</code>, <code>rerank</code>, <code>decision</code>, <code>insert</code>) along with its native <code>context_length</code> directly from Ollama API metadata. Before sending a request, active toggles and media attachments are validated against model capabilities, warning you when a feature is unsupported.</p>
+
+            <h3>2. Universal VRAM Calculator (Dual-GPU &amp; KV Cache Quantization)</h3>
+            <ul>
+                <li><strong>GGUF Metadata Analysis:</strong> Estimates real memory consumption via <code>/api/show</code> with architecture-aware KV cache calculations—supporting hybrid models (such as Gemma 3/4 sliding windows and Qwen 3.5 SSM/recurrent layers) as well as compute-graph overhead.</li>
+                <li><strong>Dual-GPU Support:</strong> Configure VRAM capacity and base system overhead separately for <strong>GPU 1</strong> (<code>VRAM</code> / <code>VRAM Base</code>) and <strong>GPU 2</strong> (<code>VRAM1</code> / <code>VRAM1 Base</code>). The visualization simulates Ollama's multi-GPU allocation logic (single GPU when it fits, proportional split across both GPUs otherwise) with separate per-GPU usage bars and system RAM offload warnings.</li>
+                <li><strong>KV Cache Quantization (<code>OLLAMA_KV_CACHE_TYPE</code>):</strong> Choose between <code>f16</code>, <code>q8_0</code>, and <code>q4_0</code> calculated using exact GGML block sizes.</li>
+                <li><strong>Context Size Sync (<code>Use num_ctx</code>):</strong> Enable or disable a custom context window (up to 2M tokens) directly via toggle switch; the selected value stays bidirectionally synced with the Options table in <em>Model Parameter</em> and is applied during model preloading.</li>
+            </ul>
+
+            <h3>3. Live Process Monitor (<code>/api/ps</code>)</h3>
+            <p>Open the non-modal <strong>Ollama Running Models</strong> window to monitor active models loaded in memory in real time—including active context length, actual model file size (via <code>/api/tags</code>), memory usage, GPU/VRAM vs. CPU/RAM offload percentage, and local expiration timestamps (works with HTTPS servers and API keys).</p>
+        </div>
+
+        <div class="card">
+            <h2>⚡ Streaming Mode, Thinking Mode &amp; Text-to-Speech (TTS)</h2>
+            <ul>
+                <li><strong>Streaming Mode:</strong> Enable the stream toggle to receive token-by-token real-time output. Granular live lifecycle status messages are shown directly in the output: pre-flight memory check via <code>/api/ps</code> (<em>Loading model...</em>), prompt prefill (<em>Evaluating prompt (prefill)...</em>), reasoning phase (<em>Model is thinking...</em>), response generation, and a completion summary with load time, prefill time, total duration, and tokens/sec.</li>
+                <li><strong>Thinking Mode:</strong> For reasoning/thinking models, enable thinking output and select a thinking level. The extracted reasoning trace can be inspected separately via the <strong>Thinking</strong> button.</li>
+                <li><strong>Native Text-to-Speech (<code>/v1/audio/speech</code>):</strong> Use the <strong>Speech API</strong> toggle switch to explicitly choose between the speech endpoint and <code>/api/generate</code>. It is automatically pre-selected for models reporting the <code>speech</code> capability (e.g., <code>lfm3-audio</code>, <code>lfm3-omni</code>, <code>phonon</code>); available voice profiles are fetched from <code>/api/show</code> and generated WAV audio is played inside an embedded HTML5 audio player.</li>
+            </ul>
         </div>
 
         <div class="card">
@@ -250,9 +289,9 @@
             <p>Especially useful for developers: If you need structured data, you can define a <strong>JSON Schema</strong> here. The model will be forced to respond exactly in this format.</p>
 
             <h3 id="link_content_prompt">3. Content Prompt</h3>
-            <p>This prompt expands your input by appending the content of attached files. These are generally files containing text (<strong>.txt</strong>, <strong>.json</strong>, <strong>.pdf</strong>...). Images are handled separately and passed to the LLM via an Image parameter.</p>
+            <p>This prompt expands your input by appending the content of attached text-based files (<strong>.txt</strong>, <strong>.json</strong>, <strong>.pdf</strong>). Images (<strong>.jpg</strong>, <strong>.png</strong>) and audio files (<strong>.wav</strong>, <strong>.mp3</strong>) are handled separately and passed to the model via the unified multimodal <code>images</code> array.</p>
 
-            <h3>4. Options Parameter Details</h3>
+            <h3 id="link_options_parameter">4. Options Parameter Details</h3>
             <p>In the "Options Parameter" table, you can precisely control the AI's response behavior. Here is the meaning of the standard settings:</p>
 
             <table>
@@ -436,11 +475,12 @@
         </div>
 
         <div class="card">
-            <h2>⏱ Timeout Settings</h2>
-            <p>In the bottom left, you will find the <strong>Timeout [s]</strong> setting.</p>
+            <h2>⏱ Timeout Settings &amp; Performance Analysis</h2>
+            <p>In the bottom left, you will find the <strong>Timeout [s]</strong> setting along with runtime diagnostics.</p>
             <ul>
-                <li>The default value is often set to 600 seconds (10 minutes).</li>
-                <li>If you are using very large models or generating very long texts, timeouts may occur. Increase this value if necessary.</li>
+                <li>The default value is set to 600 seconds (10 minutes). Increase this value when using very large models or generating long responses.</li>
+                <li><strong>Visual Request Timeout Progress Bar:</strong> While a request is running, a real-time progress bar tracks elapsed time against your configured timeout limit.</li>
+                <li><strong>Performance Analysis:</strong> Click the statistics button to inspect total duration, model load time, and prompt/response throughput in tokens per second (<code>tokens/sec</code>).</li>
             </ul>
         </div>
 
@@ -712,6 +752,7 @@
                 <li><strong>Newtonsoft.Json</strong> (Creator: Newtonsoft)</li>
                 <li><strong>Scintilla5.NET</strong> (Creator: Brandon Desjarlais)</li>
                 <li><strong>SSH.NET</strong> (Renci.SshNet)</li>
+                <li><strong>xterm.js</strong> (MIT License – Integrated terminal emulator for SSH Bot)</li>
                 <li><strong>Whisper.net & Whisper.net.Runtime</strong> (Sandro Hanea - MIT License wrapper for whisper.cpp)</li>
                 <li><strong>NAudio</strong> (Mark Heath & Contributors - Digital open source audio toolbox)</li>
             </ul>

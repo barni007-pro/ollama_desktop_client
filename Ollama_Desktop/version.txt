@@ -233,3 +233,7 @@ V 1.9.0.47
 - KV Cache Quantization Support (`OLLAMA_KV_CACHE_TYPE`):
   - Added a persistent KV Cache Type selector (`q4_0`, `q8_0`, `f16`) to the VRAM Calculator.
   - Updated both GGUF metadata and fallback KV cache calculations using exact GGML block sizes (`f16`: 2.0 B/elem, `q8_0`: 1.0625 B/elem, `q4_0`: 0.5625 B/elem) while keeping fixed compute-graph and recurrent SSM/GDN state buffers unquantized.
+V 1.9.1.48
+  - HTML Help revised
+  - GitHub readme.md revised
+  - new default Tool Settings (WEB and WikiPedia Search)
