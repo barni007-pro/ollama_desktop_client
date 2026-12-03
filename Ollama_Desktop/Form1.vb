@@ -989,7 +989,7 @@ Public Class Form1
             End If
 
             Dim think As Boolean = SiticoneToggleSwitch_thinking_use.Checked
-            Dim think_level As String = SiticoneDropdown_thinking_use.SelectedItem
+            Dim think_level As String = If(SiticoneDropdown_thinking_use.SelectedItem IsNot Nothing, SiticoneDropdown_thinking_use.SelectedItem.ToString(), "false")
 
             ' Kontext nur nutzen, wenn Schalter an ist, Tokens existieren UND das Modell übereinstimmt
             Dim context As Boolean = IsContextUsable()
@@ -1741,10 +1741,11 @@ Public Class Form1
             End If
 
             If think Then
-                Select Case think_level
-                    Case "false" : payload("think") = False
+                Dim normalizedThink As String = If(think_level, "").Trim()
+                Select Case normalizedThink.ToLowerInvariant()
+                    Case "false", "" : payload("think") = False
                     Case "true" : payload("think") = True
-                    Case Else : payload("think") = think_level
+                    Case Else : payload("think") = normalizedThink
                 End Select
             End If
 
@@ -2644,7 +2645,8 @@ Public Class Form1
         Catch
         End Try
 
-        ' 4. /api/show abfragen (enthält "capabilities", "model_info" mit context_length & Lizenz)
+        ' 4. /api/show abfragen (enthält "capabilities", "model_info" mit context_length, "thinking.values" & Lizenz)
+        Dim showJsonObj As JObject = Nothing
         Try
             Dim apiUrl As String = $"{GetBaseApiUrl()}/api/show"
             Using client As HttpClient = CreateConfiguredHttpClient(15)
@@ -2654,7 +2656,7 @@ Public Class Form1
 
                 If response.IsSuccessStatusCode Then
                     Dim minifiedJson As String = Await response.Content.ReadAsStringAsync()
-                    Dim showJsonObj As JObject = JObject.Parse(minifiedJson)
+                    showJsonObj = JObject.Parse(minifiedJson)
                     Dim prettyJson As String = showJsonObj.ToString(Formatting.Indented)
 
                     Scintilla_model_info_request.Text = prettyJson
@@ -2702,6 +2704,9 @@ Public Class Form1
         Catch ex As Exception
             MessageBox.Show("Error loading model information: " & ex.Message)
         End Try
+
+        ' Thinking-Parameter in SiticoneDropdown_thinking_use anhand von /api/show aktualisieren
+        UpdateThinkingDropdownFromShowJson(showJsonObj)
 
         ' Speech-API-Switch anhand der Modell-Capability vorauswählen
         If SiticoneToggleSwitch_speech_api_use IsNot Nothing Then
@@ -3226,7 +3231,8 @@ Public Class Form1
                 Scintilla_format.Text = data("output_format").ToString
                 SiticoneTextBox_timeout.Text = data("timeout").ToString
                 SiticoneToggleSwitch_thinking_use.Checked = data("thinking_use")
-                SiticoneDropdown_thinking_use.SelectedItem = data("thinking_parameter").ToString
+                Dim savedThinkParam As String = If(data("thinking_parameter") IsNot Nothing, data("thinking_parameter").ToString().Trim(), "")
+                SelectThinkingDropdownValue(savedThinkParam)
                 SiticoneToggleSwitch_last_context.Checked = data("context_use")
                 SiticoneTextArea_content_prompt.Text = data("content_prompt")
                 If data.ContainsKey("stream_use") AndAlso SiticoneToggleSwitch_stream_use IsNot Nothing Then
@@ -5571,6 +5577,84 @@ Public Class Form1
 
         Return False
     End Function
+
+    ' Aktualisiert die verfügbaren Thinking-Parameter in SiticoneDropdown_thinking_use anhand von /api/show.
+    Private Sub UpdateThinkingDropdownFromShowJson(showJsonObj As JObject)
+        If SiticoneDropdown_thinking_use Is Nothing Then Exit Sub
+
+        Dim currentThink As String = If(SiticoneDropdown_thinking_use.SelectedItem IsNot Nothing, SiticoneDropdown_thinking_use.SelectedItem.ToString().Trim(), "")
+        SiticoneDropdown_thinking_use.Items.Clear()
+
+        Dim thinkingValuesToken As JToken = showJsonObj?.SelectToken("thinking.values")
+        Dim thinkingDefaultToken As JToken = showJsonObj?.SelectToken("thinking.default")
+        Dim defaultThink As String = FormatThinkingTokenValue(thinkingDefaultToken)
+
+        If thinkingValuesToken IsNot Nothing AndAlso thinkingValuesToken.Type = JTokenType.Array AndAlso thinkingValuesToken.HasValues Then
+            For Each v As JToken In thinkingValuesToken
+                Dim valStr As String = FormatThinkingTokenValue(v)
+                If Not String.IsNullOrEmpty(valStr) AndAlso Not SiticoneDropdown_thinking_use.Items.Contains(valStr) Then
+                    SiticoneDropdown_thinking_use.Items.Add(valStr)
+                End If
+            Next
+
+            If SiticoneDropdown_thinking_use.Items.Count > 0 Then
+                SelectThinkingDropdownValue(currentThink, defaultThink)
+                SiticoneDropdown_thinking_use.Enabled = True
+                Exit Sub
+            End If
+        End If
+
+        ' Fallback, falls /api/show kein "thinking.values"-Array liefert
+        If SiticoneChip_model_info_Thinking.IsSelected Then
+            ' Modell unterstützt Thinking laut Capabilities, liefert aber keine explizite Werte-Liste
+            SiticoneDropdown_thinking_use.Items.AddRange(New String() {"false", "true", "low", "medium", "high"})
+            SelectThinkingDropdownValue(currentThink, defaultThink)
+            SiticoneDropdown_thinking_use.Enabled = True
+        Else
+            ' Modell unterstützt kein Thinking
+            SiticoneDropdown_thinking_use.Items.Add("false")
+            SiticoneDropdown_thinking_use.SelectedIndex = 0
+            SiticoneDropdown_thinking_use.Enabled = False
+        End If
+    End Sub
+
+    ' Formatiert einen JSON-Wert aus thinking.values / thinking.default (Booleans kleingeschrieben).
+    Private Function FormatThinkingTokenValue(token As JToken) As String
+        If token Is Nothing OrElse token.Type = JTokenType.Null Then Return ""
+        If token.Type = JTokenType.Boolean Then
+            Return token.ToObject(Of Boolean)().ToString().ToLowerInvariant()
+        End If
+        Return token.ToString().Trim()
+    End Function
+
+    ' Wählt im Thinking-Dropdown bevorzugt den bisherigen Wert, sonst Default, sonst "false" bzw. erstes Element.
+    Private Sub SelectThinkingDropdownValue(preferredValue As String, Optional fallbackDefault As String = "")
+        If SiticoneDropdown_thinking_use Is Nothing OrElse SiticoneDropdown_thinking_use.Items.Count = 0 Then Exit Sub
+
+        If Not String.IsNullOrEmpty(preferredValue) Then
+            For Each item In SiticoneDropdown_thinking_use.Items
+                If String.Equals(item.ToString(), preferredValue, StringComparison.OrdinalIgnoreCase) Then
+                    SiticoneDropdown_thinking_use.SelectedItem = item
+                    Exit Sub
+                End If
+            Next
+        End If
+
+        If Not String.IsNullOrEmpty(fallbackDefault) Then
+            For Each item In SiticoneDropdown_thinking_use.Items
+                If String.Equals(item.ToString(), fallbackDefault, StringComparison.OrdinalIgnoreCase) Then
+                    SiticoneDropdown_thinking_use.SelectedItem = item
+                    Exit Sub
+                End If
+            Next
+        End If
+
+        If SiticoneDropdown_thinking_use.Items.Contains("false") Then
+            SiticoneDropdown_thinking_use.SelectedItem = "false"
+        Else
+            SiticoneDropdown_thinking_use.SelectedIndex = 0
+        End If
+    End Sub
 
     ' Klick-Handler: öffnet das Ollama-Prozess-Fenster (FrmOllamaPs).
     Private Sub SiticoneButton_show_ollama_ps_Click(sender As Object, e As EventArgs) Handles SiticoneButton_show_ollama_ps.Click

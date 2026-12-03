@@ -2220,7 +2220,7 @@ Partial Class Form1
         SiticoneFlatPanel_thinking_use.Location = New Point(3, 6)
         SiticoneFlatPanel_thinking_use.MinimumSize = New Size(20, 20)
         SiticoneFlatPanel_thinking_use.Name = "SiticoneFlatPanel_thinking_use"
-        SiticoneFlatPanel_thinking_use.Size = New Size(209, 25)
+        SiticoneFlatPanel_thinking_use.Size = New Size(170, 25)
         SiticoneFlatPanel_thinking_use.TabIndex = 57
         ' 
         ' SiticoneLabel_thinking_use
@@ -2230,9 +2230,9 @@ Partial Class Form1
         SiticoneLabel_thinking_use.Font = New Font("Segoe UI", 10F)
         SiticoneLabel_thinking_use.Location = New Point(50, 0)
         SiticoneLabel_thinking_use.Name = "SiticoneLabel_thinking_use"
-        SiticoneLabel_thinking_use.Size = New Size(159, 25)
+        SiticoneLabel_thinking_use.Size = New Size(120, 25)
         SiticoneLabel_thinking_use.TabIndex = 55
-        SiticoneLabel_thinking_use.Text = "Use Thinking Parameter:"
+        SiticoneLabel_thinking_use.Text = "Use Thinking Par:"
         SiticoneLabel_thinking_use.TextAlign = ContentAlignment.MiddleLeft
         ' 
         ' SiticoneToggleSwitch_thinking_use
@@ -2302,8 +2302,7 @@ Partial Class Form1
         SiticoneDropdown_thinking_use.HoveredItemTextColor = Color.Black
         SiticoneDropdown_thinking_use.IsReadonly = False
         SiticoneDropdown_thinking_use.ItemHeight = 30
-        SiticoneDropdown_thinking_use.Items.AddRange(New String() {"false", "true", "low", "medium", "high"})
-        SiticoneDropdown_thinking_use.Location = New Point(218, 4)
+        SiticoneDropdown_thinking_use.Location = New Point(179, 4)
         SiticoneDropdown_thinking_use.MaxDropDownItems = 8
         SiticoneDropdown_thinking_use.Name = "SiticoneDropdown_thinking_use"
         SiticoneDropdown_thinking_use.NotFoundBackColor = Color.Transparent
@@ -2314,14 +2313,13 @@ Partial Class Form1
         SiticoneDropdown_thinking_use.PlaceholderText = "Select think level"
         SiticoneDropdown_thinking_use.SearchTextColor = Color.DimGray
         SiticoneDropdown_thinking_use.SearchTextFont = Nothing
-        SiticoneDropdown_thinking_use.SelectedIndex = 0
-        SiticoneDropdown_thinking_use.SelectedItem = "false"
+        SiticoneDropdown_thinking_use.SelectedIndex = -1
+        SiticoneDropdown_thinking_use.SelectedItem = Nothing
         SiticoneDropdown_thinking_use.SelectedItemBackColor = Color.LightBlue
         SiticoneDropdown_thinking_use.SelectedItemTextColor = Color.Black
         SiticoneDropdown_thinking_use.SelectedValue = Nothing
-        SiticoneDropdown_thinking_use.Size = New Size(92, 30)
+        SiticoneDropdown_thinking_use.Size = New Size(131, 30)
         SiticoneDropdown_thinking_use.TabIndex = 44
-        SiticoneDropdown_thinking_use.Text = "true"
         SiticoneDropdown_thinking_use.UnselectedItemTextColor = Color.Black
         SiticoneDropdown_thinking_use.ValueMember = Nothing
         ' 
@@ -2431,7 +2429,7 @@ Partial Class Form1
         SiticoneFlatPanel_last_context.Location = New Point(5, 6)
         SiticoneFlatPanel_last_context.MinimumSize = New Size(20, 20)
         SiticoneFlatPanel_last_context.Name = "SiticoneFlatPanel_last_context"
-        SiticoneFlatPanel_last_context.Size = New Size(253, 25)
+        SiticoneFlatPanel_last_context.Size = New Size(302, 25)
         SiticoneFlatPanel_last_context.TabIndex = 58
         ' 
         ' SiticoneLabel_last_context
@@ -2439,9 +2437,9 @@ Partial Class Form1
         SiticoneLabel_last_context.BackColor = Color.Transparent
         SiticoneLabel_last_context.Dock = DockStyle.Right
         SiticoneLabel_last_context.Font = New Font("Segoe UI", 10F)
-        SiticoneLabel_last_context.Location = New Point(50, 0)
+        SiticoneLabel_last_context.Location = New Point(56, 0)
         SiticoneLabel_last_context.Name = "SiticoneLabel_last_context"
-        SiticoneLabel_last_context.Size = New Size(203, 25)
+        SiticoneLabel_last_context.Size = New Size(246, 25)
         SiticoneLabel_last_context.TabIndex = 55
         SiticoneLabel_last_context.Text = "Use Last Context (0 Tokens)"
         SiticoneLabel_last_context.TextAlign = ContentAlignment.MiddleLeft
@@ -5543,7 +5541,7 @@ Partial Class Form1
         SiticoneSplitContainer_runcont.SnapDistance = 20
         SiticoneSplitContainer_runcont.SnapPositions = New Single() {0.25F, 0.5F, 0.75F}
         SiticoneSplitContainer_runcont.SplitterCursor = Cursors.HSplit
-        SiticoneSplitContainer_runcont.SplitterDistance = 460
+        SiticoneSplitContainer_runcont.SplitterDistance = 445
         SiticoneSplitContainer_runcont.SplitterHighlightColor = Color.DodgerBlue
         SiticoneSplitContainer_runcont.SplitterMoveable = True
         SiticoneSplitContainer_runcont.SplitterMoveLeftKey = Keys.Left
@@ -5564,7 +5562,7 @@ Partial Class Form1
         Scintilla_code_block.Location = New Point(0, 0)
         Scintilla_code_block.Name = "Scintilla_code_block"
         Scintilla_code_block.ScrollWidth = 70
-        Scintilla_code_block.Size = New Size(1447, 460)
+        Scintilla_code_block.Size = New Size(1447, 445)
         Scintilla_code_block.TabIndex = 59
         ' 
         ' SiticoneTextArea_run_output
@@ -5579,7 +5577,7 @@ Partial Class Form1
         SiticoneTextArea_run_output.Name = "SiticoneTextArea_run_output"
         SiticoneTextArea_run_output.PlaceholderText = "Wait for Output..."
         SiticoneTextArea_run_output.ScrollBars = ScrollBars.Vertical
-        SiticoneTextArea_run_output.Size = New Size(1447, 144)
+        SiticoneTextArea_run_output.Size = New Size(1447, 159)
         SiticoneTextArea_run_output.TabIndex = 2
         ' 
         ' SiticoneButton_code_run

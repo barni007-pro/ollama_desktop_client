@@ -237,3 +237,8 @@ V 1.9.1.48
   - HTML Help revised
   - GitHub readme.md revised
   - new default Tool Settings (WEB and WikiPedia Search)
+V 1.9.2.49
+- Dynamic Thinking Parameter Selection:
+  - Replaced the fixed thinking level collection with dynamic population based on `thinking.values` (and optional `thinking.default`) returned by `/api/show` for the selected model (e.g., `false`, `low`, `medium`, `xhigh`).
+  - Properly normalizes JSON boolean values (`false`/`true`) and preserves the current selection when switching models if supported.
+  - Falls back to standard thinking levels for models reporting the `thinking` capability without explicit `thinking.values`, and disables the dropdown with `false` for models without thinking support.
