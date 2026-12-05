@@ -38,6 +38,12 @@
       "Value": "500"
     },
     {
+      "OptionName": "draft_num_predict",
+      "Use": false,
+      "ValueType": "int",
+      "Value": "3"
+    },
+    {
       "OptionName": "width",
       "Use": false,
       "ValueType": "int",
@@ -73,7 +79,7 @@
   "output_format": "{\r\n  \"$schema\": \"https://json-schema.org/draft/2020-12/schema\",\r\n  \"title\": \"LänderListe\",\r\n  \"type\": \"array\",\r\n  \"items\": {\r\n    \"type\": \"object\",\r\n    \"properties\": {\r\n      \"land\": {\r\n        \"type\": \"string\",\r\n        \"description\": \"Name des Landes\"\r\n      },\r\n      \"hauptstadt\": {\r\n        \"type\": \"string\",\r\n        \"description\": \"Hauptstadt des Landes\"\r\n      },\r\n      \"sprachen\": {\r\n        \"type\": \"array\",\r\n        \"items\": {\r\n          \"type\": \"string\",\r\n          \"description\": \"Name einer Sprache\"\r\n        },\r\n        \"minItems\": 1,\r\n        \"description\": \"Liste der gesprochenen Sprachen\"\r\n      }\r\n    },\r\n    \"required\": [\"land\", \"hauptstadt\", \"sprachen\"],\r\n    \"additionalProperties\": false\r\n  }\r\n}",
   "timeout": "600",
   "thinking_use": false,
-  "thinking_parameter": "false",
+  "thinking_parameter": null,
   "context_use": true,
   "content_prompt": "Bearbeite die Anweisung basierend auf dem Dateiinhalt der folgenden Datei:\r\n{files}\r\nAnweisung:\r\n{prompt}",
   "stream_use": true

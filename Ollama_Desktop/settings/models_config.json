@@ -31,6 +31,10 @@
     "manufacturer": "Custom",
     "description": "Compact open-weight model focused on highly efficient logical reasoning and rapid tool execution."
   },
+  "bonsai-2.5": {
+    "manufacturer": "Prism ML",
+    "description": "Ternary-quantized 27B open model achieving strong reasoning and multimodal performance in an ultra-compact memory footprint."
+  },
   "bitnet-b1.58": {
     "manufacturer": "Microsoft",
     "description": "Ternary 1.58-bit LLM architecture utilizing {-1, 0, 1} weights for extreme energy efficiency without matrix multiplications."
@@ -115,9 +119,21 @@
     "manufacturer": "DeepSeek",
     "description": "Large-scale MoE model with dual thinking and standard completion modes for general-purpose tasks."
   },
+  "deepseek-v3.2": {
+    "manufacturer": "DeepSeek",
+    "description": "Advanced MoE model featuring DeepSeek Sparse Attention (DSA) for long-context efficiency and agentic workflows."
+  },
+  "deepseek-v4": {
+    "manufacturer": "DeepSeek",
+    "description": "Next-generation open-weight MoE model family (Pro/Flash) optimized for high-speed routing, reasoning, and agent automation."
+  },
   "devstral": {
     "manufacturer": "Mistral AI",
     "description": "24B open agentic and coding model optimized for SWE-bench and developer automation workflows."
+  },
+  "devstral-2": {
+    "manufacturer": "Mistral AI",
+    "description": "Next-generation agentic software engineering model family (24B Small, 123B) optimized for code exploration and multi-file editing."
   },
   "dolly": {
     "manufacturer": "Databricks",
@@ -155,6 +171,10 @@
     "manufacturer": "Recursive",
     "description": "MoE coding agent model featuring advanced reasoning and multi-turn tool support."
   },
+  "flint-1.1": {
+    "manufacturer": "Recursive",
+    "description": "Updated MoE coding agent model (~39.8B total) with a 256K context window optimized for autonomous software engineering."
+  },
   "x/flux2-klein": {
     "manufacturer": "Black Forest Labs",
     "description": "Quantized, lightweight image generation model based on Flux architecture for local text-to-image synthesis."
@@ -190,6 +210,14 @@
   "glm-4.7-flash": {
     "manufacturer": "Zhipu AI",
     "description": "Ultra-fast bilingual (Chinese/English) model optimized for low-latency reasoning and chat applications."
+  },
+  "glm-5": {
+    "manufacturer": "Zhipu AI",
+    "description": "Flagship agentic engineering and coding model family optimized for complex tool use and software development."
+  },
+  "glm-5.3-flash": {
+    "manufacturer": "Zhipu AI",
+    "description": "High-speed open-weight model (MIT license) tailored for local coding agents, reasoning, and text analysis."
   },
   "gpt-oss": {
     "manufacturer": "OpenAI",
@@ -231,6 +259,10 @@
     "manufacturer": "Thinking Machines Lab",
     "description": "Looped MoE multimodal model (26.4B total, ~3.4B-5.4B active) with vision and 1M context, optimized for local coding agents and reasoning."
   },
+  "inkling-2-small": {
+    "manufacturer": "Thinking Machines Lab",
+    "description": "Looped MoE open-weight model packing deeper compute into a compact footprint for advanced reasoning and agentic workflows."
+  },
   "internlm3": {
     "manufacturer": "Shanghai AI Lab",
     "description": "Bilingual (Chinese/English) open-source model with strong reasoning, tool-calling, and agent support."
@@ -242,6 +274,14 @@
   "kimi-k2": {
     "manufacturer": "Moonshot AI",
     "description": "Advanced long-context model optimized for accurate retrieval and deep multi-document reasoning."
+  },
+  "kimi-k2.5": {
+    "manufacturer": "Moonshot AI",
+    "description": "Native multimodal agentic model combining vision-language understanding, visual code generation, and instant/thinking modes."
+  },
+  "kimi-k3.1": {
+    "manufacturer": "Moonshot AI",
+    "description": "Flagship open-weight reasoning model delivering high-end analytical, creative, and long-horizon problem-solving capabilities."
   },
   "laya": {
     "manufacturer": "Convai Innovations",
@@ -291,6 +331,10 @@
     "manufacturer": "Meta",
     "description": "State-of-the-art 70B open foundation model offering performance on par with larger previous-generation models."
   },
+  "llama4": {
+    "manufacturer": "Meta",
+    "description": "Natively multimodal open-weight MoE model family supporting text and vision intelligence with long context."
+  },
   "llava": {
     "manufacturer": "LLaVA",
     "description": "Vision-language assistant combining visual encoders with language backbones for visual Q&A and image captioning."
@@ -311,6 +355,10 @@
     "manufacturer": "Google",
     "description": "Enhanced 4B biomedical model tailored for clinical text understanding and medical visual analysis."
   },
+  "medgemma2": {
+    "manufacturer": "Google",
+    "description": "Next-generation health-focused open model family built for clinical workflows, medical text, and biomedical imaging."
+  },
   "nemotron-3.5-bolt": {
     "manufacturer": "NVIDIA",
     "description": "Ultra-fast multimodal model featuring integrated audio, vision, reasoning, and tool-calling capabilities."
@@ -327,6 +375,10 @@
     "manufacturer": "NVIDIA",
     "description": "30B MoE model (3B active) featuring large context support, tailored for always-on autonomous agents."
   },
+  "nemotron-3.5-super": {
+    "manufacturer": "NVIDIA",
+    "description": "High-capacity MoE foundation model with up to 1M context tailored for complex reasoning and autonomous agent frameworks."
+  },
   "nimble": {
     "manufacturer": "Bespoke Labs",
     "description": "9B decision model engineered for high-speed, typed classification and schema routing."
@@ -334,6 +386,10 @@
   "minicpm-v": {
     "manufacturer": "OpenBMB",
     "description": "High-performance edge vision-language model excelling in OCR, visual reasoning, and multimodal understanding."
+  },
+  "minimax": {
+    "manufacturer": "MiniMax",
+    "description": "High-performance open-weight MoE model family (M-series) optimized for coding, reasoning, and structured agentic workflows."
   },
   "ministral-3": {
     "manufacturer": "Mistral AI",
@@ -362,6 +418,10 @@
   "mixtral": {
     "manufacturer": "Mistral AI",
     "description": "Pioneering sparse Mixture-of-Experts (8x7B, 8x22B) architecture delivering high inference throughput."
+  },
+  "molmo3": {
+    "manufacturer": "Allen Institute (Ai2)",
+    "description": "Fully open vision-language model family (4B, 8B) featuring multi-image, depth, 3D, and spatial environment understanding."
   },
   "moondream": {
     "manufacturer": "Moondream",
@@ -490,6 +550,10 @@
   "qwen3.8": {
     "manufacturer": "Alibaba",
     "description": "High-performance model delivering substantial gains in coding, research, and long-horizon agentic tasks."
+  },
+  "qwen4": {
+    "manufacturer": "Alibaba",
+    "description": "Multimodal MoE model (35B total, 3B active) with 1M+ context and vision support, optimized for reasoning, coding, and agentic workflows."
   },
   "skywork-o1": {
     "manufacturer": "Skywork AI",

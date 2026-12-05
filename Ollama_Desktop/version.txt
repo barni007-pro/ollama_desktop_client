@@ -242,3 +242,21 @@ V 1.9.2.49
   - Replaced the fixed thinking level collection with dynamic population based on `thinking.values` (and optional `thinking.default`) returned by `/api/show` for the selected model (e.g., `false`, `low`, `medium`, `xhigh`).
   - Properly normalizes JSON boolean values (`false`/`true`) and preserves the current selection when switching models if supported.
   - Falls back to standard thinking levels for models reporting the `thinking` capability without explicit `thinking.values`, and disables the dropdown with `false` for models without thinking support.
+V 1.9.3.50
+- add qwen4 to models_config.json
+- add bonsai-2.5 to models_config.json
+- add deepseek-v3.2 to models_config.json
+- add deepseek-v4 to models_config.json
+- add devstral-2 to models_config.json
+- add flint-1.1 to models_config.json
+- add glm-5 to models_config.json
+- add glm-5.3-flash to models_config.json
+- add inkling-2-small to models_config.json
+- add kimi-k2.5 to models_config.json
+- add kimi-k3.1 to models_config.json
+- add llama4 to models_config.json
+- add medgemma2 to models_config.json
+- add minimax to models_config.json
+- add molmo3 to models_config.json
+- add nemotron-3.5-super to models_config.json
+- Added `draft_num_predict` to the default options parameter list

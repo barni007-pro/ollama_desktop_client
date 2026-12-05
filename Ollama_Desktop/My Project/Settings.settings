@@ -30,6 +30,7 @@
   &lt;string&gt;num_ctx&amp;lt;|&amp;gt;false&amp;lt;|&amp;gt;int&amp;lt;|&amp;gt;1024&lt;/string&gt;
   &lt;string&gt;num_keep&amp;lt;|&amp;gt;false&amp;lt;|&amp;gt;int&amp;lt;|&amp;gt;5&lt;/string&gt;
   &lt;string&gt;num_predict&amp;lt;|&amp;gt;false&amp;lt;|&amp;gt;int&amp;lt;|&amp;gt;500&lt;/string&gt;
+  &lt;string&gt;draft_num_predict&amp;lt;|&amp;gt;false&amp;lt;|&amp;gt;int&amp;lt;|&amp;gt;3&lt;/string&gt;
   &lt;string&gt;width&amp;lt;|&amp;gt;false&amp;lt;|&amp;gt;int&amp;lt;|&amp;gt;1024&lt;/string&gt;
   &lt;string&gt;height&amp;lt;|&amp;gt;false&amp;lt;|&amp;gt;int&amp;lt;|&amp;gt;1024&lt;/string&gt;
   &lt;string&gt;num_steps&amp;lt;|&amp;gt;false&amp;lt;|&amp;gt;int&amp;lt;|&amp;gt;25&lt;/string&gt;

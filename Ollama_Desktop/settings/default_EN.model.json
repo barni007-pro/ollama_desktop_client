@@ -38,6 +38,12 @@
       "Value": "500"
     },
     {
+      "OptionName": "draft_num_predict",
+      "Use": false,
+      "ValueType": "int",
+      "Value": "3"
+    },
+    {
       "OptionName": "width",
       "Use": false,
       "ValueType": "int",
@@ -73,7 +79,7 @@
   "output_format": "{\r\n  \"$schema\": \"https://json-schema.org/draft/2020-12/schema\",\r\n  \"title\": \"CountryList\",\r\n  \"type\": \"array\",\r\n  \"items\": {\r\n    \"type\": \"object\",\r\n    \"properties\": {\r\n      \"country\": {\r\n        \"type\": \"string\",\r\n        \"description\": \"Name of the country\"\r\n      },\r\n      \"capital\": {\r\n        \"type\": \"string\",\r\n        \"description\": \"Capital of the country\"\r\n      },\r\n      \"languages\": {\r\n        \"type\": \"array\",\r\n        \"items\": {\r\n          \"type\": \"string\",\r\n          \"description\": \"Name of a language\"\r\n        },\r\n        \"minItems\": 1,\r\n        \"description\": \"List of spoken languages\"\r\n      }\r\n    },\r\n    \"required\": [\"country\", \"capital\", \"languages\"],\r\n    \"additionalProperties\": false\r\n  }\r\n}",
   "timeout": "600",
   "thinking_use": false,
-  "thinking_parameter": "false",
+  "thinking_parameter": "medium",
   "context_use": true,
   "content_prompt": "Process the instruction based on the content of the following file(s):\r\n{files}\r\nInstruction:\r\n{prompt}",
   "stream_use": true
