@@ -243,20 +243,26 @@ V 1.9.2.49
   - Properly normalizes JSON boolean values (`false`/`true`) and preserves the current selection when switching models if supported.
   - Falls back to standard thinking levels for models reporting the `thinking` capability without explicit `thinking.values`, and disables the dropdown with `false` for models without thinking support.
 V 1.9.3.50
-- add qwen4 to models_config.json
-- add bonsai-2.5 to models_config.json
-- add deepseek-v3.2 to models_config.json
-- add deepseek-v4 to models_config.json
-- add devstral-2 to models_config.json
-- add flint-1.1 to models_config.json
-- add glm-5 to models_config.json
-- add glm-5.3-flash to models_config.json
-- add inkling-2-small to models_config.json
-- add kimi-k2.5 to models_config.json
-- add kimi-k3.1 to models_config.json
-- add llama4 to models_config.json
-- add medgemma2 to models_config.json
-- add minimax to models_config.json
-- add molmo3 to models_config.json
-- add nemotron-3.5-super to models_config.json
-- Added `draft_num_predict` to the default options parameter list
+  - add qwen4 to models_config.json
+  - add bonsai-2.5 to models_config.json
+  - add deepseek-v3.2 to models_config.json
+  - add deepseek-v4 to models_config.json
+  - add devstral-2 to models_config.json
+  - add flint-1.1 to models_config.json
+  - add glm-5 to models_config.json
+  - add glm-5.3-flash to models_config.json
+  - add inkling-2-small to models_config.json
+  - add kimi-k2.5 to models_config.json
+  - add kimi-k3.1 to models_config.json
+  - add llama4 to models_config.json
+  - add medgemma2 to models_config.json
+  - add minimax to models_config.json
+  - add molmo3 to models_config.json
+  - add nemotron-3.5-super to models_config.json
+  - Added `draft_num_predict` to the default options parameter list
+V 1.9.4.51
+- VRAM Calculator Improvements for Qwen 4 (`qwen4exp`) & PLE/QSA Architectures:
+  - Added `CalculateOffloadedPleGB` to detect and deduct CPU/mmap-offloaded Per-Layer Embedding (PLE / N-Gram) lookup tables (via `ple.head_vocab_sizes`, `embedding_length_per_layer_input`, and `ple.layers`) from GPU VRAM weight estimates, CUDA init overhead, compute-graph buffers, and Dual-GPU splits.
+  - Added per-layer `compress_ratios` (QSA KV cache compression) support and `qwen4` hybrid-attention fallbacks in `CalculateKvCacheFromMetadata`.
+  - Excluded `.indexer.` metadata keys in GGUF metadata helpers so sparse attention indexer dimensions (e.g. `attention.indexer.key_length`) do not shadow main attention dimensions (`attention.key_length`).
+

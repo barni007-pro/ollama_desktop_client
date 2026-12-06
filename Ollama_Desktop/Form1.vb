@@ -5556,7 +5556,7 @@ Public Class Form1
             Dim propNameLower As String = prop.Name.ToLower()
 
             ' Vision/Audio-Submodule ignorieren, wir wollen das Haupt-LLM
-            If propNameLower.Contains(".vision.") OrElse propNameLower.Contains(".audio.") OrElse propNameLower.Contains("projector") Then
+            If propNameLower.Contains(".vision.") OrElse propNameLower.Contains(".audio.") OrElse propNameLower.Contains(".indexer.") OrElse propNameLower.Contains("projector") Then
                 Continue For
             End If
 
@@ -6306,12 +6306,27 @@ Public Module VramCalculator
         res.HasSecondGpu = hasSecondGpu
         res.TotalVramGB = If(hasSecondGpu, userVramGB + userVram1GB, userVramGB)
 
-        ' 1. Modellgewichte in GB
+        ' 1. Modellgewichte in GB (inkl. Abzug CPU/mmap-ausgelagerter PLE/N-Gram-Tabellen wie bei Qwen 4 / qwen4exp)
         Dim rawModelGB As Double = fileSizeBytes / (1024.0 * 1024.0 * 1024.0)
-        res.ModelWeightsGB = rawModelGB
+        Dim parsedMetadataObj As JObject = Nothing
+        If Not String.IsNullOrEmpty(rawModelInfoJson) Then
+            Try
+                parsedMetadataObj = JObject.Parse(rawModelInfoJson)
+            Catch ex As Exception
+                If logCallback IsNot Nothing Then logCallback($"[VRAM-CALC] JSON-Parse-Fehler: {ex.Message}")
+            End Try
+        End If
 
-        ' 2. Feste Grundlast (System/Display-Base + 3% CUDA-Model-Init)
-        Dim cudaInitGB As Double = rawModelGB * 0.03
+        Dim offloadedPleGB As Double = 0.0
+        If parsedMetadataObj IsNot Nothing Then
+            offloadedPleGB = CalculateOffloadedPleGB(parsedMetadataObj, rawModelGB, logCallback)
+        End If
+
+        Dim gpuModelGB As Double = Math.Max(0.1, rawModelGB - offloadedPleGB)
+        res.ModelWeightsGB = gpuModelGB
+
+        ' 2. Feste Grundlast (System/Display-Base + 3% CUDA-Model-Init auf Basis der echten GPU-Gewichte)
+        Dim cudaInitGB As Double = gpuModelGB * 0.03
         Dim totalBaseOverheadGB As Double = If(hasSecondGpu, baseSystemOverheadGB + baseSystemOverhead1GB + cudaInitGB, baseSystemOverheadGB + cudaInitGB)
         res.BaseOverheadGB = totalBaseOverheadGB
 
@@ -6321,13 +6336,12 @@ Public Module VramCalculator
         Dim totalKvCacheMB As Double = 0
         Dim usedMetadata As Boolean = False
 
-        If Not String.IsNullOrEmpty(rawModelInfoJson) Then
+        If parsedMetadataObj IsNot Nothing Then
             Try
-                Dim jObj As JObject = JObject.Parse(rawModelInfoJson)
-                totalKvCacheMB = CalculateKvCacheFromMetadata(jObj, targetCtxTokens, rawModelGB, normalizedKvType, kvBytesPerElement, logCallback)
+                totalKvCacheMB = CalculateKvCacheFromMetadata(parsedMetadataObj, targetCtxTokens, gpuModelGB, normalizedKvType, kvBytesPerElement, logCallback)
                 If totalKvCacheMB > 0 Then usedMetadata = True
             Catch ex As Exception
-                If logCallback IsNot Nothing Then logCallback($"[VRAM-CALC] JSON-Parse-Fehler: {ex.Message}")
+                If logCallback IsNot Nothing Then logCallback($"[VRAM-CALC] Metadaten-Berechnungsfehler: {ex.Message}")
             End Try
         End If
 
@@ -6341,8 +6355,8 @@ Public Module VramCalculator
                 Dim jsonLower As String = rawModelInfoJson.ToLower()
                 If jsonLower.Contains("ministral") OrElse jsonLower.Contains("mistral") OrElse jsonLower.Contains("mixtral") Then
                     factorPer1B = 17.5
-                ElseIf jsonLower.Contains("qwen35") OrElse jsonLower.Contains("qwen3.5") Then
-                    ' Qwen 3.5 Hybrid (nur 25% Full-Attention Layer)
+                ElseIf jsonLower.Contains("qwen35") OrElse jsonLower.Contains("qwen3.5") OrElse jsonLower.Contains("qwen4") Then
+                    ' Qwen 3.5 / Qwen 4 Hybrid (nur 25% Full-Attention Layer)
                     fixedContextOverheadMB = 650.0
                     factorPer1B = 3.5
                 ElseIf jsonLower.Contains("gemma4") OrElse jsonLower.Contains("gemma3") Then
@@ -6371,7 +6385,7 @@ Public Module VramCalculator
             Dim avail1 As Double = Math.Max(0.0, userVramGB - baseSystemOverheadGB)
             Dim avail2 As Double = Math.Max(0.0, userVram1GB - baseSystemOverhead1GB)
             Dim totalAvail As Double = avail1 + avail2
-            Dim modelTotalNeedGB As Double = rawModelGB + cudaInitGB + res.KvCacheGB
+            Dim modelTotalNeedGB As Double = gpuModelGB + cudaInitGB + res.KvCacheGB
 
             Dim ratio1 As Double
             Dim ratio2 As Double
@@ -6396,7 +6410,7 @@ Public Module VramCalculator
             Dim g1 As New GpuVramSlice() With {
                 .TotalVramGB = userVramGB,
                 .BaseOverheadGB = baseSystemOverheadGB + (cudaInitGB * ratio1),
-                .ModelWeightsGB = rawModelGB * ratio1,
+                .ModelWeightsGB = gpuModelGB * ratio1,
                 .KvCacheGB = res.KvCacheGB * ratio1
             }
             g1.TotalUsedGB = g1.BaseOverheadGB + g1.ModelWeightsGB + g1.KvCacheGB
@@ -6414,7 +6428,7 @@ Public Module VramCalculator
             Dim g2 As New GpuVramSlice() With {
                 .TotalVramGB = userVram1GB,
                 .BaseOverheadGB = baseSystemOverhead1GB + (cudaInitGB * ratio2),
-                .ModelWeightsGB = rawModelGB * ratio2,
+                .ModelWeightsGB = gpuModelGB * ratio2,
                 .KvCacheGB = res.KvCacheGB * ratio2
             }
             g2.TotalUsedGB = g2.BaseOverheadGB + g2.ModelWeightsGB + g2.KvCacheGB
@@ -6486,7 +6500,58 @@ Public Module VramCalculator
     End Function
 
     ''' <summary>
-    ''' Berechnet den exakten KV-Cache Layer für Layer (inkl. SWA-Layern, Recurrent/SSM-Layern, KV-Quantisierung und Compute-Graph).
+    ''' Berechnet den Anteil großer CPU/mmap-ausgelagerter Per-Layer-Embedding / N-Gram-Lookup-Tabellen
+    ''' (z. B. Qwen 4 / qwen4exp mit ple.head_vocab_sizes und embedding_length_per_layer_input),
+    ''' die von llama.cpp/Ollama nicht in den GPU-VRAM geladen werden.
+    ''' </summary>
+    Private Function CalculateOffloadedPleGB(jObj As JObject, rawModelGB As Double, logCallback As Action(Of String)) As Double
+        If jObj Is Nothing OrElse rawModelGB <= 0 Then Return 0.0
+
+        Dim modelInfoObj As JObject = TryCast(jObj("model_info"), JObject)
+        If modelInfoObj Is Nothing Then modelInfoObj = jObj
+
+        Dim pleVocabSizes As List(Of Double) = GetMetadataDoubleArray(modelInfoObj, "head_vocab_sizes")
+        Dim pleEmbedLen As Double = GetMetadataDouble(modelInfoObj, "embedding_length_per_layer_input")
+        Dim totalParams As Double = GetMetadataDouble(modelInfoObj, "parameter_count")
+
+        If pleVocabSizes.Count = 0 OrElse pleEmbedLen <= 0 OrElse totalParams <= 0 Then
+            Return 0.0
+        End If
+
+        Dim pleVocabSum As Double = 0.0
+        For Each v As Double In pleVocabSizes
+            If v > 0 Then pleVocabSum += v
+        Next
+        If pleVocabSum <= 0 Then Return 0.0
+
+        Dim pleLayers As List(Of Double) = GetMetadataDoubleArray(modelInfoObj, "ple.layers")
+        Dim pleLayerCount As Integer = If(pleLayers.Count > 0, pleLayers.Count, 1)
+        Dim pleParams As Double = pleVocabSum * pleEmbedLen * pleLayerCount
+
+        ' Optionalen Vision-Projektor (falls in der Gesamtdateigröße enthalten) in den Nenner einbeziehen
+        Dim projectorParams As Double = 0.0
+        Dim projectorInfoObj As JObject = TryCast(jObj("projector_info"), JObject)
+        If projectorInfoObj IsNot Nothing Then
+            projectorParams = GetMetadataDouble(projectorInfoObj, "parameter_count")
+        End If
+
+        Dim denomParams As Double = totalParams + Math.Max(0.0, projectorParams)
+        If pleParams <= 0 OrElse pleParams >= denomParams * 0.9 Then
+            Return 0.0
+        End If
+
+        Dim pleRatio As Double = pleParams / denomParams
+        Dim offloadedGB As Double = rawModelGB * pleRatio
+
+        If logCallback IsNot Nothing Then
+            logCallback($"[VRAM-CALC] CPU/mmap PLE/N-Gram-Tabelle erkannt ({pleParams / 1000000000.0:F2}B / {denomParams / 1000000000.0:F2}B = {pleRatio * 100.0:F1}%) -> -{offloadedGB:F2} GB aus VRAM abgezogen (GPU-Gewichte: {rawModelGB - offloadedGB:F2} GB)")
+        End If
+
+        Return offloadedGB
+    End Function
+
+    ''' <summary>
+    ''' Berechnet den exakten KV-Cache Layer für Layer (inkl. SWA-Layern, Recurrent/SSM-Layern, QSA-Kompression, KV-Quantisierung und Compute-Graph).
     ''' </summary>
     Private Function CalculateKvCacheFromMetadata(jObj As JObject, targetCtxTokens As Integer, rawModelGB As Double, kvCacheType As String, kvBytesPerElement As Double, logCallback As Action(Of String)) As Double
         Dim modelInfoObj As JObject = TryCast(jObj("model_info"), JObject)
@@ -6536,6 +6601,7 @@ Public Module VramCalculator
         Dim kvHeadsArray As List(Of Double) = GetMetadataDoubleArray(modelInfoObj, "head_count_kv")
         Dim swaPatternArray As List(Of Boolean) = GetMetadataBoolArray(modelInfoObj, "sliding_window_pattern")
         Dim recurrentArray As List(Of Boolean) = GetMetadataBoolArray(modelInfoObj, "recurrent_layers")
+        Dim compressRatiosArray As List(Of Double) = GetMetadataDoubleArray(modelInfoObj, "compress_ratios")
 
         Dim totalKvBytes As Double = 0
         Dim swaLayerCount As Integer = 0
@@ -6543,15 +6609,15 @@ Public Module VramCalculator
         Dim recurrentLayerCount As Integer = 0
 
         For i As Integer = 0 To activeKvLayers - 1
-            ' 1. Prüfen, ob dieser Layer ein rekurrenter SSM / Linear-Attention Layer ist (wie bei Qwen 3.5)
+            ' 1. Prüfen, ob dieser Layer ein rekurrenter SSM / Linear-Attention Layer ist (wie bei Qwen 3.5 / Qwen 4)
             Dim isRecurrentLayer As Boolean = False
             If recurrentArray.Count > i Then
                 isRecurrentLayer = recurrentArray(i)
             ElseIf fullAttnInterval > 1 Then
                 ' Nur jeder N-te Layer (z. B. 4., 8., 12. ...) ist Full-Attention, alle anderen sind Recurrent/GDN
                 isRecurrentLayer = ((i + 1) Mod fullAttnInterval <> 0)
-            ElseIf arch.Contains("qwen35") OrElse arch.Contains("qwen3.5") Then
-                ' Sicherheits-Fallback für Qwen 3.5: 3 von 4 Layern sind GDN (Linear Attention)
+            ElseIf arch.Contains("qwen35") OrElse arch.Contains("qwen3.5") OrElse arch.Contains("qwen4") Then
+                ' Sicherheits-Fallback für Qwen 3.5 / Qwen 4: 3 von 4 Layern sind GDN (Linear Attention)
                 isRecurrentLayer = ((i + 1) Mod 4 <> 0)
             End If
 
@@ -6582,7 +6648,7 @@ Public Module VramCalculator
                 layerKvHeads = kvHeadsArray(0)
             End If
 
-            ' 4. Key/Value-Länge und Zellanzahl für diesen Layer bestimmen
+            ' 4. Key/Value-Länge, Zellanzahl und ggf. QSA-Kompressionsfaktor für diesen Layer bestimmen
             Dim layerKeyLen As Double
             Dim layerValLen As Double
             Dim layerCells As Double
@@ -6599,8 +6665,13 @@ Public Module VramCalculator
                 layerCells = CDbl(targetCtxTokens)
             End If
 
-            ' KV-Cache für diesen Layer: KV-Heads * (KeyLen + ValLen) * Bytes/Element (f16/q8_0/q4_0) * Cells
-            totalKvBytes += layerKvHeads * (layerKeyLen + layerValLen) * kvBytesPerElement * layerCells
+            Dim layerCompressRatio As Double = 1.0
+            If compressRatiosArray.Count > i AndAlso compressRatiosArray(i) > 1.0 Then
+                layerCompressRatio = compressRatiosArray(i)
+            End If
+
+            ' KV-Cache für diesen Layer: KV-Heads * (KeyLen + ValLen) * Bytes/Element (f16/q8_0/q4_0) * (Cells / CompressRatio)
+            totalKvBytes += layerKvHeads * (layerKeyLen + layerValLen) * kvBytesPerElement * (layerCells / layerCompressRatio)
         Next
 
         Dim rawKvCacheMB As Double = totalKvBytes / (1024.0 * 1024.0)
@@ -6629,7 +6700,7 @@ Public Module VramCalculator
         For Each prop As JProperty In containerObj.Properties()
             Dim propNameLower As String = prop.Name.ToLower()
 
-            If propNameLower.Contains(".vision.") OrElse propNameLower.Contains(".audio.") OrElse propNameLower.Contains("projector") Then
+            If propNameLower.Contains(".vision.") OrElse propNameLower.Contains(".audio.") OrElse propNameLower.Contains(".indexer.") OrElse propNameLower.Contains("projector") Then
                 Continue For
             End If
 
@@ -6673,7 +6744,7 @@ Public Module VramCalculator
 
         For Each prop As JProperty In containerObj.Properties()
             Dim propNameLower As String = prop.Name.ToLower()
-            If propNameLower.Contains(".vision.") OrElse propNameLower.Contains(".audio.") OrElse propNameLower.Contains("projector") Then
+            If propNameLower.Contains(".vision.") OrElse propNameLower.Contains(".audio.") OrElse propNameLower.Contains(".indexer.") OrElse propNameLower.Contains("projector") Then
                 Continue For
             End If
 
@@ -6705,7 +6776,7 @@ Public Module VramCalculator
 
         For Each prop As JProperty In containerObj.Properties()
             Dim propNameLower As String = prop.Name.ToLower()
-            If propNameLower.Contains(".vision.") OrElse propNameLower.Contains(".audio.") OrElse propNameLower.Contains("projector") Then
+            If propNameLower.Contains(".vision.") OrElse propNameLower.Contains(".audio.") OrElse propNameLower.Contains(".indexer.") OrElse propNameLower.Contains("projector") Then
                 Continue For
             End If
 
