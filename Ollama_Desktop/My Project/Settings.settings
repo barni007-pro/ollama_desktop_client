@@ -144,7 +144,7 @@
       <Value Profile="(Default)">False</Value>
     </Setting>
     <Setting Name="system" Type="System.String" Scope="User">
-      <Value Profile="(Default)">Antworte immer ausführlich und mit Beispielen. Gruppiere die Anwort in Abschnitte. Antworte immer in deutsch.</Value>
+      <Value Profile="(Default)">Antworte immer ausführlich und mit Beispielen. Gruppiere die Antwort in Abschnitte. Antworte immer in deutsch.</Value>
     </Setting>
     <Setting Name="tools_system" Type="System.String" Scope="User">
       <Value Profile="(Default)">Nutze das Tool 'web_wiki_search', um je nach Anfrage entweder im Internet (Web &amp; Nachrichten) oder in Wikipedia zu recherchieren.

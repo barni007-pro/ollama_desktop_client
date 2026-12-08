@@ -1,5 +1,5 @@
 {
-  "system_prompt": "Antworte immer ausführlich und mit Beispielen. Gruppiere die Anwort in Abschnitte. Antworte immer in deutsch.",
+  "system_prompt": "Antworte immer ausführlich und mit Beispielen. Gruppiere die Antwort in Abschnitte. Antworte immer in deutsch.",
   "option_parameter": [
     {
       "OptionName": "temperature",

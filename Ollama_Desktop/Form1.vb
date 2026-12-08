@@ -234,6 +234,10 @@ Public Class Form1
     ' Kumulierter Markdown-Verlauf für die HTML-Ausgabe bei aktivem Kontext
     Private conversationHistoryMarkdown As New StringBuilder()
 
+    ' Temporäre HTML-Dateien für große WebView2-Inhalte (oberhalb des 2-MB-Limits von NavigateToString)
+    Private Const WebView2NavigateToStringSafeCharLimit As Integer = 750000
+    Private ReadOnly webViewTempHtmlFiles As New HashSet(Of String)(StringComparer.OrdinalIgnoreCase)
+
     ' --- Statusmeldungen im Stream-Modus ---
     ' Gesammelte Statuszeilen des letzten Streams (werden beim Rendern wiederhergestellt)
     Private streamStatusHeader As String = ""
@@ -644,6 +648,15 @@ Public Class Form1
         End If
 
         My.Settings.serv_ver = Ollama_ver
+
+        ' Temporäre HTML-Renderdateien aus dem Temp-Verzeichnis aufräumen
+        For Each tempFile In webViewTempHtmlFiles
+            Try
+                If File.Exists(tempFile) Then File.Delete(tempFile)
+            Catch
+            End Try
+        Next
+        webViewTempHtmlFiles.Clear()
     End Sub
 
     ' Registriert für einen SiticoneButton getrennte Bilder für aktivierten und deaktivierten Zustand.
@@ -1076,7 +1089,7 @@ Public Class Form1
                 AppLog("[DEBUG-MainAsync] Response war leer, lade leeres HTML.")
                 Scintilla_Response_JSON.Text = "empty"
                 Scintilla_response.Text = "empty"
-                WebView21.NavigateToString(BuildHtml("empty"))
+                NavigateWebViewHtml(BuildHtml("empty"))
                 SiticoneTabControl_tab.SelectedTab = TabPage_responsehtml
             End If
 
@@ -1190,9 +1203,7 @@ Public Class Form1
             SiticoneDropdown_language.Items.Clear()
             Scintilla_code_block.Text = ""
             SiticoneTextArea_run_output.Text = ""
-            If WebView21 IsNot Nothing AndAlso WebView21.CoreWebView2 IsNot Nothing Then
-                WebView21.NavigateToString(BuildHtml("*Context memory and HTML history have been cleared.*"))
-            End If
+            NavigateWebViewHtml(BuildHtml("*Context memory and HTML history have been cleared.*"))
             UpdateButtonStates()
             Return
         End If
@@ -1296,9 +1307,7 @@ Public Class Form1
 
         ' 6. HTML Seite für alle gespeicherten Antworten bis zum gerade angewählten Eintrag neu generieren
         RebuildConversationMarkdownUpToCurrent()
-        If WebView21 IsNot Nothing AndAlso WebView21.CoreWebView2 IsNot Nothing Then
-            WebView21.NavigateToString(BuildHtml(conversationHistoryMarkdown.ToString()))
-        End If
+        NavigateWebViewHtml(BuildHtml(conversationHistoryMarkdown.ToString()))
 
         SiticoneButton_HTMLtoPDF.Enabled = True
         UpdateButtonStates()
@@ -1318,14 +1327,11 @@ Public Class Form1
             Dim turnMarkdownText As String = GetResponseMarkdown(turn.ResponseJson, turn.RequestJson, turn.API)
 
 
-            Dim encodedPrompt As String = System.Web.HttpUtility.HtmlEncode(turn.UserPrompt) _
-                .Replace(vbCrLf, "<br>") _
-                .Replace(vbLf, "<br>") _
-                .Replace(vbCr, "<br>")
+            Dim promptBodyHtml As String = BuildUserPromptBodyHtml(turn.UserPrompt)
 
             Dim userBubbleHtml As String = $"<div style=""background-color: #f0f2f5; border-radius: 12px; padding: 12px 16px; margin: 12px 0 20px 0; border: 1px solid #e4e6eb; border-left: 4px solid #0078d4; box-shadow: 0 2px 4px rgba(0,0,0,0.05);"">" &
                                            $"<div style=""font-weight: 600; font-size: 0.95em; color: #1c1e21; margin-bottom: 6px;"">👤 User</div>" &
-                                           $"<div style=""color: #050505; line-height: 1.5; font-size: 0.98em;"">{encodedPrompt}</div>" &
+                                           $"<div style=""color: #050505; line-height: 1.5; font-size: 0.98em;"">{promptBodyHtml}</div>" &
                                            $"</div>"
 
             Dim turnMarkdown As String = userBubbleHtml & vbCrLf & vbCrLf &
@@ -1334,6 +1340,69 @@ Public Class Form1
             conversationHistoryMarkdown.AppendLine(turnMarkdown)
         Next
     End Sub
+
+    ' Formatiert den User-Prompt für die HTML-Bubble; sehr lange Prompts (z. B. importierte Dateien)
+    ' werden mit einer kurzen Vorschau und einem einklappbaren <details>-Bereich dargestellt.
+    Private Function BuildUserPromptBodyHtml(rawPrompt As String) As String
+        If String.IsNullOrEmpty(rawPrompt) Then Return ""
+
+        Const CollapseCharThreshold As Integer = 1500
+        Const CollapseLineThreshold As Integer = 12
+        Const PreviewMaxChars As Integer = 400
+        Const PreviewMaxLines As Integer = 6
+
+        Dim normalized As String = rawPrompt.Replace(vbCrLf, vbLf).Replace(vbCr, vbLf)
+        Dim lineCount As Integer = 1
+        For Each ch As Char In normalized
+            If ch = CChar(vbLf) Then
+                lineCount += 1
+                If lineCount > CollapseLineThreshold Then Exit For
+            End If
+        Next
+
+        Dim encodedFull As String = System.Web.HttpUtility.HtmlEncode(normalized).Replace(vbLf, "<br>")
+
+        If normalized.Length <= CollapseCharThreshold AndAlso lineCount <= CollapseLineThreshold Then
+            Return encodedFull
+        End If
+
+        ' Kurze Vorschau erstellen (maximal PreviewMaxLines Zeilen und PreviewMaxChars Zeichen)
+        Dim previewBuilder As New StringBuilder()
+        Dim previewLines As String() = normalized.Split(CChar(vbLf))
+        Dim maxLinesToTake As Integer = Math.Min(previewLines.Length, PreviewMaxLines)
+        For idx As Integer = 0 To maxLinesToTake - 1
+            If idx > 0 Then previewBuilder.Append(vbLf)
+            previewBuilder.Append(previewLines(idx))
+            If previewBuilder.Length >= PreviewMaxChars Then Exit For
+        Next
+
+        Dim previewText As String = previewBuilder.ToString()
+        If previewText.Length > PreviewMaxChars Then
+            previewText = previewText.Substring(0, PreviewMaxChars).TrimEnd()
+        End If
+        previewText &= " ..."
+
+        Dim encodedPreview As String = System.Web.HttpUtility.HtmlEncode(previewText).Replace(vbLf, "<br>")
+
+        Dim byteCount As Integer = System.Text.Encoding.UTF8.GetByteCount(rawPrompt)
+        Dim sizeLabel As String
+        If byteCount >= 1024 * 1024 Then
+            sizeLabel = $"{(byteCount / (1024.0 * 1024.0)):0.00} MB"
+        ElseIf byteCount >= 1024 Then
+            sizeLabel = $"{(byteCount / 1024.0):0.0} KB"
+        Else
+            sizeLabel = $"{byteCount} Bytes"
+        End If
+
+        'Dim summaryText As String = System.Web.HttpUtility.HtmlEncode($"Vollständigen Prompt ein-/ausklappen ({rawPrompt.Length:N0} Zeichen, {sizeLabel})")
+        Dim summaryText As String = System.Web.HttpUtility.HtmlEncode($"Expand/collapse full prompt ({rawPrompt.Length:N0} characters, {sizeLabel})")
+
+        Return $"<div>{encodedPreview}</div>" &
+               $"<details style=""margin-top: 8px;"">" &
+               $"<summary style=""cursor: pointer; color: #0078d4; font-weight: 600; user-select: none;"">{summaryText}</summary>" &
+               $"<div style=""margin-top: 8px; max-height: 500px; overflow: auto; background-color: #ffffff; border: 1px solid #d0d7de; border-radius: 8px; padding: 10px 12px; font-family: Consolas, 'Courier New', monospace; font-size: 0.9em; line-height: 1.45; word-break: break-word;"">{encodedFull}</div>" &
+               $"</details>"
+    End Function
 
 
     ' Liefert den HTML-Kopf (Styles/Head) für die generierte Antwortsicht.
@@ -1387,9 +1456,44 @@ Public Class Form1
         Scintilla_code_block.Text = ""
         SiticoneTextArea_run_output.Text = ""
 
-        WebView21.NavigateToString(BuildHtml("*Context memory and HTML history have been cleared.*"))
+        NavigateWebViewHtml(BuildHtml("*Context memory and HTML history have been cleared.*"))
 
         UpdateButtonStates()
+    End Sub
+
+    ' Lädt HTML-Inhalte sicher in WebView21. Bei großen Inhalten (WebView2 NavigateToString-Limit liegt bei 2 MB)
+    ' wird automatisch auf eine temporäre Datei über den virtuellen Host https://ollama.local/ ausgewichen.
+    Private Sub NavigateWebViewHtml(htmlContent As String)
+        If WebView21 Is Nothing OrElse WebView21.CoreWebView2 Is Nothing Then Return
+        If htmlContent Is Nothing Then htmlContent = ""
+
+        If htmlContent.Length <= WebView2NavigateToStringSafeCharLimit Then
+            Try
+                WebView21.NavigateToString(htmlContent)
+                Return
+            Catch ex As ArgumentException
+                AppLog($"[DEBUG-WebView2] NavigateToString fehlgeschlagen ({htmlContent.Length} Zeichen), weiche auf Temp-Datei aus: {ex.Message}")
+            End Try
+        Else
+            AppLog($"[DEBUG-WebView2] HTML-Inhalt zu groß für NavigateToString ({htmlContent.Length} Zeichen), nutze Temp-Datei über ollama.local.")
+        End If
+
+        Dim tempDir As String = IO.Path.GetTempPath()
+        Dim fileName As String = $"ollama_desktop_chat_{Environment.ProcessId}.html"
+        Dim tempFilePath As String = IO.Path.Combine(tempDir, fileName)
+        Dim utf8NoBom As New System.Text.UTF8Encoding(False)
+
+        Try
+            File.WriteAllText(tempFilePath, htmlContent, utf8NoBom)
+        Catch ex As IOException
+            fileName = $"ollama_desktop_chat_{Environment.ProcessId}_{Guid.NewGuid():N}.html"
+            tempFilePath = IO.Path.Combine(tempDir, fileName)
+            File.WriteAllText(tempFilePath, htmlContent, utf8NoBom)
+        End Try
+
+        webViewTempHtmlFiles.Add(tempFilePath)
+        Dim virtualUrl As String = $"https://ollama.local/{Uri.EscapeDataString(fileName)}?v={DateTime.UtcNow.Ticks}"
+        WebView21.CoreWebView2.Navigate(virtualUrl)
     End Sub
 
     ' Aktualisiert die Seitenzähler-Anzeige und die "Use Last Context"-Information.
@@ -1791,6 +1895,7 @@ Public Class Form1
                 AppLog($"[DEBUG-QueryOllama] HttpClient Timeout gesetzt auf: {timeoutSecs} Sekunden.")
 
                 Dim content As New StringContent(requestBody, Encoding.UTF8, "application/json")
+                Dim sbHeader As New StringBuilder()
 
                 Try
                     AppLog("[DEBUG-QueryOllama] Sende POST Request an Ollama...")
@@ -1804,7 +1909,6 @@ Public Class Form1
                     ' liefert diese erst NACH dem Modell-Laden. Die Statuszeilen müssen deshalb
                     ' schon vor dem Request in die Anzeige geschrieben werden.
                     Dim chunkProgress As Progress(Of String) = Nothing
-                    Dim sbHeader As New StringBuilder()
                     Dim headerLock As New Object()
 
                     If isStreamMode Then
@@ -2178,19 +2282,66 @@ Public Class Form1
                         AppLog("[DEBUG-QueryOllama] <--- QueryOllamaAsync erfolgreich beendet.")
                         Return extractedResponse
                     Else
-                        AppLog($"[DEBUG-QueryOllama] <--- HTTP FEHLER: {response.StatusCode} - {response.ReasonPhrase}")
-                        Return $"Error: {response.StatusCode} - {response.ReasonPhrase}"
+                        Dim errInfo = Await ReadHttpErrorDetailsAsync(response)
+                        Dim rawErrorBody As String = errInfo.Item1
+                        Dim errorDetail As String = errInfo.Item2
+                        Dim statusText As String = $"{CInt(response.StatusCode)} {response.StatusCode} ({response.ReasonPhrase})"
+                        Dim fullErrorText As String = If(String.IsNullOrWhiteSpace(errorDetail),
+                                                         $"Error: {statusText}",
+                                                         $"Error: {statusText} - {errorDetail}")
+
+                        If Not String.IsNullOrWhiteSpace(rawErrorBody) Then
+                            Try
+                                Dim errJson As JObject = JObject.Parse(rawErrorBody)
+                                If errJson("error") Is Nothing Then
+                                    errJson("error") = $"{statusText} - {errorDetail}"
+                                End If
+                                Response_JSON = errJson.ToString(Formatting.None)
+                            Catch
+                                Response_JSON = New JObject() From {{"error", $"{statusText} - {errorDetail}"}}.ToString(Formatting.None)
+                            End Try
+                        Else
+                            Response_JSON = New JObject() From {{"error", statusText}}.ToString(Formatting.None)
+                        End If
+
+                        If isStreamMode Then
+                            streamStatusHeader = sbHeader.ToString()
+                            streamStatusFooter = vbCrLf & StreamStatusText("error") & vbCrLf
+                            Scintilla_response.AppendText(vbCrLf & fullErrorText & streamStatusFooter)
+                            Scintilla_response.GotoPosition(Scintilla_response.TextLength)
+                            Scintilla_response.ScrollCaret()
+                        End If
+
+                        AppLog($"[DEBUG-QueryOllama] <--- HTTP FEHLER: {statusText} | Details: {errorDetail}")
+                        Return fullErrorText
                     End If
 
                 Catch ex As TaskCanceledException
                     If ct.IsCancellationRequested Then
+                        Dim cancelMsg As String = "Request cancelled by UI (User pressed stop)."
+                        Response_JSON = New JObject() From {{"error", cancelMsg}}.ToString(Formatting.None)
+                        If isStreamMode Then
+                            streamStatusHeader = sbHeader.ToString()
+                            streamStatusFooter = vbCrLf & StreamStatusText("cancelled") & vbCrLf
+                        End If
                         AppLog("[DEBUG-QueryOllama] <--- ABBRUCH: Request wurde durch User/UI storniert (CancellationToken).")
-                        Return "Error: Request cancelled by UI (User hat auf Stop gedrückt)."
+                        Return $"Error: {cancelMsg}"
                     Else
-                        AppLog($"[DEBUG-QueryOllama] <--- TIMEOUT: Request timed out by HttpClient nach {client.Timeout.TotalSeconds} Sekunden!")
-                        Return $"Error: Request timed out by HttpClient nach {client.Timeout.TotalSeconds} Sekunden!"
+                        Dim timeoutMsg As String = $"Request timed out by HttpClient nach {client.Timeout.TotalSeconds} Sekunden!"
+                        Response_JSON = New JObject() From {{"error", timeoutMsg}}.ToString(Formatting.None)
+                        If isStreamMode Then
+                            streamStatusHeader = sbHeader.ToString()
+                            streamStatusFooter = vbCrLf & StreamStatusText("error") & vbCrLf
+                        End If
+                        AppLog($"[DEBUG-QueryOllama] <--- TIMEOUT: {timeoutMsg}")
+                        Return $"Error: {timeoutMsg}"
                     End If
                 Catch ex As Exception
+                    Response_JSON = New JObject() From {{"error", ex.Message}}.ToString(Formatting.None)
+                    If isStreamMode Then
+                        streamStatusHeader = sbHeader.ToString()
+                        streamStatusFooter = vbCrLf & StreamStatusText("error") & vbCrLf
+                    End If
                     AppLog($"[DEBUG-QueryOllama] <--- AUSNAHME: {ex.Message}")
                     Return $"Error: {ex.Message}"
                 End Try
@@ -2249,7 +2400,7 @@ Public Class Form1
                     WebView21.CoreWebView2.Navigate(fileUri)
                 End If
             Else
-                WebView21.NavigateToString($"<html><body><h2 style='color:red;'>Datei nicht gefunden!</h2><p>Gesuchter Pfad:<br><code>{helpFilePath}</code></p></body></html>")
+                NavigateWebViewHtml($"<html><body><h2 style='color:red;'>Datei nicht gefunden!</h2><p>Gesuchter Pfad:<br><code>{helpFilePath}</code></p></body></html>")
             End If
 
         Catch ex As Exception
@@ -2328,7 +2479,9 @@ Public Class Form1
                         SiticoneLabel1_model_info_description.Text = "No models available"
                     End If
                 Else
-                    MessageBox.Show("Error loading models: " & response.ReasonPhrase)
+                    Dim errInfo = Await ReadHttpErrorDetailsAsync(response)
+                    Dim errMsg As String = If(String.IsNullOrWhiteSpace(errInfo.Item2), response.ReasonPhrase, $"{response.ReasonPhrase}{vbCrLf}{errInfo.Item2}")
+                    MessageBox.Show("Error loading models: " & errMsg)
                 End If
             End Using
         Catch ex As Exception
@@ -2698,7 +2851,9 @@ Public Class Form1
                         contextSet = TryApplyContextLengthFromJson(showJsonObj)
                     End If
                 Else
-                    MessageBox.Show("Error loading model information: " & response.ReasonPhrase)
+                    Dim errInfo = Await ReadHttpErrorDetailsAsync(response)
+                    Dim errMsg As String = If(String.IsNullOrWhiteSpace(errInfo.Item2), response.ReasonPhrase, $"{response.ReasonPhrase}{vbCrLf}{errInfo.Item2}")
+                    MessageBox.Show("Error loading model information: " & errMsg)
                 End If
             End Using
         Catch ex As Exception
@@ -4127,7 +4282,10 @@ Public Class Form1
                 If response.IsSuccessStatusCode Then
                     MessageBox.Show($"The model '{modelName}' was successfully preloaded!", "Success", MessageBoxButtons.OK, MessageBoxIcon.Information)
                 Else
-                    MessageBox.Show("Preloading error: " & response.ReasonPhrase, "Error", MessageBoxButtons.OK, MessageBoxIcon.Error)
+                    Dim errInfo = Await ReadHttpErrorDetailsAsync(response)
+                    Dim errMsg As String = If(String.IsNullOrWhiteSpace(errInfo.Item2), response.ReasonPhrase, $"{response.ReasonPhrase}{vbCrLf}{errInfo.Item2}")
+                    AppLog($"[DEBUG-Preload] <--- HTTP FEHLER: {response.StatusCode} - {response.ReasonPhrase} | Details: {errInfo.Item2}")
+                    MessageBox.Show("Preloading error: " & errMsg, "Error", MessageBoxButtons.OK, MessageBoxIcon.Error)
                 End If
             End Using
 
@@ -6104,6 +6262,37 @@ Public Class Form1
         End If
 
         Return client
+    End Function
+
+    ''' <summary>
+    ''' Liest den Fehler-Body einer fehlgeschlagenen HTTP-Antwort aus und extrahiert (falls vorhanden) das Ollama-"error"-Feld.
+    ''' </summary>
+    Private Async Function ReadHttpErrorDetailsAsync(response As HttpResponseMessage) As Task(Of Tuple(Of String, String))
+        Dim rawBody As String = ""
+        Try
+            If response IsNot Nothing AndAlso response.Content IsNot Nothing Then
+                rawBody = Await response.Content.ReadAsStringAsync()
+            End If
+        Catch
+        End Try
+
+        Dim detail As String = ""
+        If Not String.IsNullOrWhiteSpace(rawBody) Then
+            Try
+                Dim jObj As JObject = JObject.Parse(rawBody)
+                Dim errToken As JToken = jObj("error")
+                If errToken IsNot Nothing AndAlso Not String.IsNullOrWhiteSpace(errToken.ToString()) Then
+                    detail = errToken.ToString().Trim()
+                End If
+            Catch
+            End Try
+
+            If String.IsNullOrWhiteSpace(detail) Then
+                detail = rawBody.Trim()
+            End If
+        End If
+
+        Return Tuple.Create(rawBody, detail)
     End Function
 
     ''' <summary>

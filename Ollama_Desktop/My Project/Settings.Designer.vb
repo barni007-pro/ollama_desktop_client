@@ -202,8 +202,8 @@ Namespace My
         
         <Global.System.Configuration.UserScopedSettingAttribute(),  _
          Global.System.Diagnostics.DebuggerNonUserCodeAttribute(),  _
-         Global.System.Configuration.DefaultSettingValueAttribute("Antworte immer ausführlich und mit Beispielen. Gruppiere die Anwort in Abschnitte"& _ 
-            ". Antworte immer in deutsch.")>  _
+         Global.System.Configuration.DefaultSettingValueAttribute("Antworte immer ausführlich und mit Beispielen. Gruppiere die Antwort in Abschnitt"& _ 
+            "e. Antworte immer in deutsch.")>  _
         Public Property system() As String
             Get
                 Return CType(Me("system"),String)

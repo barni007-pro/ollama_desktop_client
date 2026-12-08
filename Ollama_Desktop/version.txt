@@ -265,4 +265,13 @@ V 1.9.4.51
   - Added `CalculateOffloadedPleGB` to detect and deduct CPU/mmap-offloaded Per-Layer Embedding (PLE / N-Gram) lookup tables (via `ple.head_vocab_sizes`, `embedding_length_per_layer_input`, and `ple.layers`) from GPU VRAM weight estimates, CUDA init overhead, compute-graph buffers, and Dual-GPU splits.
   - Added per-layer `compress_ratios` (QSA KV cache compression) support and `qwen4` hybrid-attention fallbacks in `CalculateKvCacheFromMetadata`.
   - Excluded `.indexer.` metadata keys in GGUF metadata helpers so sparse attention indexer dimensions (e.g. `attention.indexer.key_length`) do not shadow main attention dimensions (`attention.key_length`).
+V 1.9.5.52
+- Improved Ollama HTTP Error Reporting:
+  - Added `ReadHttpErrorDetailsAsync` to read failed HTTP response bodies and extract Ollama's JSON `"error"` message (e.g. CUDA out-of-memory or runner startup errors) instead of only showing generic HTTP reason phrases.
+  - Populated `Response_JSON` with structured `{"error": ...}` payloads on HTTP errors, timeouts, cancellations, and exceptions in `QueryOllamaAsync` so error details render directly in the HTML view, Markdown output, Response JSON tab, and live log (including preserved stream status headers/footers).
+  - Included detailed server error messages in model preload, model list (`/api/tags`), and model info (`/api/show`) error dialogs.
+- Large HTML Rendering & Collapsible Prompts in WebView2:
+  - Added `NavigateWebViewHtml` to bypass WebView2's 2 MB `NavigateToString` limit: large HTML payloads (such as imported multi-megabyte files or long chat histories) are automatically written to a temporary UTF-8 HTML file and loaded via the `https://ollama.local/` virtual host mapping, preventing unhandled `ArgumentException` crashes.
+  - Cleaned up generated temporary HTML render files automatically on application exit (`Form1_FormClosed`).
+  - Added collapsible user prompt rendering (`BuildUserPromptBodyHtml`) in the HTML chat history: prompts exceeding 1,500 characters or 12 lines now show a concise preview with an expandable `<details>` section displaying character count, file size, and a scrollable monospace container.
 
