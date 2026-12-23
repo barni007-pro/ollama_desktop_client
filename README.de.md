@@ -6,6 +6,10 @@
 
 ---
 
+> [!WARNING]
+> **Entwicklung eingestellt:** Die aktive Weiterentwicklung für **Ollama Desktop** wird eingestellt. Für diese Anwendung werden künftig nur noch Bug Fixes geliefert.
+> Die Weiterentwicklung findet nun im neuen Projekt **[Ollama Web Client](https://github.com/barni007-pro/ollama-web-client)** statt.
+
 **Ollama Desktop** ist eine grafische Benutzeroberfläche (GUI) für **Ollama** unter Windows (entwickelt mit .NET 8 / Windows Forms). Sie ermöglicht es dir, lokal und remote gehostete KI-Modelle komfortabel zu steuern, Parameter fein abzustimmen, Antworten in Echtzeit zu streamen, VRAM und laufende Modelle zu überwachen sowie autonome Workflows auszuführen.
 
 ---

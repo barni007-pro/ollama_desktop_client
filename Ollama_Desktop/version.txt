@@ -274,4 +274,11 @@ V 1.9.5.52
   - Added `NavigateWebViewHtml` to bypass WebView2's 2 MB `NavigateToString` limit: large HTML payloads (such as imported multi-megabyte files or long chat histories) are automatically written to a temporary UTF-8 HTML file and loaded via the `https://ollama.local/` virtual host mapping, preventing unhandled `ArgumentException` crashes.
   - Cleaned up generated temporary HTML render files automatically on application exit (`Form1_FormClosed`).
   - Added collapsible user prompt rendering (`BuildUserPromptBodyHtml`) in the HTML chat history: prompts exceeding 1,500 characters or 12 lines now show a concise preview with an expandable `<details>` section displaying character count, file size, and a scrollable monospace container.
-
+V 2.0.0.53
+- Live Thinking Token Streaming:
+  - Streamed incoming `thinking` tokens live into the Markdown output (`Scintilla_response`) immediately under `[Status: Model is thinking...]` instead of waiting silently until response generation begins.
+  - Inserted an automatic blank-line separator between the streamed thinking output and `[Status: Generating response...]`.
+  - Preserved the streamed thinking trace in `ChatTurn.StatusHeader` across history navigation and normalized CRLF line endings when rendering `Scintilla_response`.
+- add muse-glimmer-1.5 to models_config.json
+- Maintenance & Successor Project Notice:
+  - Added a development notice to the HTML help pages (`index_DE.html`, `index_EN.html`) and GitHub READMEs (`README.md`, `README.de.md`) announcing that active feature development for Ollama Desktop has ended (bug fixes only) and continues in **Ollama Web Client** (`https://github.com/barni007-pro/ollama-web-client`).

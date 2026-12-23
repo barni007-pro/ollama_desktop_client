@@ -1266,7 +1266,7 @@ Public Class Form1
         ' Statuszeilen des Stream-Modus oberhalb und unterhalb des Antwort-Textes anzeigen
         Dim statusHeader As String = If(turn.StatusHeader, "")
         Dim statusFooter As String = If(turn.StatusFooter, "")
-        Scintilla_response.Text = (statusHeader & currentMarkdown & statusFooter).Replace(vbLf, vbCrLf)
+        Scintilla_response.Text = (statusHeader & currentMarkdown & statusFooter).Replace(vbCrLf, vbLf).Replace(vbCr, vbLf).Replace(vbLf, vbCrLf)
 
         ' 4. Request JSON und Response JSON im Scintilla Viewer formatieren
         Try
@@ -2047,7 +2047,7 @@ Public Class Form1
                                                         Exit While
                                                     End If
 
-                                                    ' Thinking-Tokens sammeln -> Phase "thinking"
+                                                    ' Thinking-Tokens sammeln und live via Progress an UI melden -> Phase "thinking"
                                                     Dim chunkThinking As String = chunkJson.SelectToken("thinking")?.ToString()
                                                     If Not String.IsNullOrEmpty(chunkThinking) Then
                                                         sbThinking.Append(chunkThinking)
@@ -2055,6 +2055,12 @@ Public Class Form1
                                                             seenThinking = True
                                                             emitOnce("thinking")
                                                         End If
+                                                        If Not seenGenerating Then
+                                                            SyncLock headerLock
+                                                                sbHeader.Append(chunkThinking)
+                                                            End SyncLock
+                                                        End If
+                                                        CType(chunkProgress, IProgress(Of String)).Report(chunkThinking)
                                                     End If
 
                                                     ' Response-Token sammeln und via Progress an UI melden -> Phase "generating"
@@ -2063,6 +2069,13 @@ Public Class Form1
                                                         sbResponse.Append(chunkText)
                                                         If Not seenGenerating Then
                                                             seenGenerating = True
+                                                            If seenThinking Then
+                                                                Dim thinkingSep As String = If(sbThinking.Length > 0 AndAlso (sbThinking(sbThinking.Length - 1) = ControlChars.Lf OrElse sbThinking(sbThinking.Length - 1) = ControlChars.Cr), vbCrLf, vbCrLf & vbCrLf)
+                                                                SyncLock headerLock
+                                                                    sbHeader.Append(thinkingSep)
+                                                                End SyncLock
+                                                                CType(chunkProgress, IProgress(Of String)).Report(thinkingSep)
+                                                            End If
                                                             emitOnce("generating")
                                                         End If
                                                         CType(chunkProgress, IProgress(Of String)).Report(chunkText)

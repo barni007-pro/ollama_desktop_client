@@ -435,6 +435,10 @@
     "manufacturer": "MosaicML",
     "description": "Multimodal MPT model variant incorporating visual processing capabilities."
   },
+  "muse-glimmer-1.5": {
+    "manufacturer": "Meta",
+    "description": "30B dense multimodal foundation model with vision, adjustable reasoning effort, and a 1M context window, optimized for local coding and agentic workflows."
+  },
   "mxbai-embed-large": {
     "manufacturer": "MixedBread AI",
     "description": "High-performance embedding model with large context support for semantic search and retrieval."
